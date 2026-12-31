@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>لوحة التحكم | Morocco Everything</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root{--green:#0f4c2a;--green-2:#1a7a43;--red:#c1272d;--gold:#e8b931;--ink:#0f172a;--muted:#64748b;--bg:#f6f8f7;--line:#e5e9ec}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Cairo',Tahoma,sans-serif;background:var(--bg);color:var(--ink)}
+    header{background:var(--green);color:#fff}
+    .wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+    .nav{display:flex;justify-content:space-between;align-items:center;height:58px}
+    .nav b i{color:var(--gold)}
+    .btn{display:inline-flex;align-items:center;gap:6px;border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:10px;padding:9px 14px;text-decoration:none}
+    .ok{background:var(--green);color:#fff}.no{background:#fff;color:var(--red);border:1px solid var(--red)}.del{background:var(--red);color:#fff}.ghost{background:rgba(255,255,255,.15);color:#fff}
+    .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
+    input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;margin:8px 0}
+    .tabs{display:flex;gap:8px;margin:18px 0 0;flex-wrap:wrap}
+    .tab{padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit;font-weight:600}
+    .tab.on{background:var(--green);color:#fff}
+    .ad h3{margin:0 0 4px}
+    .meta{color:var(--muted);font-size:.88rem}
+    .imgs{display:flex;gap:6px;overflow-x:auto;margin:10px 0}
+    .imgs img{height:110px;border-radius:10px}
+    .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .pill{display:inline-block;font-size:.75rem;font-weight:700;padding:1px 10px;border-radius:999px;background:var(--gold)}
+    .msg{color:var(--muted);text-align:center;padding:30px}
+  </style>
+</head>
+<body>
+<header><div class="wrap nav"><b>لوحة التحكم <i class="fas fa-crown"></i></b><span><a class="btn ghost" href="/market/">السوق</a> <button class="btn ghost" id="out" style="display:none">خروج</button></span></div></header>
+<main class="wrap">
+  <div class="card" id="login" style="display:none">
+    <h2 style="margin-top:0">دخول المسؤول</h2>
+    <p class="meta">غادي يوصلك رابط الدخول فالإيميل. حل الرابط من نفس التيليفون.</p>
+    <input id="email" type="email" autocomplete="email">
+    <button class="btn ok" id="send"><i class="fas fa-envelope"></i> صيفط رابط الدخول</button>
+    <p class="meta" id="loginMsg"></p>
+  </div>
+  <div id="panel" style="display:none">
+    <div class="tabs">
+      <button class="tab on" data-s="pending">في الانتظار <span id="cnt"></span></button>
+      <button class="tab" data-s="approved">منشورة</button>
+      <button class="tab" data-s="rejected">مرفوضة</button>
+    </div>
+    <div id="list"></div>
+  </div>
+  <p class="msg" id="noCfg" style="display:none">قاعدة البيانات مازال ما تربطاتش (config.js).</p>
+</main>
+<script src="/config.js"></script>
+<script>
+const C = window.MORA_CONFIG || {};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+let token = null, status = "pending";
+
+const h = (extra) => Object.assign({ apikey: C.supabaseAnonKey, Authorization: "Bearer " + token }, extra || {});
+
+function init(){
+  if (!C.supabaseUrl || !C.supabaseAnonKey){ $("noCfg").style.display = ""; return; }
+  const hp = new URLSearchParams(location.hash.slice(1));
+  if (hp.get("access_token")){
+    localStorage.setItem("mora-admin", JSON.stringify({ t: hp.get("access_token"), e: Date.now() + (Number(hp.get("expires_in")||3600) * 1000) }));
+    history.replaceState(null, "", location.pathname);
+  }
+  try { const s = JSON.parse(localStorage.getItem("mora-admin")||"null"); if (s && s.e > Date.now()) token = s.t; } catch(_) {}
+  if (!token){ $("login").style.display = ""; $("email").value = C.adminEmail || ""; return; }
+  $("panel").style.display = ""; $("out").style.display = "";
+  load();
+}
+
+$("send").onclick = async () => {
+  const email = $("email").value.trim();
+  $("loginMsg").textContent = "...";
+  const r = await fetch(C.supabaseUrl + "/auth/v1/otp?redirect_to=" + encodeURIComponent(location.origin + "/admin/"), {
+    method: "POST", headers: { apikey: C.supabaseAnonKey, "Content-Type": "application/json" },
+    body: JSON.stringify({ email, create_user: true })
+  });
+  $("loginMsg").textContent = r.ok ? "تصيفط الرابط. شوف الإيميل ديالك (حتى فالسبام)." : "وقع مشكل: " + r.status;
+};
+$("out").onclick = () => { localStorage.removeItem("mora-admin"); location.reload(); };
+
+async function load(){
+  $("list").innerHTML = '<p class="msg">...</p>';
+  const r = await fetch(C.supabaseUrl + "/rest/v1/listings?select=*&status=eq." + status + "&order=created_at.desc&limit=200", { headers: h() });
+  if (r.status === 401){ localStorage.removeItem("mora-admin"); location.reload(); return; }
+  const rows = r.ok ? await r.json() : [];
+  if (status === "pending") $("cnt").textContent = "(" + rows.length + ")";
+  if (!rows.length){ $("list").innerHTML = '<p class="msg">ما كاين والو هنا.</p>'; return; }
+  $("list").innerHTML = rows.map(x => `<div class="card ad">
+    <span class="pill">${x.type === "buy" ? "طلب شراء" : "بيع"}</span>
+    <h3>${esc(x.title)}</h3>
+    <div class="meta">${esc(x.category)}${x.subcategory ? " › " + esc(x.subcategory) : ""} · ${esc(x.city||"")} · ${x.price ? esc(x.price) + " MAD" : ""} ${x.condition ? "· " + esc(x.condition) : ""}</div>
+    ${x.images && x.images.length ? `<div class="imgs">${x.images.map(u => `<a href="${esc(u)}" target="_blank"><img src="${esc(u)}"></a>`).join("")}</div>` : ""}
+    ${x.description ? `<p style="white-space:pre-line">${esc(x.description)}</p>` : ""}
+    <div class="meta"><i class="fas fa-user"></i> ${esc(x.name)} · <a href="tel:${esc(x.phone)}">${esc(x.phone)}</a> · ${esc((x.created_at||"").slice(0,16).replace("T"," "))}</div>
+    <div class="acts">
+      ${status !== "approved" ? `<button class="btn ok" data-a="approved" data-id="${x.id}"><i class="fas fa-check"></i> نشر</button>` : ""}
+      ${status !== "rejected" ? `<button class="btn no" data-a="rejected" data-id="${x.id}"><i class="fas fa-xmark"></i> رفض</button>` : ""}
+      <button class="btn del" data-a="delete" data-id="${x.id}"><i class="fas fa-trash"></i> حذف</button>
+    </div></div>`).join("");
+}
+
+document.addEventListener("click", async e => {
+  const tb = e.target.closest(".tab");
+  if (tb){ document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === tb)); status = tb.dataset.s; load(); return; }
+  const b = e.target.closest("[data-a]"); if (!b) return;
+  const id = b.dataset.id, a = b.dataset.a;
+  if (a === "delete" && !confirm("متأكد بغيتي تحذف هاد الإعلان؟")) return;
+  b.disabled = true;
+  const url = C.supabaseUrl + "/rest/v1/listings?id=eq." + id;
+  const r = a === "delete"
+    ? await fetch(url, { method: "DELETE", headers: h() })
+    : await fetch(url, { method: "PATCH", headers: h({ "Content-Type": "application/json", Prefer: "return=minimal" }), body: JSON.stringify({ status: a }) });
+  if (!r.ok) alert("وقع مشكل: " + r.status);
+  load();
+});
+init();
+</script>
+</body>
+</html>
