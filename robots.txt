@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mora-app-six.vercel.app/sitemap.xml
