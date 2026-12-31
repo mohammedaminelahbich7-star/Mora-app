@@ -81,6 +81,12 @@
     .err{color:var(--red);font-size:.85rem;min-height:1.2em}
     .x{float:left;background:none;border:0;font-size:1.3rem;cursor:pointer;color:var(--muted)}
     html[dir=ltr] .x{float:right}
+    .thumbs{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 10px}.thumbs img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+    .item{cursor:pointer}
+    .gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -22px 12px;padding:0 22px}
+    .gal img{height:240px;max-width:90%;object-fit:cover;border-radius:12px;scroll-snap-align:start}
+    .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:12px 18px;border-radius:12px;box-shadow:var(--shadow);display:none;z-index:300;max-width:90vw;text-align:center}
+    .toast.show{display:block}
     footer{background:#0b1220;color:#94a3b8;text-align:center;padding:24px;margin-top:40px;font-size:.88rem}
     footer a{color:#cbd5e1}
   </style>
@@ -153,17 +159,28 @@
       <div><label data-t="fName"></label><input class="field" id="aName" autocomplete="name"></div>
       <div><label data-t="fPhone"></label><input class="field" id="aPhone" type="tel" inputmode="tel" placeholder="06XXXXXXXX"></div>
     </div>
+    <div id="photoWrap"><label data-t="fPhotos"></label>
+    <input class="field" id="aPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+    <div class="thumbs" id="thumbs"></div></div>
     <p class="meta" id="photoNote" data-t="photo"></p>
+    <label class="meta" style="display:flex;gap:6px;align-items:flex-start;font-weight:400"><input type="checkbox" id="aConsent" style="margin-top:5px"> <span data-t="consent"></span></label>
     <div class="err" id="err"></div>
-    <button class="btn btn-wa" style="width:100%" type="submit"><i class="fab fa-whatsapp"></i> <span data-t="send"></span></button>
+    <button class="btn btn-primary" style="width:100%" type="submit" id="submitBtn"><i class="fas fa-paper-plane"></i> <span id="submitTxt"></span></button>
   </form>
 </dialog>
 
+<dialog id="det"><div class="dlg" id="detBody"></div></dialog>
+<div class="toast" id="toast"></div>
+
 <footer>© <span id="y">2026</span> Morocco Everything · <a href="/TERMS_PRIVACY.md" data-t="terms"></a></footer>
 
+<script src="/config.js"></script>
 <script>
-const WA = "212660603527";
+const CFG = window.MORA_CONFIG || {};
+const DB = CFG.supabaseUrl && CFG.supabaseAnonKey ? CFG : null;
+const WA = CFG.whatsapp || "212660603527";
 const wa = m => "https://wa.me/" + WA + "?text=" + encodeURIComponent(m);
+const waTo = (phone, m) => { let p = String(phone||"").replace(/[^\d+]/g, ""); if (p.startsWith("+")) p = p.slice(1); else if (p.startsWith("00")) p = p.slice(2); else if (p.startsWith("0")) p = "212" + p.slice(1); return "https://wa.me/" + (p || WA) + "?text=" + encodeURIComponent(m); };
 
 const CATS = [
   ["realestate","fa-house-chimney","عقارات","Immobilier","Real estate"],
@@ -221,9 +238,9 @@ const SUBS = {
 const CITIES = ["Casablanca","Rabat","Marrakech","Fès","Tanger","Agadir","Meknès","Oujda","Kénitra","Tétouan","Safi","El Jadida","Béni Mellal","Nador","Laâyoune","Dakhla"];
 
 const L = {
-ar:{fSub:"النوع",kSub:"النوع",dir:"rtl",title:"سوق كل شيء",sub:"بيع واشري أي منتوج فالمغرب، مباشرة بين الناس وبلا سمسرة.",postSell:"بيع منتوج",postBuy:"قول شنو بغيتي تشري",search:"قلب على أي منتوج...",allCats:"كل الفئات",allCities:"كل المدن",all:"الكل",forSale:"للبيع",wanted:"مطلوب للشراء",sellPill:"للبيع",buyPill:"مطلوب",contact:"تواصل",emptyH:"كن أول من ينشر هنا",emptyP:"ما كاين حتى إعلان فهاد الاختيار دابا. نشر إعلانك وغادي يبان هنا بعد المراجعة.",s1h:"عاين قبل ما تخلص",s1:"شوف المنتوج بعينيك وتأكد منو قبل الدفع.",s2h:"ما تصيفطش الفلوس مسبقاً",s2:"تجنب أي تحويل قبل الاستلام، وتلاقاو فبلاصة عامة.",s3h:"عقد للأشياء الكبيرة",s3:"للعقار والسيارات استعمل نموذج العقد ديالنا.",sellT:"نشر إعلان بيع",buyT:"طلب شراء",fTitle:"العنوان",pTitle:"مثلاً: iPhone 13 128GB",fCat:"الفئة",fCity:"المدينة",priceS:"الثمن (درهم)",priceB:"الميزانية (درهم)",fCond:"الحالة",conds:["جديد","مستعمل كالجديد","مستعمل"],fDesc:"الوصف",pDesc:"التفاصيل المهمة...",fName:"الاسم",fPhone:"الهاتف",photo:"من بعد ما تصيفط، زيد التصاور فنفس محادثة الواتساب.",send:"صيفط فواتساب",eTitle:"كتب عنوان واضح.",ePhone:"رقم الهاتف غير صحيح.",eName:"كتب سميتك.",terms:"الشروط والخصوصية",msgSell:"إعلان بيع جديد",msgBuy:"طلب شراء جديد",kTitle:"العنوان",kCat:"الفئة",kCity:"المدينة",kPrice:"الثمن",kBudget:"الميزانية",kCond:"الحالة",kDesc:"الوصف",kName:"الاسم",kPhone:"الهاتف",ask:"سلام، مهتم بالإعلان: "},
-fr:{fSub:"Type",kSub:"Type",dir:"ltr",title:"Le marché de tout",sub:"Achetez et vendez tout au Maroc, de particulier à particulier, sans intermédiaire.",postSell:"Vendre un produit",postBuy:"Je cherche à acheter",search:"Rechercher un produit...",allCats:"Toutes catégories",allCities:"Toutes les villes",all:"Tout",forSale:"À vendre",wanted:"Recherché",sellPill:"À vendre",buyPill:"Recherché",contact:"Contacter",emptyH:"Soyez le premier à publier",emptyP:"Aucune annonce pour ce choix pour l'instant. Publiez la vôtre : elle apparaîtra ici après vérification.",s1h:"Voyez avant de payer",s1:"Examinez le produit vous-même avant tout paiement.",s2h:"Pas d'avance d'argent",s2:"Évitez tout virement avant réception et rencontrez-vous dans un lieu public.",s3h:"Un contrat pour les gros achats",s3:"Pour l'immobilier et les voitures, utilisez notre modèle de contrat.",sellT:"Publier une annonce de vente",buyT:"Demande d'achat",fTitle:"Titre",pTitle:"Ex. : iPhone 13 128 Go",fCat:"Catégorie",fCity:"Ville",priceS:"Prix (MAD)",priceB:"Budget (MAD)",fCond:"État",conds:["Neuf","Comme neuf","Occasion"],fDesc:"Description",pDesc:"Les détails importants...",fName:"Nom",fPhone:"Téléphone",photo:"Après l'envoi, ajoutez les photos dans la même conversation WhatsApp.",send:"Envoyer sur WhatsApp",eTitle:"Indiquez un titre clair.",ePhone:"Numéro de téléphone invalide.",eName:"Indiquez votre nom.",terms:"Conditions et confidentialité",msgSell:"Nouvelle annonce de vente",msgBuy:"Nouvelle demande d'achat",kTitle:"Titre",kCat:"Catégorie",kCity:"Ville",kPrice:"Prix",kBudget:"Budget",kCond:"État",kDesc:"Description",kName:"Nom",kPhone:"Téléphone",ask:"Bonjour, je suis intéressé(e) par l'annonce : "},
-en:{fSub:"Type",kSub:"Type",dir:"ltr",title:"The everything market",sub:"Buy and sell anything in Morocco, person to person, with no brokers.",postSell:"Sell a product",postBuy:"Post what you want to buy",search:"Search any product...",allCats:"All categories",allCities:"All cities",all:"All",forSale:"For sale",wanted:"Wanted",sellPill:"For sale",buyPill:"Wanted",contact:"Contact",emptyH:"Be the first to post here",emptyP:"No ads match this choice yet. Post yours and it will appear here after review.",s1h:"See it before you pay",s1:"Inspect the item yourself before any payment.",s2h:"No money upfront",s2:"Avoid transfers before delivery, and meet in a public place.",s3h:"A contract for big deals",s3:"For property and cars, use our contract template.",sellT:"Post a sale ad",buyT:"Buy request",fTitle:"Title",pTitle:"e.g. iPhone 13 128GB",fCat:"Category",fCity:"City",priceS:"Price (MAD)",priceB:"Budget (MAD)",fCond:"Condition",conds:["New","Like new","Used"],fDesc:"Description",pDesc:"Key details...",fName:"Name",fPhone:"Phone",photo:"After sending, add photos in the same WhatsApp chat.",send:"Send on WhatsApp",eTitle:"Add a clear title.",ePhone:"Invalid phone number.",eName:"Add your name.",terms:"Terms and privacy",msgSell:"New sale ad",msgBuy:"New buy request",kTitle:"Title",kCat:"Category",kCity:"City",kPrice:"Price",kBudget:"Budget",kCond:"Condition",kDesc:"Description",kName:"Name",kPhone:"Phone",ask:"Hello, I'm interested in the ad: "}
+ar:{fPhotos:"التصاور (حتى 5)",consent:"كنوافق يبان رقم الهاتف ديالي فالإعلان باش يتاصلو بيا المشترين، وعلى شروط المنصة.",eConsent:"خاصك توافق باش ينشر الإعلان.",submit:"نشر الإعلان",submitB:"نشر الطلب",sending:"كنصيفطو...",sent:"توصلنا بالإعلان ديالك! غادي يبان فالسوق من بعد المراجعة.",eSend:"وقع مشكل فالإرسال، غادي نكملو فواتساب.",details:"التفاصيل",posted:"تنشر",fSub:"النوع",kSub:"النوع",dir:"rtl",title:"سوق كل شيء",sub:"بيع واشري أي منتوج فالمغرب، مباشرة بين الناس وبلا سمسرة.",postSell:"بيع منتوج",postBuy:"قول شنو بغيتي تشري",search:"قلب على أي منتوج...",allCats:"كل الفئات",allCities:"كل المدن",all:"الكل",forSale:"للبيع",wanted:"مطلوب للشراء",sellPill:"للبيع",buyPill:"مطلوب",contact:"تواصل",emptyH:"كن أول من ينشر هنا",emptyP:"ما كاين حتى إعلان فهاد الاختيار دابا. نشر إعلانك وغادي يبان هنا بعد المراجعة.",s1h:"عاين قبل ما تخلص",s1:"شوف المنتوج بعينيك وتأكد منو قبل الدفع.",s2h:"ما تصيفطش الفلوس مسبقاً",s2:"تجنب أي تحويل قبل الاستلام، وتلاقاو فبلاصة عامة.",s3h:"عقد للأشياء الكبيرة",s3:"للعقار والسيارات استعمل نموذج العقد ديالنا.",sellT:"نشر إعلان بيع",buyT:"طلب شراء",fTitle:"العنوان",pTitle:"مثلاً: iPhone 13 128GB",fCat:"الفئة",fCity:"المدينة",priceS:"الثمن (درهم)",priceB:"الميزانية (درهم)",fCond:"الحالة",conds:["جديد","مستعمل كالجديد","مستعمل"],fDesc:"الوصف",pDesc:"التفاصيل المهمة...",fName:"الاسم",fPhone:"الهاتف",photo:"من بعد ما تصيفط، زيد التصاور فنفس محادثة الواتساب.",send:"صيفط فواتساب",eTitle:"كتب عنوان واضح.",ePhone:"رقم الهاتف غير صحيح.",eName:"كتب سميتك.",terms:"الشروط والخصوصية",msgSell:"إعلان بيع جديد",msgBuy:"طلب شراء جديد",kTitle:"العنوان",kCat:"الفئة",kCity:"المدينة",kPrice:"الثمن",kBudget:"الميزانية",kCond:"الحالة",kDesc:"الوصف",kName:"الاسم",kPhone:"الهاتف",ask:"سلام، مهتم بالإعلان: "},
+fr:{fPhotos:"Photos (jusqu'à 5)",consent:"J'accepte que mon numéro apparaisse dans l'annonce pour être contacté, ainsi que les conditions de la plateforme.",eConsent:"Veuillez accepter pour publier.",submit:"Publier l'annonce",submitB:"Publier la demande",sending:"Envoi...",sent:"Annonce reçue ! Elle apparaîtra après vérification.",eSend:"Erreur d'envoi, on continue sur WhatsApp.",details:"Détails",posted:"Publié le",fSub:"Type",kSub:"Type",dir:"ltr",title:"Le marché de tout",sub:"Achetez et vendez tout au Maroc, de particulier à particulier, sans intermédiaire.",postSell:"Vendre un produit",postBuy:"Je cherche à acheter",search:"Rechercher un produit...",allCats:"Toutes catégories",allCities:"Toutes les villes",all:"Tout",forSale:"À vendre",wanted:"Recherché",sellPill:"À vendre",buyPill:"Recherché",contact:"Contacter",emptyH:"Soyez le premier à publier",emptyP:"Aucune annonce pour ce choix pour l'instant. Publiez la vôtre : elle apparaîtra ici après vérification.",s1h:"Voyez avant de payer",s1:"Examinez le produit vous-même avant tout paiement.",s2h:"Pas d'avance d'argent",s2:"Évitez tout virement avant réception et rencontrez-vous dans un lieu public.",s3h:"Un contrat pour les gros achats",s3:"Pour l'immobilier et les voitures, utilisez notre modèle de contrat.",sellT:"Publier une annonce de vente",buyT:"Demande d'achat",fTitle:"Titre",pTitle:"Ex. : iPhone 13 128 Go",fCat:"Catégorie",fCity:"Ville",priceS:"Prix (MAD)",priceB:"Budget (MAD)",fCond:"État",conds:["Neuf","Comme neuf","Occasion"],fDesc:"Description",pDesc:"Les détails importants...",fName:"Nom",fPhone:"Téléphone",photo:"Après l'envoi, ajoutez les photos dans la même conversation WhatsApp.",send:"Envoyer sur WhatsApp",eTitle:"Indiquez un titre clair.",ePhone:"Numéro de téléphone invalide.",eName:"Indiquez votre nom.",terms:"Conditions et confidentialité",msgSell:"Nouvelle annonce de vente",msgBuy:"Nouvelle demande d'achat",kTitle:"Titre",kCat:"Catégorie",kCity:"Ville",kPrice:"Prix",kBudget:"Budget",kCond:"État",kDesc:"Description",kName:"Nom",kPhone:"Téléphone",ask:"Bonjour, je suis intéressé(e) par l'annonce : "},
+en:{fPhotos:"Photos (up to 5)",consent:"I agree to show my phone number on the ad so buyers can contact me, and to the platform terms.",eConsent:"Please agree to publish.",submit:"Publish ad",submitB:"Publish request",sending:"Sending...",sent:"Ad received! It will appear after review.",eSend:"Sending failed, continuing on WhatsApp.",details:"Details",posted:"Posted",fSub:"Type",kSub:"Type",dir:"ltr",title:"The everything market",sub:"Buy and sell anything in Morocco, person to person, with no brokers.",postSell:"Sell a product",postBuy:"Post what you want to buy",search:"Search any product...",allCats:"All categories",allCities:"All cities",all:"All",forSale:"For sale",wanted:"Wanted",sellPill:"For sale",buyPill:"Wanted",contact:"Contact",emptyH:"Be the first to post here",emptyP:"No ads match this choice yet. Post yours and it will appear here after review.",s1h:"See it before you pay",s1:"Inspect the item yourself before any payment.",s2h:"No money upfront",s2:"Avoid transfers before delivery, and meet in a public place.",s3h:"A contract for big deals",s3:"For property and cars, use our contract template.",sellT:"Post a sale ad",buyT:"Buy request",fTitle:"Title",pTitle:"e.g. iPhone 13 128GB",fCat:"Category",fCity:"City",priceS:"Price (MAD)",priceB:"Budget (MAD)",fCond:"Condition",conds:["New","Like new","Used"],fDesc:"Description",pDesc:"Key details...",fName:"Name",fPhone:"Phone",photo:"After sending, add photos in the same WhatsApp chat.",send:"Send on WhatsApp",eTitle:"Add a clear title.",ePhone:"Invalid phone number.",eName:"Add your name.",terms:"Terms and privacy",msgSell:"New sale ad",msgBuy:"New buy request",kTitle:"Title",kCat:"Category",kCity:"City",kPrice:"Price",kBudget:"Budget",kCond:"Condition",kDesc:"Description",kName:"Name",kPhone:"Phone",ask:"Hello, I'm interested in the ad: "}
 };
 
 const params = new URLSearchParams(location.search);
@@ -272,6 +289,48 @@ function fillSub(){
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 
+function contactUrl(x){ const m = t("ask") + x.title + (x.id ? " (#" + x.id + ")" : ""); return x.phone ? waTo(x.phone, m) : wa(m); }
+function toast(msg){ const el = $("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 5000); }
+function showDetail(id){
+  const x = LIST.find(i => String(i.id) === String(id)); if (!x) return;
+  const imgs = (x.images && x.images.length ? x.images : (x.image ? [x.image] : [])).filter(u => /^https:\/\//.test(u));
+  const price = x.price ? Number(x.price).toLocaleString(lang==="ar"?"ar-MA":lang) + " MAD" : "";
+  const when = (x.date || x.created_at || "").slice(0,10);
+  $("detBody").innerHTML = `<button class="x" type="button" onclick="document.getElementById('det').close()">×</button>
+    <h2>${esc(x.title)}</h2>
+    ${imgs.length ? `<div class="gal">${imgs.map(u => `<img src="${esc(u)}" alt="">`).join("")}</div>` : ""}
+    <span class="pill ${x.type==="buy"?"buy":""}">${x.type==="buy"?t("buyPill"):t("sellPill")}</span>
+    <div class="price" style="font-size:1.3rem">${price}</div>
+    <div class="meta"><i class="fas fa-location-dot"></i> ${esc(x.city||"")} · ${esc(catName(x.category))}${x.subcategory ? " › " + esc(subName(x.category, x.subcategory)) : ""}${x.condition ? " · " + esc(x.condition) : ""}${when ? " · " + t("posted") + " " + esc(when) : ""}</div>
+    ${x.description ? `<p style="white-space:pre-line">${esc(x.description)}</p>` : ""}
+    ${x.name ? `<p class="meta"><i class="fas fa-user"></i> ${esc(x.name)}</p>` : ""}
+    <a class="btn btn-wa" style="width:100%" target="_blank" rel="noopener" href="${contactUrl(x)}"><i class="fab fa-whatsapp"></i> ${t("contact")}</a>`;
+  $("det").showModal();
+}
+
+async function compress(file){
+  const bmp = await createImageBitmap(file);
+  const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement("canvas"); c.width = Math.round(bmp.width*k); c.height = Math.round(bmp.height*k);
+  c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+  return await new Promise(r => c.toBlob(r, "image/jpeg", 0.82));
+}
+async function uploadImages(files){
+  const urls = [];
+  for (const f of Array.from(files).slice(0,5)){
+    let blob = f; try { blob = await compress(f); } catch(_) {}
+    const path = new Date().toISOString().slice(0,10) + "/" + (crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(36).slice(2)) + ".jpg";
+    const r = await fetch(DB.supabaseUrl + "/storage/v1/object/ads/" + path, { method:"POST", headers:{ apikey: DB.supabaseAnonKey, Authorization:"Bearer " + DB.supabaseAnonKey, "Content-Type": blob.type || "image/jpeg" }, body: blob });
+    if (!r.ok) throw new Error("upload " + r.status);
+    urls.push(DB.supabaseUrl + "/storage/v1/object/public/ads/" + path);
+  }
+  return urls;
+}
+async function insertAd(row){
+  const r = await fetch(DB.supabaseUrl + "/rest/v1/listings", { method:"POST", headers:{ apikey: DB.supabaseAnonKey, Authorization:"Bearer " + DB.supabaseAnonKey, "Content-Type":"application/json", Prefer:"return=minimal" }, body: JSON.stringify(row) });
+  if (!r.ok) throw new Error("insert " + r.status + " " + await r.text());
+}
+
 function render(){
   const q = state.q.toLowerCase();
   const items = LIST.filter(x =>
@@ -280,20 +339,21 @@ function render(){
     (state.type === "all" || x.type === state.type) &&
     (state.city === "all" || x.city === state.city) &&
     (!q || (x.title + " " + (x.description||"")).toLowerCase().includes(q))
-  ).sort((a,b) => String(b.date||"").localeCompare(String(a.date||"")));
+  ).sort((a,b) => String(b.date||b.created_at||"").localeCompare(String(a.date||a.created_at||"")));
   if (!items.length){
     $("list").innerHTML = `<div class="empty" style="grid-column:1/-1"><i class="fas fa-store"></i><h3>${t("emptyH")}</h3><p>${t("emptyP")}</p><button class="btn btn-gold" data-open="sell"><i class="fas fa-plus"></i> ${t("postSell")}</button></div>`;
     return;
   }
   $("list").innerHTML = items.map(x => {
     const icon = (CATS.find(c => c[0]===x.category)||CATS[CATS.length-1])[1];
-    const img = /^https:\/\//.test(x.image||"") ? `<img src="${esc(x.image)}" alt="${esc(x.title)}" loading="lazy">` : `<i class="fas ${icon}"></i>`;
+    const first = (x.images && x.images[0]) || x.image;
+    const img = /^https:\/\//.test(first||"") ? `<img src="${esc(first)}" alt="${esc(x.title)}" loading="lazy">` : `<i class="fas ${icon}"></i>`;
     const price = x.price ? Number(x.price).toLocaleString(lang==="ar"?"ar-MA":lang) + " MAD" : "";
-    return `<div class="item"><div class="ph">${img}</div><div class="bd">
+    return `<div class="item" data-id="${esc(x.id)}"><div class="ph">${img}</div><div class="bd">
       <span class="pill ${x.type==="buy"?"buy":""}">${x.type==="buy"?t("buyPill"):t("sellPill")}</span>
       <h3>${esc(x.title)}</h3><div class="price">${price}</div>
       <div class="meta"><i class="fas fa-location-dot"></i> ${esc(x.city)} · ${esc(catName(x.category))}${x.subcategory ? " › " + esc(subName(x.category, x.subcategory)) : ""}</div>
-      <a class="btn btn-wa" target="_blank" rel="noopener" href="${wa(t("ask") + x.title + (x.id ? " (#" + x.id + ")" : ""))}"><i class="fab fa-whatsapp"></i> ${t("contact")}</a>
+      <a class="btn btn-wa" target="_blank" rel="noopener" href="${contactUrl(x)}"><i class="fab fa-whatsapp"></i> ${t("contact")}</a>
     </div></div>`;
   }).join("");
 }
@@ -303,7 +363,10 @@ function openDlg(m){
   $("dlgTitle").textContent = m === "sell" ? t("sellT") : t("buyT");
   $("priceLbl").textContent = m === "sell" ? t("priceS") : t("priceB");
   $("condWrap").style.display = m === "sell" && !["restaurants","hotels","tourism","nightlife","services","jobs"].includes($("aCat").value) ? "" : "none";
-  $("photoNote").style.display = m === "sell" ? "" : "none";
+  $("photoNote").style.display = m === "sell" && !DB ? "" : "none";
+  $("photoWrap").style.display = m === "sell" && DB ? "" : "none";
+  $("submitTxt").textContent = DB ? (m === "sell" ? t("submit") : t("submitB")) : t("send");
+  $("thumbs").innerHTML = "";
   if (state.cat !== "all") $("aCat").value = state.cat;
   fillSub();
   if (state.sub !== "all") $("aSub").value = state.sub;
@@ -313,6 +376,7 @@ function openDlg(m){
 
 document.addEventListener("click", e => {
   const o = e.target.closest("[data-open]"); if (o) openDlg(o.dataset.open);
+  const it = e.target.closest(".item"); if (it && !e.target.closest("a")) showDetail(it.dataset.id);
   const c = e.target.closest(".cat"); if (c){ state.cat = state.cat === c.dataset.c ? "all" : c.dataset.c; state.sub = "all"; applyLang(); }
   const sb = e.target.closest(".sub"); if (sb){ state.sub = sb.dataset.s; applyLang(); }
   const tb = e.target.closest(".tab"); if (tb){ document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x===tb)); state.type = tb.dataset.type; render(); }
@@ -323,35 +387,52 @@ $("go").onclick = () => { state.q = $("q").value.trim(); if (state.cat !== $("fC
 $("q").addEventListener("input", () => { state.q = $("q").value.trim(); render(); });
 $("fCat").onchange = () => { state.cat = $("fCat").value; state.sub = "all"; applyLang(); };
 $("aCat").onchange = fillSub;
+$("aPhotos").onchange = () => { const fs = Array.from($("aPhotos").files).slice(0,5); $("thumbs").innerHTML = ""; fs.forEach(f => { const i = document.createElement("img"); i.src = URL.createObjectURL(f); $("thumbs").appendChild(i); }); };
 $("fCity").onchange = () => { state.city = $("fCity").value; render(); };
 
-$("adForm").addEventListener("submit", e => {
+$("adForm").addEventListener("submit", async e => {
   e.preventDefault();
   const title = $("aTitle").value.trim(), name = $("aName").value.trim();
   const phone = $("aPhone").value.replace(/[\s-]/g, "");
   if (title.length < 3) return $("err").textContent = t("eTitle");
   if (name.length < 2) return $("err").textContent = t("eName");
   if (!/^(\+212|00212|0)[5-7]\d{8}$|^(\+|00)[1-9]\d{7,14}$/.test(phone)) return $("err").textContent = t("ePhone");
+  if (DB && !$("aConsent").checked) return $("err").textContent = t("eConsent");
+  $("err").textContent = "";
   const price = $("aPrice").value;
+  const hasSub = (SUBS[$("aCat").value]||[]).length;
+  const showCond = mode === "sell" && $("condWrap").style.display !== "none";
   const lines = [
     "🛒 " + (mode === "sell" ? t("msgSell") : t("msgBuy")),
     t("kTitle") + ": " + title,
     t("kCat") + ": " + catName($("aCat").value),
-    (SUBS[$("aCat").value]||[]).length ? t("kSub") + ": " + subName($("aCat").value, $("aSub").value) : "",
+    hasSub ? t("kSub") + ": " + subName($("aCat").value, $("aSub").value) : "",
     t("kCity") + ": " + $("aCity").value,
     price ? (mode === "sell" ? t("kPrice") : t("kBudget")) + ": " + price + " MAD" : "",
-    mode === "sell" && $("condWrap").style.display !== "none" ? t("kCond") + ": " + $("aCond").value : "",
+    showCond ? t("kCond") + ": " + $("aCond").value : "",
     $("aDesc").value.trim() ? t("kDesc") + ": " + $("aDesc").value.trim() : "",
     t("kName") + ": " + name,
     t("kPhone") + ": " + phone
   ].filter(Boolean);
-  window.open(wa(lines.join("\n")), "_blank");
-  $("dlg").close(); $("adForm").reset();
+  const viaWhatsApp = () => { window.location.href = wa(lines.join("\n")); };
+  if (!DB){ window.open(wa(lines.join("\n")), "_blank"); $("dlg").close(); $("adForm").reset(); return; }
+  const btn = $("submitBtn"); btn.disabled = true; $("submitTxt").textContent = t("sending");
+  try {
+    const images = mode === "sell" && $("aPhotos").files.length ? await uploadImages($("aPhotos").files) : [];
+    await insertAd({ type: mode, category: $("aCat").value, subcategory: hasSub ? $("aSub").value : null, title, description: $("aDesc").value.trim() || null, city: $("aCity").value, price: price ? Number(price) : null, condition: showCond ? $("aCond").value : null, name, phone, images, lang, status: "pending" });
+    $("dlg").close(); $("adForm").reset(); $("thumbs").innerHTML = "";
+    toast(t("sent"));
+  } catch (err) {
+    console.error(err); toast(t("eSend")); setTimeout(viaWhatsApp, 1200);
+  } finally { btn.disabled = false; $("submitTxt").textContent = mode === "sell" ? t("submit") : t("submitB"); }
 });
 
 $("y").textContent = new Date().getFullYear();
 applyLang();
-fetch("/listings.json", {cache:"no-store"}).then(r => r.json()).then(d => { LIST = Array.isArray(d.listings) ? d.listings : []; render(); }).catch(() => render());
+Promise.all([
+  fetch("/listings.json", {cache:"no-store"}).then(r => r.json()).then(d => Array.isArray(d.listings) ? d.listings : []).catch(() => []),
+  DB ? fetch(DB.supabaseUrl + "/rest/v1/listings?select=id,created_at,type,category,subcategory,title,description,city,price,condition,name,phone,images&status=eq.approved&order=created_at.desc&limit=500", { headers:{ apikey: DB.supabaseAnonKey, Authorization:"Bearer " + DB.supabaseAnonKey } }).then(r => r.ok ? r.json() : []).catch(() => []) : Promise.resolve([])
+]).then(([a, b]) => { LIST = b.map(x => ({...x, id: "m" + x.id})).concat(a); render(); });
 </script>
 <script src="/lang.js"></script>
 </body>
