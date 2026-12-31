@@ -67,7 +67,7 @@
     ".gl-sep{border-top:1px solid #e5e9ec;margin:6px 4px}" +
     ".goog-te-banner-frame,.skiptranslate iframe,#goog-gt-tt,.goog-te-balloon-frame,.VIpgJd-ZVi9od-ORHb-OEVmcd,.VIpgJd-ZVi9od-aZ2wEe-wOHMyf{display:none!important}" +
     "body{top:0!important}.goog-text-highlight{background:none!important;box-shadow:none!important}" +
-    "#gt-el{display:none}";
+    "#gt-el{display:none}@media(max-width:480px){.gl-btn span{display:none}.logo{font-size:1rem!important}}";
   document.head.appendChild(css);
 
   var wrap = document.createElement("div");
