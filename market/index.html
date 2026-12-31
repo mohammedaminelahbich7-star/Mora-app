@@ -353,5 +353,6 @@ $("y").textContent = new Date().getFullYear();
 applyLang();
 fetch("/listings.json", {cache:"no-store"}).then(r => r.json()).then(d => { LIST = Array.isArray(d.listings) ? d.listings : []; render(); }).catch(() => render());
 </script>
+<script src="/lang.js"></script>
 </body>
 </html>
