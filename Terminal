@@ -1,3 +1,0 @@
-git add .
-git commit -m "Add basic Node.js backend for Morocco Everything"
-git push origin main
