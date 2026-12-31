@@ -1,4 +1,4 @@
 {
-  "_how_to_add": "Add one object per approved ad inside 'listings'. type: sell or buy. category: one of the ids in market/index.html (realestate, cars, phones, electronics, home, appliances, fashion, beauty, kids, sports, bikes, crafts, food, agri, animals, tools, books, services, jobs, other). image: optional https link. date: YYYY-MM-DD.",
+  "_how_to_add": "Add one object per approved ad inside 'listings': {id, type: sell|buy, category, subcategory, title, city, price, image (optional https), date YYYY-MM-DD}. Category and subcategory ids are listed in CATS and SUBS in market/index.html (e.g. restaurants/seafood, hotels/riad, tourism/desert, nightlife/clubs, crafts/carpets).",
   "listings": []
 }
