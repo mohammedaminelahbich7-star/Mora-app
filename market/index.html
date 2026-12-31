@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>سوق كل شيء | Morocco Everything</title>
-  <meta name="description" content="سوق Morocco Everything: بيع وشراء كل المنتوجات في المغرب — عقارات، سيارات، هواتف، أثاث، ملابس، صناعة تقليدية والمزيد.">
+  <meta name="description" content="سوق Morocco Everything: بيع وشراء كل شيء في المغرب — عقارات، سيارات، مطاعم، فنادق، مزارات، ملاهي ليلية، صناعة تقليدية، هواتف والمزيد.">
   <meta name="theme-color" content="#0f4c2a">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="/manifest.webmanifest">
@@ -44,6 +44,10 @@
     .cat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 8px;text-align:center;cursor:pointer;transition:.2s;font-weight:600;font-size:.9rem}
     .cat i{display:block;font-size:1.4rem;color:var(--green-2);margin-bottom:6px}
     .cat:hover,.cat.on{border-color:var(--green-2);background:rgba(26,122,67,.07)}
+    .subs{display:flex;gap:8px;flex-wrap:wrap;margin:-10px 0 18px}
+    .subs:empty{display:none}
+    .sub{padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit;font-size:.88rem;font-weight:600}
+    .sub.on{background:var(--gold);border-color:var(--gold)}
     .tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
     .tab{padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit;font-weight:600}
     .tab.on{background:var(--green);color:#fff;border-color:var(--green)}
@@ -111,6 +115,7 @@
   </div>
 
   <div class="cats" id="cats"></div>
+  <div class="subs" id="subs"></div>
 
   <div class="tabs">
     <button class="tab on" data-type="all" data-t="all"></button>
@@ -137,6 +142,7 @@
       <div><label data-t="fCat"></label><select class="field" id="aCat"></select></div>
       <div><label data-t="fCity"></label><select class="field" id="aCity"></select></div>
     </div>
+    <div id="aSubWrap"><label data-t="fSub"></label><select class="field" id="aSub"></select></div>
     <div class="row">
       <div><label id="priceLbl"></label><input class="field" id="aPrice" type="number" min="0" inputmode="numeric" placeholder="MAD"></div>
       <div id="condWrap"><label data-t="fCond"></label><select class="field" id="aCond"></select></div>
@@ -163,6 +169,11 @@ const CATS = [
   ["realestate","fa-house-chimney","عقارات","Immobilier","Real estate"],
   ["cars","fa-car-side","سيارات","Voitures","Cars"],
   ["bikes","fa-motorcycle","دراجات ومواتر","Motos et vélos","Motorbikes & bikes"],
+  ["restaurants","fa-utensils","مطاعم","Restaurants","Restaurants"],
+  ["hotels","fa-hotel","فنادق وإقامات","Hôtels et hébergements","Hotels & stays"],
+  ["tourism","fa-mountain-sun","مزارات وسياحة","Sites et tourisme","Sights & tourism"],
+  ["nightlife","fa-champagne-glasses","ملاهي وسهرات","Vie nocturne","Nightlife"],
+  ["crafts","fa-gem","صناعة تقليدية","Artisanat","Moroccan crafts"],
   ["phones","fa-mobile-screen","هواتف","Téléphones","Phones"],
   ["electronics","fa-laptop","إلكترونيات وحواسيب","Électronique","Electronics"],
   ["appliances","fa-blender","أجهزة منزلية","Électroménager","Appliances"],
@@ -171,7 +182,6 @@ const CATS = [
   ["beauty","fa-spa","تجميل وعناية","Beauté","Beauty"],
   ["kids","fa-baby","أطفال ورضع","Enfants","Kids & baby"],
   ["sports","fa-futbol","رياضة وترفيه","Sport et loisirs","Sports & leisure"],
-  ["crafts","fa-gem","صناعة تقليدية","Artisanat","Moroccan crafts"],
   ["food","fa-jar","منتوجات محلية","Produits du terroir","Local products"],
   ["agri","fa-tractor","فلاحة","Agriculture","Agriculture"],
   ["animals","fa-paw","حيوانات","Animaux","Animals"],
@@ -181,22 +191,51 @@ const CATS = [
   ["jobs","fa-briefcase","وظائف","Emplois","Jobs"],
   ["other","fa-box-open","أخرى","Autres","Other"]
 ];
+// الفئات الفرعية: [id, عربي, français, English]
+const SUBS = {
+  realestate:[["apt","شقق","Appartements","Apartments"],["villa","فيلات","Villas","Villas"],["riad","رياض ودور تقليدية","Riads","Riads"],["land","أراضي","Terrains","Land"],["shop","محلات تجارية","Commerces","Shops"],["office","مكاتب","Bureaux","Offices"],["farm","ضيعات","Fermes","Farms"],["rent","كراء","Location","For rent"],["holiday","كراء العطل","Location vacances","Holiday rentals"]],
+  cars:[["sedan","سيارات سياحية","Berlines","Sedans"],["suv","رباعية الدفع SUV","SUV et 4x4","SUVs & 4x4"],["utility","نفعية وشاحنات","Utilitaires","Vans & trucks"],["rental","كراء السيارات","Location de voitures","Car rental"],["parts","قطع الغيار","Pièces détachées","Spare parts"],["accessories","إكسسوارات","Accessoires","Accessories"]],
+  bikes:[["scooter","سكوتر","Scooters","Scooters"],["moto","موطورات","Motos","Motorcycles"],["bicycle","دراجات هوائية","Vélos","Bicycles"],["ebike","دراجات كهربائية","Vélos électriques","E-bikes"],["parts","قطع وإكسسوارات","Pièces et accessoires","Parts & gear"]],
+  restaurants:[["moroccan","مطبخ مغربي تقليدي","Cuisine marocaine","Moroccan cuisine"],["seafood","سمك ومأكولات بحرية","Poissons et fruits de mer","Seafood"],["grill","مشويات وشواء","Grillades","Grills"],["fastfood","وجبات سريعة","Restauration rapide","Fast food"],["streetfood","أكل الشارع","Street food","Street food"],["cafe","مقاهي","Cafés","Cafés"],["pastry","حلويات ومخابز","Pâtisseries et boulangeries","Pastry & bakeries"],["intl","مطاعم عالمية","Cuisine internationale","International"],["vegan","نباتي وصحي","Végétarien et sain","Vegetarian & healthy"],["catering","ممون حفلات","Traiteur","Catering"],["family","مطاعم عائلية","Restaurants familiaux","Family restaurants"]],
+  hotels:[["hotel","فنادق مصنفة","Hôtels classés","Rated hotels"],["riad","رياض ودور ضيافة","Riads et maisons d'hôtes","Riads & guesthouses"],["resort","منتجعات","Resorts","Resorts"],["apart","شقق فندقية","Appart-hôtels","Aparthotels"],["hostel","نُزل الشباب","Auberges","Hostels"],["camp","مخيمات صحراوية","Bivouacs du désert","Desert camps"],["ecolodge","إقامات قروية وبيئية","Gîtes et écolodges","Rural & eco-lodges"]],
+  tourism:[["monuments","مآثر تاريخية","Monuments historiques","Historic monuments"],["medina","مدن عتيقة","Médinas","Medinas"],["museums","متاحف","Musées","Museums"],["shrines","زوايا وأضرحة","Zaouïas et mausolées","Zawiyas & shrines"],["nature","طبيعة وجبال","Nature et montagnes","Nature & mountains"],["beach","شواطئ","Plages","Beaches"],["desert","رحلات الصحراء","Excursions désert","Desert trips"],["tours","جولات ومرشدين","Visites guidées","Guided tours"],["activities","أنشطة ومغامرات","Activités et aventures","Activities & adventures"],["hammam","حمامات وسبا","Hammams et spas","Hammams & spas"]],
+  nightlife:[["clubs","ملاهي ليلية","Boîtes de nuit","Nightclubs"],["lounges","لاونج وروف توب","Lounges et rooftops","Lounges & rooftops"],["livemusic","موسيقى حية","Musique live","Live music"],["dinnershow","عشاء وعروض","Dîners-spectacles","Dinner shows"],["concerts","حفلات ومهرجانات","Concerts et festivals","Concerts & festivals"],["events","تنظيم السهرات","Organisation de soirées","Event planning"]],
+  crafts:[["carpets","زرابي","Tapis","Rugs & carpets"],["pottery","فخار وخزف","Poterie et céramique","Pottery & ceramics"],["leather","جلد وبلاغي","Maroquinerie et babouches","Leather & babouches"],["zellige","زليج","Zellige","Zellige tiles"],["wood","نجارة وخشب منقوش","Bois sculpté","Carved wood"],["metal","نحاس وفضة وفوانيس","Cuivre, argent et lanternes","Brass, silver & lanterns"],["jewelry","حلي أمازيغية","Bijoux berbères","Berber jewelry"],["caftan","قفطان وجلابة","Caftans et djellabas","Caftans & djellabas"],["embroidery","طرز وخياطة","Broderie","Embroidery"],["basketry","سلالة ودوم","Vannerie","Basketry"],["tadelakt","تادلاكت وحجر","Tadelakt et pierre","Tadelakt & stone"],["argan","أركان ومنتجات طبيعية","Argan et cosmétiques naturels","Argan & natural care"]],
+  phones:[["smartphones","هواتف ذكية","Smartphones","Smartphones"],["tablets","لوحات","Tablettes","Tablets"],["watches","ساعات ذكية","Montres connectées","Smartwatches"],["accessories","إكسسوارات","Accessoires","Accessories"],["repair","إصلاح","Réparation","Repair"]],
+  electronics:[["laptops","حواسيب محمولة","PC portables","Laptops"],["desktops","حواسيب مكتبية","PC de bureau","Desktops"],["tv","تلفزات","Télévisions","TVs"],["gaming","ألعاب فيديو","Jeux vidéo","Gaming"],["cameras","كاميرات","Appareils photo","Cameras"],["audio","صوتيات","Audio","Audio"]],
+  appliances:[["fridge","ثلاجات","Réfrigérateurs","Fridges"],["washer","آلات الغسيل","Lave-linge","Washing machines"],["kitchen","أجهزة المطبخ","Cuisine","Kitchen appliances"],["ac","مكيفات وتدفئة","Climatisation et chauffage","AC & heating"],["small","أجهزة صغيرة","Petit électroménager","Small appliances"]],
+  home:[["salon","صالونات مغربية","Salons marocains","Moroccan salons"],["bedroom","غرف النوم","Chambres","Bedrooms"],["kitchen","مطابخ","Cuisines","Kitchens"],["decor","ديكور","Décoration","Decor"],["garden","حديقة","Jardin","Garden"],["lighting","إنارة","Luminaires","Lighting"]],
+  fashion:[["men","رجال","Homme","Men"],["women","نساء","Femme","Women"],["kids","أطفال","Enfants","Kids"],["shoes","أحذية","Chaussures","Shoes"],["bags","حقائب","Sacs","Bags"],["traditional","لباس تقليدي","Tenues traditionnelles","Traditional wear"],["watches","ساعات ونظارات","Montres et lunettes","Watches & glasses"]],
+  beauty:[["perfume","عطور","Parfums","Perfumes"],["makeup","مكياج","Maquillage","Makeup"],["skincare","عناية بالبشرة","Soins","Skincare"],["hair","عناية بالشعر","Cheveux","Haircare"],["salon","صالونات التجميل","Salons de beauté","Beauty salons"]],
+  kids:[["toys","ألعاب","Jouets","Toys"],["strollers","عربات ومقاعد","Poussettes et sièges","Strollers & seats"],["clothes","ملابس","Vêtements","Clothes"],["school","أدوات مدرسية","Fournitures scolaires","School supplies"]],
+  sports:[["fitness","معدات اللياقة","Fitness","Fitness gear"],["football","كرة القدم","Football","Football"],["camping","تخييم ورحلات","Camping et randonnée","Camping & hiking"],["water","رياضات مائية وسيرف","Sports nautiques et surf","Water sports & surf"],["clubs","نوادي واشتراكات","Clubs et abonnements","Clubs & memberships"]],
+  food:[["olive","زيت الزيتون","Huile d'olive","Olive oil"],["honey","عسل","Miel","Honey"],["dates","تمور","Dattes","Dates"],["spices","توابل","Épices","Spices"],["amlou","أملو ومنتجات أركان","Amlou et argan","Amlou & argan"],["sweets","حلويات تقليدية","Pâtisseries traditionnelles","Traditional sweets"],["tea","أتاي وأعشاب","Thé et herbes","Tea & herbs"]],
+  agri:[["machines","آلات فلاحية","Machines agricoles","Farm machinery"],["seeds","بذور وأسمدة","Semences et engrais","Seeds & fertilizer"],["livestock","مواشي","Bétail","Livestock"],["irrigation","سقي","Irrigation","Irrigation"],["harvest","محاصيل","Récoltes","Harvests"]],
+  animals:[["sheep","أغنام وماعز","Moutons et chèvres","Sheep & goats"],["horses","خيول","Chevaux","Horses"],["birds","طيور","Oiseaux","Birds"],["pets","حيوانات أليفة","Animaux de compagnie","Pets"],["supplies","أكل ولوازم","Nourriture et accessoires","Food & supplies"]],
+  tools:[["construction","مواد البناء","Matériaux de construction","Building materials"],["power","أدوات كهربائية","Outillage électrique","Power tools"],["industrial","معدات صناعية","Équipement industriel","Industrial equipment"],["pro","معدات المهنيين","Matériel professionnel","Professional equipment"]],
+  books:[["school","كتب مدرسية وجامعية","Manuels scolaires","Textbooks"],["law","كتب القانون","Livres de droit","Law books"],["religion","كتب دينية","Livres religieux","Religious books"],["courses","دروس خصوصية","Cours particuliers","Private lessons"],["languages","تعلم اللغات","Langues","Languages"]],
+  services:[["repair","إصلاح وصيانة","Réparation","Repairs"],["cleaning","تنظيف","Ménage","Cleaning"],["moving","نقل وترحيل","Déménagement","Moving"],["transport","نقل الأشخاص","Transport","Transport"],["events","حفلات وأعراس","Mariages et fêtes","Weddings & events"],["design","تصميم وبرمجة","Design et développement","Design & development"],["legal","خدمات قانونية","Services juridiques","Legal services"],["health","صحة","Santé","Health"]],
+  jobs:[["offers","عروض شغل","Offres d'emploi","Job offers"],["seekers","طلبات شغل","Demandes d'emploi","Job seekers"],["freelance","عمل حر","Freelance","Freelance"],["internships","تداريب","Stages","Internships"]],
+  other:[]
+};
 const CITIES = ["Casablanca","Rabat","Marrakech","Fès","Tanger","Agadir","Meknès","Oujda","Kénitra","Tétouan","Safi","El Jadida","Béni Mellal","Nador","Laâyoune","Dakhla"];
 
 const L = {
-ar:{dir:"rtl",title:"سوق كل شيء",sub:"بيع واشري أي منتوج فالمغرب، مباشرة بين الناس وبلا سمسرة.",postSell:"بيع منتوج",postBuy:"قول شنو بغيتي تشري",search:"قلب على أي منتوج...",allCats:"كل الفئات",allCities:"كل المدن",all:"الكل",forSale:"للبيع",wanted:"مطلوب للشراء",sellPill:"للبيع",buyPill:"مطلوب",contact:"تواصل",emptyH:"كن أول من ينشر هنا",emptyP:"ما كاين حتى إعلان فهاد الاختيار دابا. نشر إعلانك وغادي يبان هنا بعد المراجعة.",s1h:"عاين قبل ما تخلص",s1:"شوف المنتوج بعينيك وتأكد منو قبل الدفع.",s2h:"ما تصيفطش الفلوس مسبقاً",s2:"تجنب أي تحويل قبل الاستلام، وتلاقاو فبلاصة عامة.",s3h:"عقد للأشياء الكبيرة",s3:"للعقار والسيارات استعمل نموذج العقد ديالنا.",sellT:"نشر إعلان بيع",buyT:"طلب شراء",fTitle:"العنوان",pTitle:"مثلاً: iPhone 13 128GB",fCat:"الفئة",fCity:"المدينة",priceS:"الثمن (درهم)",priceB:"الميزانية (درهم)",fCond:"الحالة",conds:["جديد","مستعمل كالجديد","مستعمل"],fDesc:"الوصف",pDesc:"التفاصيل المهمة...",fName:"الاسم",fPhone:"الهاتف",photo:"من بعد ما تصيفط، زيد التصاور فنفس محادثة الواتساب.",send:"صيفط فواتساب",eTitle:"كتب عنوان واضح.",ePhone:"رقم الهاتف غير صحيح.",eName:"كتب سميتك.",terms:"الشروط والخصوصية",msgSell:"إعلان بيع جديد",msgBuy:"طلب شراء جديد",kTitle:"العنوان",kCat:"الفئة",kCity:"المدينة",kPrice:"الثمن",kBudget:"الميزانية",kCond:"الحالة",kDesc:"الوصف",kName:"الاسم",kPhone:"الهاتف",ask:"سلام، مهتم بالإعلان: "},
-fr:{dir:"ltr",title:"Le marché de tout",sub:"Achetez et vendez tout au Maroc, de particulier à particulier, sans intermédiaire.",postSell:"Vendre un produit",postBuy:"Je cherche à acheter",search:"Rechercher un produit...",allCats:"Toutes catégories",allCities:"Toutes les villes",all:"Tout",forSale:"À vendre",wanted:"Recherché",sellPill:"À vendre",buyPill:"Recherché",contact:"Contacter",emptyH:"Soyez le premier à publier",emptyP:"Aucune annonce pour ce choix pour l'instant. Publiez la vôtre : elle apparaîtra ici après vérification.",s1h:"Voyez avant de payer",s1:"Examinez le produit vous-même avant tout paiement.",s2h:"Pas d'avance d'argent",s2:"Évitez tout virement avant réception et rencontrez-vous dans un lieu public.",s3h:"Un contrat pour les gros achats",s3:"Pour l'immobilier et les voitures, utilisez notre modèle de contrat.",sellT:"Publier une annonce de vente",buyT:"Demande d'achat",fTitle:"Titre",pTitle:"Ex. : iPhone 13 128 Go",fCat:"Catégorie",fCity:"Ville",priceS:"Prix (MAD)",priceB:"Budget (MAD)",fCond:"État",conds:["Neuf","Comme neuf","Occasion"],fDesc:"Description",pDesc:"Les détails importants...",fName:"Nom",fPhone:"Téléphone",photo:"Après l'envoi, ajoutez les photos dans la même conversation WhatsApp.",send:"Envoyer sur WhatsApp",eTitle:"Indiquez un titre clair.",ePhone:"Numéro de téléphone invalide.",eName:"Indiquez votre nom.",terms:"Conditions et confidentialité",msgSell:"Nouvelle annonce de vente",msgBuy:"Nouvelle demande d'achat",kTitle:"Titre",kCat:"Catégorie",kCity:"Ville",kPrice:"Prix",kBudget:"Budget",kCond:"État",kDesc:"Description",kName:"Nom",kPhone:"Téléphone",ask:"Bonjour, je suis intéressé(e) par l'annonce : "},
-en:{dir:"ltr",title:"The everything market",sub:"Buy and sell anything in Morocco, person to person, with no brokers.",postSell:"Sell a product",postBuy:"Post what you want to buy",search:"Search any product...",allCats:"All categories",allCities:"All cities",all:"All",forSale:"For sale",wanted:"Wanted",sellPill:"For sale",buyPill:"Wanted",contact:"Contact",emptyH:"Be the first to post here",emptyP:"No ads match this choice yet. Post yours and it will appear here after review.",s1h:"See it before you pay",s1:"Inspect the item yourself before any payment.",s2h:"No money upfront",s2:"Avoid transfers before delivery, and meet in a public place.",s3h:"A contract for big deals",s3:"For property and cars, use our contract template.",sellT:"Post a sale ad",buyT:"Buy request",fTitle:"Title",pTitle:"e.g. iPhone 13 128GB",fCat:"Category",fCity:"City",priceS:"Price (MAD)",priceB:"Budget (MAD)",fCond:"Condition",conds:["New","Like new","Used"],fDesc:"Description",pDesc:"Key details...",fName:"Name",fPhone:"Phone",photo:"After sending, add photos in the same WhatsApp chat.",send:"Send on WhatsApp",eTitle:"Add a clear title.",ePhone:"Invalid phone number.",eName:"Add your name.",terms:"Terms and privacy",msgSell:"New sale ad",msgBuy:"New buy request",kTitle:"Title",kCat:"Category",kCity:"City",kPrice:"Price",kBudget:"Budget",kCond:"Condition",kDesc:"Description",kName:"Name",kPhone:"Phone",ask:"Hello, I'm interested in the ad: "}
+ar:{fSub:"النوع",kSub:"النوع",dir:"rtl",title:"سوق كل شيء",sub:"بيع واشري أي منتوج فالمغرب، مباشرة بين الناس وبلا سمسرة.",postSell:"بيع منتوج",postBuy:"قول شنو بغيتي تشري",search:"قلب على أي منتوج...",allCats:"كل الفئات",allCities:"كل المدن",all:"الكل",forSale:"للبيع",wanted:"مطلوب للشراء",sellPill:"للبيع",buyPill:"مطلوب",contact:"تواصل",emptyH:"كن أول من ينشر هنا",emptyP:"ما كاين حتى إعلان فهاد الاختيار دابا. نشر إعلانك وغادي يبان هنا بعد المراجعة.",s1h:"عاين قبل ما تخلص",s1:"شوف المنتوج بعينيك وتأكد منو قبل الدفع.",s2h:"ما تصيفطش الفلوس مسبقاً",s2:"تجنب أي تحويل قبل الاستلام، وتلاقاو فبلاصة عامة.",s3h:"عقد للأشياء الكبيرة",s3:"للعقار والسيارات استعمل نموذج العقد ديالنا.",sellT:"نشر إعلان بيع",buyT:"طلب شراء",fTitle:"العنوان",pTitle:"مثلاً: iPhone 13 128GB",fCat:"الفئة",fCity:"المدينة",priceS:"الثمن (درهم)",priceB:"الميزانية (درهم)",fCond:"الحالة",conds:["جديد","مستعمل كالجديد","مستعمل"],fDesc:"الوصف",pDesc:"التفاصيل المهمة...",fName:"الاسم",fPhone:"الهاتف",photo:"من بعد ما تصيفط، زيد التصاور فنفس محادثة الواتساب.",send:"صيفط فواتساب",eTitle:"كتب عنوان واضح.",ePhone:"رقم الهاتف غير صحيح.",eName:"كتب سميتك.",terms:"الشروط والخصوصية",msgSell:"إعلان بيع جديد",msgBuy:"طلب شراء جديد",kTitle:"العنوان",kCat:"الفئة",kCity:"المدينة",kPrice:"الثمن",kBudget:"الميزانية",kCond:"الحالة",kDesc:"الوصف",kName:"الاسم",kPhone:"الهاتف",ask:"سلام، مهتم بالإعلان: "},
+fr:{fSub:"Type",kSub:"Type",dir:"ltr",title:"Le marché de tout",sub:"Achetez et vendez tout au Maroc, de particulier à particulier, sans intermédiaire.",postSell:"Vendre un produit",postBuy:"Je cherche à acheter",search:"Rechercher un produit...",allCats:"Toutes catégories",allCities:"Toutes les villes",all:"Tout",forSale:"À vendre",wanted:"Recherché",sellPill:"À vendre",buyPill:"Recherché",contact:"Contacter",emptyH:"Soyez le premier à publier",emptyP:"Aucune annonce pour ce choix pour l'instant. Publiez la vôtre : elle apparaîtra ici après vérification.",s1h:"Voyez avant de payer",s1:"Examinez le produit vous-même avant tout paiement.",s2h:"Pas d'avance d'argent",s2:"Évitez tout virement avant réception et rencontrez-vous dans un lieu public.",s3h:"Un contrat pour les gros achats",s3:"Pour l'immobilier et les voitures, utilisez notre modèle de contrat.",sellT:"Publier une annonce de vente",buyT:"Demande d'achat",fTitle:"Titre",pTitle:"Ex. : iPhone 13 128 Go",fCat:"Catégorie",fCity:"Ville",priceS:"Prix (MAD)",priceB:"Budget (MAD)",fCond:"État",conds:["Neuf","Comme neuf","Occasion"],fDesc:"Description",pDesc:"Les détails importants...",fName:"Nom",fPhone:"Téléphone",photo:"Après l'envoi, ajoutez les photos dans la même conversation WhatsApp.",send:"Envoyer sur WhatsApp",eTitle:"Indiquez un titre clair.",ePhone:"Numéro de téléphone invalide.",eName:"Indiquez votre nom.",terms:"Conditions et confidentialité",msgSell:"Nouvelle annonce de vente",msgBuy:"Nouvelle demande d'achat",kTitle:"Titre",kCat:"Catégorie",kCity:"Ville",kPrice:"Prix",kBudget:"Budget",kCond:"État",kDesc:"Description",kName:"Nom",kPhone:"Téléphone",ask:"Bonjour, je suis intéressé(e) par l'annonce : "},
+en:{fSub:"Type",kSub:"Type",dir:"ltr",title:"The everything market",sub:"Buy and sell anything in Morocco, person to person, with no brokers.",postSell:"Sell a product",postBuy:"Post what you want to buy",search:"Search any product...",allCats:"All categories",allCities:"All cities",all:"All",forSale:"For sale",wanted:"Wanted",sellPill:"For sale",buyPill:"Wanted",contact:"Contact",emptyH:"Be the first to post here",emptyP:"No ads match this choice yet. Post yours and it will appear here after review.",s1h:"See it before you pay",s1:"Inspect the item yourself before any payment.",s2h:"No money upfront",s2:"Avoid transfers before delivery, and meet in a public place.",s3h:"A contract for big deals",s3:"For property and cars, use our contract template.",sellT:"Post a sale ad",buyT:"Buy request",fTitle:"Title",pTitle:"e.g. iPhone 13 128GB",fCat:"Category",fCity:"City",priceS:"Price (MAD)",priceB:"Budget (MAD)",fCond:"Condition",conds:["New","Like new","Used"],fDesc:"Description",pDesc:"Key details...",fName:"Name",fPhone:"Phone",photo:"After sending, add photos in the same WhatsApp chat.",send:"Send on WhatsApp",eTitle:"Add a clear title.",ePhone:"Invalid phone number.",eName:"Add your name.",terms:"Terms and privacy",msgSell:"New sale ad",msgBuy:"New buy request",kTitle:"Title",kCat:"Category",kCity:"City",kPrice:"Price",kBudget:"Budget",kCond:"Condition",kDesc:"Description",kName:"Name",kPhone:"Phone",ask:"Hello, I'm interested in the ad: "}
 };
 
 const params = new URLSearchParams(location.search);
 let lang = params.get("lang") || localStorage.getItem("mora-lang") || (document.referrer.includes("/fr/") ? "fr" : document.referrer.includes("/en/") ? "en" : "ar");
 if (!L[lang]) lang = "ar";
-let state = {cat: params.get("cat") || "all", type:"all", q:"", city:"all"};
+let state = {cat: params.get("cat") || "all", sub: params.get("sub") || "all", type:"all", q:"", city:"all"};
 let LIST = [];
 let mode = "sell";
 const $ = id => document.getElementById(id);
 const t = k => L[lang][k];
+const LI = () => ({ar:1,fr:2,en:3}[lang]);
+const subName = (c, id) => { const x = (SUBS[c]||[]).find(x => x[0] === id); return x ? x[LI()] : ""; };
 const catName = id => { const c = CATS.find(c => c[0] === id); return c ? c[{ar:2,fr:3,en:4}[lang]] : id; };
 
 function opts(sel, all, items, val){
@@ -219,7 +258,16 @@ function applyLang(){
   opts($("aCity"), null, CITIES.map(c => [c,c]));
   opts($("aCond"), null, d.conds.map(c => [c,c]));
   $("cats").innerHTML = CATS.map(c => `<div class="cat${state.cat===c[0]?" on":""}" data-c="${c[0]}"><i class="fas ${c[1]}"></i>${catName(c[0])}</div>`).join("");
+  const subs = SUBS[state.cat] || [];
+  $("subs").innerHTML = subs.length ? `<button class="sub${state.sub==="all"?" on":""}" data-s="all">${d.all}</button>` + subs.map(x => `<button class="sub${state.sub===x[0]?" on":""}" data-s="${x[0]}">${x[LI()]}</button>`).join("") : "";
+  fillSub();
   render();
+}
+function fillSub(){
+  const subs = SUBS[$("aCat").value] || [];
+  $("aSubWrap").style.display = subs.length ? "" : "none";
+  opts($("aSub"), null, subs.map(x => [x[0], x[LI()]]));
+  $("condWrap").style.display = mode === "sell" && !["restaurants","hotels","tourism","nightlife","services","jobs"].includes($("aCat").value) ? "" : "none";
 }
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
@@ -228,6 +276,7 @@ function render(){
   const q = state.q.toLowerCase();
   const items = LIST.filter(x =>
     (state.cat === "all" || x.category === state.cat) &&
+    (state.sub === "all" || x.subcategory === state.sub) &&
     (state.type === "all" || x.type === state.type) &&
     (state.city === "all" || x.city === state.city) &&
     (!q || (x.title + " " + (x.description||"")).toLowerCase().includes(q))
@@ -243,7 +292,7 @@ function render(){
     return `<div class="item"><div class="ph">${img}</div><div class="bd">
       <span class="pill ${x.type==="buy"?"buy":""}">${x.type==="buy"?t("buyPill"):t("sellPill")}</span>
       <h3>${esc(x.title)}</h3><div class="price">${price}</div>
-      <div class="meta"><i class="fas fa-location-dot"></i> ${esc(x.city)} · ${esc(catName(x.category))}</div>
+      <div class="meta"><i class="fas fa-location-dot"></i> ${esc(x.city)} · ${esc(catName(x.category))}${x.subcategory ? " › " + esc(subName(x.category, x.subcategory)) : ""}</div>
       <a class="btn btn-wa" target="_blank" rel="noopener" href="${wa(t("ask") + x.title + (x.id ? " (#" + x.id + ")" : ""))}"><i class="fab fa-whatsapp"></i> ${t("contact")}</a>
     </div></div>`;
   }).join("");
@@ -253,23 +302,27 @@ function openDlg(m){
   mode = m;
   $("dlgTitle").textContent = m === "sell" ? t("sellT") : t("buyT");
   $("priceLbl").textContent = m === "sell" ? t("priceS") : t("priceB");
-  $("condWrap").style.display = m === "sell" ? "" : "none";
+  $("condWrap").style.display = m === "sell" && !["restaurants","hotels","tourism","nightlife","services","jobs"].includes($("aCat").value) ? "" : "none";
   $("photoNote").style.display = m === "sell" ? "" : "none";
   if (state.cat !== "all") $("aCat").value = state.cat;
+  fillSub();
+  if (state.sub !== "all") $("aSub").value = state.sub;
   $("err").textContent = "";
   $("dlg").showModal();
 }
 
 document.addEventListener("click", e => {
   const o = e.target.closest("[data-open]"); if (o) openDlg(o.dataset.open);
-  const c = e.target.closest(".cat"); if (c){ state.cat = state.cat === c.dataset.c ? "all" : c.dataset.c; applyLang(); }
+  const c = e.target.closest(".cat"); if (c){ state.cat = state.cat === c.dataset.c ? "all" : c.dataset.c; state.sub = "all"; applyLang(); }
+  const sb = e.target.closest(".sub"); if (sb){ state.sub = sb.dataset.s; applyLang(); }
   const tb = e.target.closest(".tab"); if (tb){ document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x===tb)); state.type = tb.dataset.type; render(); }
   const l = e.target.closest(".lang a"); if (l){ lang = l.dataset.l; localStorage.setItem("mora-lang", lang); applyLang(); }
 });
 $("close").onclick = () => $("dlg").close();
-$("go").onclick = () => { state.q = $("q").value.trim(); state.cat = $("fCat").value; state.city = $("fCity").value; applyLang(); };
+$("go").onclick = () => { state.q = $("q").value.trim(); if (state.cat !== $("fCat").value) state.sub = "all"; state.cat = $("fCat").value; state.city = $("fCity").value; applyLang(); };
 $("q").addEventListener("input", () => { state.q = $("q").value.trim(); render(); });
-$("fCat").onchange = () => { state.cat = $("fCat").value; applyLang(); };
+$("fCat").onchange = () => { state.cat = $("fCat").value; state.sub = "all"; applyLang(); };
+$("aCat").onchange = fillSub;
 $("fCity").onchange = () => { state.city = $("fCity").value; render(); };
 
 $("adForm").addEventListener("submit", e => {
@@ -284,9 +337,10 @@ $("adForm").addEventListener("submit", e => {
     "🛒 " + (mode === "sell" ? t("msgSell") : t("msgBuy")),
     t("kTitle") + ": " + title,
     t("kCat") + ": " + catName($("aCat").value),
+    (SUBS[$("aCat").value]||[]).length ? t("kSub") + ": " + subName($("aCat").value, $("aSub").value) : "",
     t("kCity") + ": " + $("aCity").value,
     price ? (mode === "sell" ? t("kPrice") : t("kBudget")) + ": " + price + " MAD" : "",
-    mode === "sell" ? t("kCond") + ": " + $("aCond").value : "",
+    mode === "sell" && $("condWrap").style.display !== "none" ? t("kCond") + ": " + $("aCond").value : "",
     $("aDesc").value.trim() ? t("kDesc") + ": " + $("aDesc").value.trim() : "",
     t("kName") + ": " + name,
     t("kPhone") + ": " + phone
