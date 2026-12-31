@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سوق كل شيء | Morocco Everything</title>
+  <meta name="description" content="سوق Morocco Everything: بيع وشراء كل المنتوجات في المغرب — عقارات، سيارات، هواتف، أثاث، ملابس، صناعة تقليدية والمزيد.">
+  <meta name="theme-color" content="#0f4c2a">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="canonical" href="https://mora-app-six.vercel.app/market/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root{--green:#0f4c2a;--green-2:#1a7a43;--red:#c1272d;--gold:#e8b931;--ink:#0f172a;--muted:#64748b;--bg:#f6f8f7;--line:#e5e9ec;--wa:#25D366;--shadow:0 10px 30px rgba(15,23,42,.07)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Cairo',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+    html[dir=ltr] body{font-family:'Inter','Cairo',sans-serif}
+    a{color:inherit}
+    .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+    header{position:sticky;top:0;z-index:50;background:var(--green);color:#fff}
+    .nav{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+    .logo{font-weight:900;text-decoration:none;display:flex;gap:8px;align-items:center;white-space:nowrap}
+    .logo i{color:var(--gold)}
+    .nav-r{display:flex;gap:8px;align-items:center}
+    .lang a{border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:0 8px;font-size:.85rem;text-decoration:none;cursor:pointer;margin-inline-start:4px}
+    .lang a.on{background:var(--gold);color:#1b1b1b;border-color:var(--gold)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:12px;padding:11px 18px;text-decoration:none;transition:.2s}
+    .btn-gold{background:var(--gold);color:#1b1b1b}
+    .btn-primary{background:var(--green);color:#fff}
+    .btn-primary:hover{background:var(--green-2)}
+    .btn-wa{background:var(--wa);color:#fff}
+    .btn-ghost{background:#fff;color:var(--green);border:1px solid var(--line)}
+    .hero{background:linear-gradient(135deg,#0f4c2a,#1a7a43);color:#fff;padding:36px 0 70px;text-align:center}
+    .hero h1{margin:0 0 6px;font-size:clamp(1.6rem,4.5vw,2.4rem);font-weight:900}
+    .hero p{margin:0 0 18px;opacity:.92}
+    .hero .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+    .bar{background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:10px;display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;margin-top:-42px;position:relative}
+    .bar input,.bar select{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;background:#fafbfc;min-width:0}
+    @media(max-width:700px){.bar{grid-template-columns:1fr 1fr}.bar input{grid-column:1/-1}}
+    .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin:26px 0}
+    .cat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 8px;text-align:center;cursor:pointer;transition:.2s;font-weight:600;font-size:.9rem}
+    .cat i{display:block;font-size:1.4rem;color:var(--green-2);margin-bottom:6px}
+    .cat:hover,.cat.on{border-color:var(--green-2);background:rgba(26,122,67,.07)}
+    .tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+    .tab{padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit;font-weight:600}
+    .tab.on{background:var(--green);color:#fff;border-color:var(--green)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+    .item{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+    .item .ph{height:160px;background:#eef2f0;display:grid;place-items:center;color:#9fb3a8;font-size:2.4rem}
+    .item .ph img{width:100%;height:100%;object-fit:cover}
+    .item .bd{padding:12px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+    .item h3{margin:0;font-size:1rem}
+    .price{color:var(--green);font-weight:900}
+    .meta{color:var(--muted);font-size:.82rem}
+    .pill{display:inline-block;font-size:.75rem;font-weight:700;padding:1px 10px;border-radius:999px;background:var(--gold);color:#1b1b1b;width:max-content}
+    .pill.buy{background:#dbeafe;color:#1e3a8a}
+    .item .btn{margin-top:auto}
+    .empty{background:#fff;border:1px dashed var(--line);border-radius:18px;padding:40px 20px;text-align:center}
+    .empty i{font-size:2.4rem;color:var(--green-2)}
+    .empty h3{margin:10px 0 4px}
+    .empty p{color:var(--muted);margin:0 0 16px}
+    .safe{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:40px 0}
+    .safe div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+    .safe i{color:var(--red);margin-inline-end:6px}
+    .safe b{display:block;margin-bottom:4px}
+    .safe span{color:var(--muted);font-size:.9rem}
+    dialog{border:0;border-radius:20px;padding:0;width:min(520px,94vw);box-shadow:0 30px 80px rgba(0,0,0,.3)}
+    dialog::backdrop{background:rgba(15,23,42,.55)}
+    .dlg{padding:22px}
+    .dlg h2{margin:0 0 12px}
+    .dlg label{font-weight:600;font-size:.88rem}
+    .field{width:100%;padding:10px 12px;margin:4px 0 10px;border-radius:10px;border:1px solid var(--line);font:inherit;background:#fafbfc}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .err{color:var(--red);font-size:.85rem;min-height:1.2em}
+    .x{float:left;background:none;border:0;font-size:1.3rem;cursor:pointer;color:var(--muted)}
+    html[dir=ltr] .x{float:right}
+    footer{background:#0b1220;color:#94a3b8;text-align:center;padding:24px;margin-top:40px;font-size:.88rem}
+    footer a{color:#cbd5e1}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a href="/" class="logo" id="homeLink">MOROCCO EVERYTHING <i class="fas fa-crown"></i></a>
+    <div class="nav-r">
+      <span class="lang"><a data-l="ar">ع</a><a data-l="fr">FR</a><a data-l="en">EN</a></span>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1 data-t="title"></h1>
+    <p data-t="sub"></p>
+    <div class="acts">
+      <button class="btn btn-gold" data-open="sell"><i class="fas fa-plus"></i> <span data-t="postSell"></span></button>
+      <button class="btn btn-ghost" data-open="buy"><i class="fas fa-hand-holding"></i> <span data-t="postBuy"></span></button>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="bar">
+    <input id="q" type="search" data-tp="search">
+    <select id="fCat"></select>
+    <select id="fCity"></select>
+    <button class="btn btn-primary" id="go"><i class="fas fa-magnifying-glass"></i></button>
+  </div>
+
+  <div class="cats" id="cats"></div>
+
+  <div class="tabs">
+    <button class="tab on" data-type="all" data-t="all"></button>
+    <button class="tab" data-type="sell" data-t="forSale"></button>
+    <button class="tab" data-type="buy" data-t="wanted"></button>
+  </div>
+
+  <div class="grid" id="list"></div>
+
+  <div class="safe">
+    <div><b><i class="fas fa-eye"></i><span data-t="s1h"></span></b><span data-t="s1"></span></div>
+    <div><b><i class="fas fa-money-bill-wave"></i><span data-t="s2h"></span></b><span data-t="s2"></span></div>
+    <div><b><i class="fas fa-file-signature"></i><span data-t="s3h"></span></b><span data-t="s3"></span></div>
+  </div>
+</main>
+
+<dialog id="dlg">
+  <form class="dlg" id="adForm" method="dialog" novalidate>
+    <button class="x" type="button" id="close" aria-label="close">×</button>
+    <h2 id="dlgTitle"></h2>
+    <label data-t="fTitle"></label>
+    <input class="field" id="aTitle" data-tp="pTitle">
+    <div class="row">
+      <div><label data-t="fCat"></label><select class="field" id="aCat"></select></div>
+      <div><label data-t="fCity"></label><select class="field" id="aCity"></select></div>
+    </div>
+    <div class="row">
+      <div><label id="priceLbl"></label><input class="field" id="aPrice" type="number" min="0" inputmode="numeric" placeholder="MAD"></div>
+      <div id="condWrap"><label data-t="fCond"></label><select class="field" id="aCond"></select></div>
+    </div>
+    <label data-t="fDesc"></label>
+    <textarea class="field" id="aDesc" rows="3" data-tp="pDesc"></textarea>
+    <div class="row">
+      <div><label data-t="fName"></label><input class="field" id="aName" autocomplete="name"></div>
+      <div><label data-t="fPhone"></label><input class="field" id="aPhone" type="tel" inputmode="tel" placeholder="06XXXXXXXX"></div>
+    </div>
+    <p class="meta" id="photoNote" data-t="photo"></p>
+    <div class="err" id="err"></div>
+    <button class="btn btn-wa" style="width:100%" type="submit"><i class="fab fa-whatsapp"></i> <span data-t="send"></span></button>
+  </form>
+</dialog>
+
+<footer>© <span id="y">2026</span> Morocco Everything · <a href="/TERMS_PRIVACY.md" data-t="terms"></a></footer>
+
+<script>
+const WA = "212660603527";
+const wa = m => "https://wa.me/" + WA + "?text=" + encodeURIComponent(m);
+
+const CATS = [
+  ["realestate","fa-house-chimney","عقارات","Immobilier","Real estate"],
+  ["cars","fa-car-side","سيارات","Voitures","Cars"],
+  ["bikes","fa-motorcycle","دراجات ومواتر","Motos et vélos","Motorbikes & bikes"],
+  ["phones","fa-mobile-screen","هواتف","Téléphones","Phones"],
+  ["electronics","fa-laptop","إلكترونيات وحواسيب","Électronique","Electronics"],
+  ["appliances","fa-blender","أجهزة منزلية","Électroménager","Appliances"],
+  ["home","fa-couch","أثاث وديكور","Meubles et déco","Furniture & decor"],
+  ["fashion","fa-shirt","ملابس وأحذية","Mode","Fashion"],
+  ["beauty","fa-spa","تجميل وعناية","Beauté","Beauty"],
+  ["kids","fa-baby","أطفال ورضع","Enfants","Kids & baby"],
+  ["sports","fa-futbol","رياضة وترفيه","Sport et loisirs","Sports & leisure"],
+  ["crafts","fa-gem","صناعة تقليدية","Artisanat","Moroccan crafts"],
+  ["food","fa-jar","منتوجات محلية","Produits du terroir","Local products"],
+  ["agri","fa-tractor","فلاحة","Agriculture","Agriculture"],
+  ["animals","fa-paw","حيوانات","Animaux","Animals"],
+  ["tools","fa-screwdriver-wrench","معدات وأدوات","Matériel et outils","Tools & equipment"],
+  ["books","fa-book","كتب وتعليم","Livres et cours","Books & learning"],
+  ["services","fa-handshake","خدمات","Services","Services"],
+  ["jobs","fa-briefcase","وظائف","Emplois","Jobs"],
+  ["other","fa-box-open","أخرى","Autres","Other"]
+];
+const CITIES = ["Casablanca","Rabat","Marrakech","Fès","Tanger","Agadir","Meknès","Oujda","Kénitra","Tétouan","Safi","El Jadida","Béni Mellal","Nador","Laâyoune","Dakhla"];
+
+const L = {
+ar:{dir:"rtl",title:"سوق كل شيء",sub:"بيع واشري أي منتوج فالمغرب، مباشرة بين الناس وبلا سمسرة.",postSell:"بيع منتوج",postBuy:"قول شنو بغيتي تشري",search:"قلب على أي منتوج...",allCats:"كل الفئات",allCities:"كل المدن",all:"الكل",forSale:"للبيع",wanted:"مطلوب للشراء",sellPill:"للبيع",buyPill:"مطلوب",contact:"تواصل",emptyH:"كن أول من ينشر هنا",emptyP:"ما كاين حتى إعلان فهاد الاختيار دابا. نشر إعلانك وغادي يبان هنا بعد المراجعة.",s1h:"عاين قبل ما تخلص",s1:"شوف المنتوج بعينيك وتأكد منو قبل الدفع.",s2h:"ما تصيفطش الفلوس مسبقاً",s2:"تجنب أي تحويل قبل الاستلام، وتلاقاو فبلاصة عامة.",s3h:"عقد للأشياء الكبيرة",s3:"للعقار والسيارات استعمل نموذج العقد ديالنا.",sellT:"نشر إعلان بيع",buyT:"طلب شراء",fTitle:"العنوان",pTitle:"مثلاً: iPhone 13 128GB",fCat:"الفئة",fCity:"المدينة",priceS:"الثمن (درهم)",priceB:"الميزانية (درهم)",fCond:"الحالة",conds:["جديد","مستعمل كالجديد","مستعمل"],fDesc:"الوصف",pDesc:"التفاصيل المهمة...",fName:"الاسم",fPhone:"الهاتف",photo:"من بعد ما تصيفط، زيد التصاور فنفس محادثة الواتساب.",send:"صيفط فواتساب",eTitle:"كتب عنوان واضح.",ePhone:"رقم الهاتف غير صحيح.",eName:"كتب سميتك.",terms:"الشروط والخصوصية",msgSell:"إعلان بيع جديد",msgBuy:"طلب شراء جديد",kTitle:"العنوان",kCat:"الفئة",kCity:"المدينة",kPrice:"الثمن",kBudget:"الميزانية",kCond:"الحالة",kDesc:"الوصف",kName:"الاسم",kPhone:"الهاتف",ask:"سلام، مهتم بالإعلان: "},
+fr:{dir:"ltr",title:"Le marché de tout",sub:"Achetez et vendez tout au Maroc, de particulier à particulier, sans intermédiaire.",postSell:"Vendre un produit",postBuy:"Je cherche à acheter",search:"Rechercher un produit...",allCats:"Toutes catégories",allCities:"Toutes les villes",all:"Tout",forSale:"À vendre",wanted:"Recherché",sellPill:"À vendre",buyPill:"Recherché",contact:"Contacter",emptyH:"Soyez le premier à publier",emptyP:"Aucune annonce pour ce choix pour l'instant. Publiez la vôtre : elle apparaîtra ici après vérification.",s1h:"Voyez avant de payer",s1:"Examinez le produit vous-même avant tout paiement.",s2h:"Pas d'avance d'argent",s2:"Évitez tout virement avant réception et rencontrez-vous dans un lieu public.",s3h:"Un contrat pour les gros achats",s3:"Pour l'immobilier et les voitures, utilisez notre modèle de contrat.",sellT:"Publier une annonce de vente",buyT:"Demande d'achat",fTitle:"Titre",pTitle:"Ex. : iPhone 13 128 Go",fCat:"Catégorie",fCity:"Ville",priceS:"Prix (MAD)",priceB:"Budget (MAD)",fCond:"État",conds:["Neuf","Comme neuf","Occasion"],fDesc:"Description",pDesc:"Les détails importants...",fName:"Nom",fPhone:"Téléphone",photo:"Après l'envoi, ajoutez les photos dans la même conversation WhatsApp.",send:"Envoyer sur WhatsApp",eTitle:"Indiquez un titre clair.",ePhone:"Numéro de téléphone invalide.",eName:"Indiquez votre nom.",terms:"Conditions et confidentialité",msgSell:"Nouvelle annonce de vente",msgBuy:"Nouvelle demande d'achat",kTitle:"Titre",kCat:"Catégorie",kCity:"Ville",kPrice:"Prix",kBudget:"Budget",kCond:"État",kDesc:"Description",kName:"Nom",kPhone:"Téléphone",ask:"Bonjour, je suis intéressé(e) par l'annonce : "},
+en:{dir:"ltr",title:"The everything market",sub:"Buy and sell anything in Morocco, person to person, with no brokers.",postSell:"Sell a product",postBuy:"Post what you want to buy",search:"Search any product...",allCats:"All categories",allCities:"All cities",all:"All",forSale:"For sale",wanted:"Wanted",sellPill:"For sale",buyPill:"Wanted",contact:"Contact",emptyH:"Be the first to post here",emptyP:"No ads match this choice yet. Post yours and it will appear here after review.",s1h:"See it before you pay",s1:"Inspect the item yourself before any payment.",s2h:"No money upfront",s2:"Avoid transfers before delivery, and meet in a public place.",s3h:"A contract for big deals",s3:"For property and cars, use our contract template.",sellT:"Post a sale ad",buyT:"Buy request",fTitle:"Title",pTitle:"e.g. iPhone 13 128GB",fCat:"Category",fCity:"City",priceS:"Price (MAD)",priceB:"Budget (MAD)",fCond:"Condition",conds:["New","Like new","Used"],fDesc:"Description",pDesc:"Key details...",fName:"Name",fPhone:"Phone",photo:"After sending, add photos in the same WhatsApp chat.",send:"Send on WhatsApp",eTitle:"Add a clear title.",ePhone:"Invalid phone number.",eName:"Add your name.",terms:"Terms and privacy",msgSell:"New sale ad",msgBuy:"New buy request",kTitle:"Title",kCat:"Category",kCity:"City",kPrice:"Price",kBudget:"Budget",kCond:"Condition",kDesc:"Description",kName:"Name",kPhone:"Phone",ask:"Hello, I'm interested in the ad: "}
+};
+
+const params = new URLSearchParams(location.search);
+let lang = params.get("lang") || localStorage.getItem("mora-lang") || (document.referrer.includes("/fr/") ? "fr" : document.referrer.includes("/en/") ? "en" : "ar");
+if (!L[lang]) lang = "ar";
+let state = {cat: params.get("cat") || "all", type:"all", q:"", city:"all"};
+let LIST = [];
+let mode = "sell";
+const $ = id => document.getElementById(id);
+const t = k => L[lang][k];
+const catName = id => { const c = CATS.find(c => c[0] === id); return c ? c[{ar:2,fr:3,en:4}[lang]] : id; };
+
+function opts(sel, all, items, val){
+  sel.innerHTML = (all ? `<option value="all">${all}</option>` : "") + items.map(([v,l]) => `<option value="${v}">${l}</option>`).join("");
+  if (val) sel.value = val;
+}
+
+function applyLang(){
+  const d = L[lang];
+  document.documentElement.lang = lang; document.documentElement.dir = d.dir;
+  document.querySelectorAll("[data-t]").forEach(e => e.textContent = d[e.dataset.t]);
+  document.querySelectorAll("[data-tp]").forEach(e => e.placeholder = d[e.dataset.tp]);
+  document.querySelectorAll(".lang a").forEach(a => a.classList.toggle("on", a.dataset.l === lang));
+  $("homeLink").href = lang === "ar" ? "/" : "/" + lang + "/";
+  document.title = d.title + " | Morocco Everything";
+  const catItems = CATS.map(c => [c[0], catName(c[0])]);
+  opts($("fCat"), d.allCats, catItems, state.cat);
+  opts($("fCity"), d.allCities, CITIES.map(c => [c,c]), state.city);
+  opts($("aCat"), null, catItems);
+  opts($("aCity"), null, CITIES.map(c => [c,c]));
+  opts($("aCond"), null, d.conds.map(c => [c,c]));
+  $("cats").innerHTML = CATS.map(c => `<div class="cat${state.cat===c[0]?" on":""}" data-c="${c[0]}"><i class="fas ${c[1]}"></i>${catName(c[0])}</div>`).join("");
+  render();
+}
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+
+function render(){
+  const q = state.q.toLowerCase();
+  const items = LIST.filter(x =>
+    (state.cat === "all" || x.category === state.cat) &&
+    (state.type === "all" || x.type === state.type) &&
+    (state.city === "all" || x.city === state.city) &&
+    (!q || (x.title + " " + (x.description||"")).toLowerCase().includes(q))
+  ).sort((a,b) => String(b.date||"").localeCompare(String(a.date||"")));
+  if (!items.length){
+    $("list").innerHTML = `<div class="empty" style="grid-column:1/-1"><i class="fas fa-store"></i><h3>${t("emptyH")}</h3><p>${t("emptyP")}</p><button class="btn btn-gold" data-open="sell"><i class="fas fa-plus"></i> ${t("postSell")}</button></div>`;
+    return;
+  }
+  $("list").innerHTML = items.map(x => {
+    const icon = (CATS.find(c => c[0]===x.category)||CATS[CATS.length-1])[1];
+    const img = /^https:\/\//.test(x.image||"") ? `<img src="${esc(x.image)}" alt="${esc(x.title)}" loading="lazy">` : `<i class="fas ${icon}"></i>`;
+    const price = x.price ? Number(x.price).toLocaleString(lang==="ar"?"ar-MA":lang) + " MAD" : "";
+    return `<div class="item"><div class="ph">${img}</div><div class="bd">
+      <span class="pill ${x.type==="buy"?"buy":""}">${x.type==="buy"?t("buyPill"):t("sellPill")}</span>
+      <h3>${esc(x.title)}</h3><div class="price">${price}</div>
+      <div class="meta"><i class="fas fa-location-dot"></i> ${esc(x.city)} · ${esc(catName(x.category))}</div>
+      <a class="btn btn-wa" target="_blank" rel="noopener" href="${wa(t("ask") + x.title + (x.id ? " (#" + x.id + ")" : ""))}"><i class="fab fa-whatsapp"></i> ${t("contact")}</a>
+    </div></div>`;
+  }).join("");
+}
+
+function openDlg(m){
+  mode = m;
+  $("dlgTitle").textContent = m === "sell" ? t("sellT") : t("buyT");
+  $("priceLbl").textContent = m === "sell" ? t("priceS") : t("priceB");
+  $("condWrap").style.display = m === "sell" ? "" : "none";
+  $("photoNote").style.display = m === "sell" ? "" : "none";
+  if (state.cat !== "all") $("aCat").value = state.cat;
+  $("err").textContent = "";
+  $("dlg").showModal();
+}
+
+document.addEventListener("click", e => {
+  const o = e.target.closest("[data-open]"); if (o) openDlg(o.dataset.open);
+  const c = e.target.closest(".cat"); if (c){ state.cat = state.cat === c.dataset.c ? "all" : c.dataset.c; applyLang(); }
+  const tb = e.target.closest(".tab"); if (tb){ document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x===tb)); state.type = tb.dataset.type; render(); }
+  const l = e.target.closest(".lang a"); if (l){ lang = l.dataset.l; localStorage.setItem("mora-lang", lang); applyLang(); }
+});
+$("close").onclick = () => $("dlg").close();
+$("go").onclick = () => { state.q = $("q").value.trim(); state.cat = $("fCat").value; state.city = $("fCity").value; applyLang(); };
+$("q").addEventListener("input", () => { state.q = $("q").value.trim(); render(); });
+$("fCat").onchange = () => { state.cat = $("fCat").value; applyLang(); };
+$("fCity").onchange = () => { state.city = $("fCity").value; render(); };
+
+$("adForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const title = $("aTitle").value.trim(), name = $("aName").value.trim();
+  const phone = $("aPhone").value.replace(/[\s-]/g, "");
+  if (title.length < 3) return $("err").textContent = t("eTitle");
+  if (name.length < 2) return $("err").textContent = t("eName");
+  if (!/^(\+212|00212|0)[5-7]\d{8}$|^(\+|00)[1-9]\d{7,14}$/.test(phone)) return $("err").textContent = t("ePhone");
+  const price = $("aPrice").value;
+  const lines = [
+    "🛒 " + (mode === "sell" ? t("msgSell") : t("msgBuy")),
+    t("kTitle") + ": " + title,
+    t("kCat") + ": " + catName($("aCat").value),
+    t("kCity") + ": " + $("aCity").value,
+    price ? (mode === "sell" ? t("kPrice") : t("kBudget")) + ": " + price + " MAD" : "",
+    mode === "sell" ? t("kCond") + ": " + $("aCond").value : "",
+    $("aDesc").value.trim() ? t("kDesc") + ": " + $("aDesc").value.trim() : "",
+    t("kName") + ": " + name,
+    t("kPhone") + ": " + phone
+  ].filter(Boolean);
+  window.open(wa(lines.join("\n")), "_blank");
+  $("dlg").close(); $("adForm").reset();
+});
+
+$("y").textContent = new Date().getFullYear();
+applyLang();
+fetch("/listings.json", {cache:"no-store"}).then(r => r.json()).then(d => { LIST = Array.isArray(d.listings) ? d.listings : []; render(); }).catch(() => render());
+</script>
+</body>
+</html>

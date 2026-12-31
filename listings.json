@@ -1,0 +1,4 @@
+{
+  "_how_to_add": "Add one object per approved ad inside 'listings'. type: sell or buy. category: one of the ids in market/index.html (realestate, cars, phones, electronics, home, appliances, fashion, beauty, kids, sports, bikes, crafts, food, agri, animals, tools, books, services, jobs, other). image: optional https link. date: YYYY-MM-DD.",
+  "listings": []
+}
