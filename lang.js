@@ -24,6 +24,9 @@
 
   var pageLang = (document.documentElement.lang || "ar").slice(0, 2);
   var isMarket = location.pathname.indexOf("/market") === 0;
+  var p0 = location.pathname;
+  var hasNative = p0 === "/" || p0 === "/index.html" || p0.indexOf("/fr") === 0 || p0.indexOf("/en") === 0 || isMarket;
+  if (!hasNative) NATIVE = { ar: p0 };
 
   function getCookie() {
     var m = document.cookie.match(/(?:^|;\s*)googtrans=([^;]+)/);
