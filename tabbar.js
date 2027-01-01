@@ -55,7 +55,7 @@
     document.head.appendChild(hc);
     Array.prototype.slice.call(navR.children).forEach(function (c) { if (c.tagName === "A") c.remove(); });
     var box = document.createElement("span"); box.style.display = "contents";
-    box.innerHTML = '<a class="nl" href="/market/' + q + '">' + H[0] + '</a><a class="nl" href="/discover/">' + H[1] + '</a><a class="nl" href="' + home + '#legal">' + H[2] + '</a><button class="nl" type="button" data-ma>' + H[3] + '</button><a class="post" href="/market/' + q + '#sell"><i class="fas fa-plus"></i><span>' + H[4] + "</span></a>";
+    box.innerHTML = '<a class="nl" href="/market/' + q + '">' + H[0] + '</a><a class="nl" href="/discover/">' + H[1] + '</a><a class="nl" href="/legal/">' + H[2] + '</a><button class="nl" type="button" data-ma>' + H[3] + '</button><a class="post" href="/market/' + q + '#sell"><i class="fas fa-plus"></i><span>' + H[4] + "</span></a>";
     navR.insertBefore(box, navR.firstChild);
     box.addEventListener("click", function (e) {
       var t = e.target.closest("[data-ma]"); if (t) { e.preventDefault(); if (window.MoraAssistant) window.MoraAssistant.open(); return; }
