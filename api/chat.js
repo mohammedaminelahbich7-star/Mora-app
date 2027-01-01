@@ -23,22 +23,25 @@ module.exports = async (req, res) => {
     .filter(m => m && typeof m.text === "string" && m.text.trim())
     .map(m => ({ role: m.role === "bot" ? "model" : "user", parts: [{ text: m.text.slice(0, 1500) }] }));
   if (!contents.length || contents[contents.length - 1].role !== "user") { res.status(400).json({ error: "empty" }); return; }
-  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
-  try {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: SYSTEM }] },
-        contents,
-        generationConfig: { temperature: 0.4, maxOutputTokens: 500 }
-      })
-    });
-    const j = await r.json();
-    const text = j && j.candidates && j.candidates[0] && j.candidates[0].content && (j.candidates[0].content.parts || []).map(p => p.text || "").join("").trim();
-    if (!r.ok || !text) { res.status(502).json({ fallback: true }); return; }
-    res.status(200).json({ reply: text });
-  } catch (e) {
-    res.status(502).json({ fallback: true });
+  const models = [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-2.5-flash", "gemini-2.0-flash"].filter(Boolean);
+  let last = null;
+  for (const model of models) {
+    try {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: SYSTEM }] },
+          contents,
+          generationConfig: { temperature: 0.4, maxOutputTokens: 600 }
+        })
+      });
+      const j = await r.json().catch(() => ({}));
+      const text = j && j.candidates && j.candidates[0] && j.candidates[0].content && (j.candidates[0].content.parts || []).map(p => p.text || "").join("").trim();
+      if (r.ok && text) { res.status(200).json({ reply: text, model }); return; }
+      last = { model, status: r.status, error: (j && j.error && j.error.message || "").slice(0, 200) };
+      if (r.status === 400 || r.status === 401 || r.status === 403) break;
+    } catch (e) { last = { model, error: String(e && e.message || e).slice(0, 200) }; }
   }
+  res.status(502).json({ fallback: true, detail: last });
 };
