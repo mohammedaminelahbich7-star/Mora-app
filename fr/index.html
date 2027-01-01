@@ -4,11 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Morocco Everything | Mora-app — Immobilier, voitures et services juridiques</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Morocco Everything">
+  <meta property="og:title" content="Morocco Everything | Tout le Maroc dans une seule app">
+  <meta property="og:description" content="Morocco Everything (Mora-app) : la plateforme marocaine qui réunit immobilier vérifié, marché automobile sans intermédiaire, modèles de contrats et conseil juridique.">
+  <meta property="og:url" content="https://mora-app-six.vercel.app/fr/">
+  <meta property="og:image" content="https://mora-app-six.vercel.app/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://mora-app-six.vercel.app/og.jpg">
   <meta name="description" content="Morocco Everything (Mora-app) : la plateforme marocaine qui réunit immobilier vérifié, marché automobile sans intermédiaire, modèles de contrats et conseil juridique.">
   <meta name="theme-color" content="#0f4c2a">
-  <meta property="og:title" content="Morocco Everything | Mora-app">
-  <meta property="og:description" content="Immobilier vérifié, voitures sans intermédiaire et services juridiques marocains dans un seul espace numérique.">
-  <meta property="og:url" content="https://mora-app-six.vercel.app/fr/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -18,8 +25,6 @@
   <link rel="alternate" hreflang="fr" href="https://mora-app-six.vercel.app/fr/">
   <link rel="alternate" hreflang="en" href="https://mora-app-six.vercel.app/en/">
   <link rel="alternate" hreflang="x-default" href="https://mora-app-six.vercel.app/en/">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="fr_FR">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Morocco Everything","alternateName":"Mora-app","url":"https://mora-app-six.vercel.app/","areaServed":"MA","contactPoint":{"@type":"ContactPoint","telephone":"+212660603527","contactType":"customer service","availableLanguage":["ar","fr"]}}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -184,6 +189,8 @@
     .promo .btns a{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:12px 18px;font-weight:800;text-decoration:none}
     .promo .b1{background:var(--gold);color:#1b1b1b}.promo .b2{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3)}
     @media(max-width:860px){.promo .in{grid-template-columns:1fr}.promo .txt{text-align:center}.promo .feats{text-align:start}.promo .btns{justify-content:center}}
+      .okmsg{background:#ecfdf3;border:1px solid #b7ebc8;color:#0f4c2a;border-radius:12px;padding:12px;margin:8px 0;font-weight:700}
+    .okmsg a{display:inline-flex;gap:6px;align-items:center;margin-top:6px;background:#25d366;color:#fff;border-radius:10px;padding:6px 12px;text-decoration:none}
   </style>
 </head>
 <body>
@@ -333,7 +340,10 @@
         <form id="joinForm" novalidate>
           <label for="name">Nom complet</label>
           <input class="field" id="name" type="text" placeholder="Ex. : Mohammed Amine" autocomplete="name">
-          <label for="phone">Numéro de téléphone</label>
+          <label for="jemail">Adresse e-mail</label>
+          <input class="field" id="jemail" type="email" placeholder="exemple@gmail.com" autocomplete="email" inputmode="email" dir="ltr">
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0" aria-hidden="true">
+          <label for="phone">Numéro de téléphone <small style="color:var(--muted);font-weight:400">(facultatif)</small></label>
           <input class="field" id="phone" type="tel" placeholder="06XXXXXXXX / +33..." autocomplete="tel" inputmode="tel">
           <label for="city">Ville</label>
           <input class="field" id="city" type="text" placeholder="Casablanca, Rabat, Marrakech...">
@@ -342,6 +352,7 @@
             <option>Immobilier</option><option>Voitures</option><option>Services juridiques</option><option>Tout</option>
           </select>
           <div class="err" id="err"></div>
+          <div class="okmsg" id="okmsg" style="display:none"></div>
           <button class="btn btn-primary" style="width:100%" type="submit"><i class="fas fa-bolt"></i> Activer mon compte</button>
           <p class="consent">En envoyant votre demande, vous acceptez les <a href="/TERMS_PRIVACY.md">conditions d'utilisation et la politique de confidentialité</a> de Mora-app.</p>
         </form>
@@ -413,22 +424,34 @@
   document.getElementById("q").addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("searchBtn").click(); });
 
   // استمارة العضوية
-  document.getElementById("joinForm").addEventListener("submit", (e) => {
+  document.getElementById("joinForm").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const name = document.getElementById("name").value.trim();
-    const phone = document.getElementById("phone").value.replace(/\s|-/g, "");
-    const city = document.getElementById("city").value.trim();
-    const interest = document.getElementById("interest").value;
-    const err = document.getElementById("err");
-    if (name.length < 3) { err.textContent = "Veuillez saisir votre nom complet."; return; }
-    if (!/^(\+212|00212|0)[5-7]\d{8}$|^(\+|00)[1-9]\d{7,14}$/.test(phone)) { err.textContent = "Numéro de téléphone invalide (ex. : 0612345678 ou +33612345678)."; return; }
+    const $v = id => document.getElementById(id).value.trim();
+    const name = $v("name"), email = $v("jemail").toLowerCase(), phone = $v("phone").replace(/\s|-/g, ""), city = $v("city"), interest = document.getElementById("interest").value;
+    const err = document.getElementById("err"), okm = document.getElementById("okmsg"), btn = e.target.querySelector("button[type=submit]");
+    if ($v("website")) return;
+    if (name.length < 3) { err.textContent = 'Veuillez saisir votre nom complet.'; return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) { err.textContent = 'Adresse e-mail invalide.'; return; }
+    if (phone && !/^(\+212|00212|0)[5-7]\d{8}$|^(\+|00)[1-9]\d{7,14}$/.test(phone)) { err.textContent = 'Numéro de téléphone invalide (ex. : 0612345678 ou +33612345678).'; return; }
     err.textContent = "";
-    const msg = "Demande d'adhésion premium\nNom : " + name + "\nTéléphone : " + phone + (city ? "\nVille : " + city : "") + "\nIntéressé par : " + interest;
-    window.open(waLink(msg), "_blank");
+    const msg = "Demande d'adhésion premium" + "\nNom: " + name + "\nE-mail: " + email + (phone ? "\nTéléphone: " + phone : "") + (city ? "\nVille: " + city : "") + "\nIntéressé par: " + interest;
+    const old = btn.innerHTML; btn.disabled = true; btn.textContent = 'Inscription...';
+    let saved = false;
+    try {
+      const C = window.MORA_CONFIG || {};
+      const r = await fetch(C.supabaseUrl + "/rest/v1/members", { method: "POST", headers: { apikey: C.supabaseAnonKey, Authorization: "Bearer " + C.supabaseAnonKey, "Content-Type": "application/json", Prefer: "return=minimal" },
+        body: JSON.stringify({ name, email, phone: phone || null, city: city || null, interest, lang: "fr" }) });
+      saved = r.ok;
+    } catch (_) {}
+    btn.disabled = false; btn.innerHTML = old;
+    okm.style.display = "";
+    okm.innerHTML = (saved ? 'Bravo ! Votre inscription est enregistrée. Nous vous contacterons bientôt.' : 'Enregistrement impossible pour le moment, continuez sur WhatsApp.') + ' <a target="_blank" rel="noopener" href="' + waLink(msg) + '"><i class="fab fa-whatsapp"></i> ' + 'Continuer sur WhatsApp' + '</a>';
+    if (saved) e.target.reset();
   });
 
   document.getElementById("year").textContent = new Date().getFullYear();
 </script>
+<script src="/config.js"></script>
 <script src="/lang.js"></script>
 </body>
 </html>

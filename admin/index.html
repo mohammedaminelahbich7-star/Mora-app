@@ -50,6 +50,7 @@
       <button class="tab on" data-s="pending">في الانتظار <span id="cnt"></span></button>
       <button class="tab" data-s="approved">منشورة</button>
       <button class="tab" data-s="rejected">مرفوضة</button>
+      <button class="tab" data-s="members"><i class="fas fa-users"></i> المسجلين <span id="mcnt"></span></button>
     </div>
     <div id="list"></div>
   </div>
@@ -88,8 +89,24 @@ $("send").onclick = async () => {
 };
 $("out").onclick = () => { localStorage.removeItem("mora-admin"); location.reload(); };
 
+async function loadMembers(){
+  const r = await fetch(C.supabaseUrl + "/rest/v1/members?select=*&order=created_at.desc&limit=500", { headers: h() });
+  if (r.status === 401){ localStorage.removeItem("mora-admin"); location.reload(); return; }
+  const rows = r.ok ? await r.json() : [];
+  $("mcnt").textContent = "(" + rows.length + ")";
+  if (!rows.length){ $("list").innerHTML = '<p class="msg">ما كاين حتى تسجيل مازال.</p>'; return; }
+  const csv = "name,email,phone,city,interest,lang,created_at\n" + rows.map(x => [x.name,x.email,x.phone,x.city,x.interest,x.lang,x.created_at].map(v => '"' + String(v ?? "").replace(/"/g,'""') + '"').join(",")).join("\n");
+  const dl = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv" }));
+  $("list").innerHTML = `<p><a class="btn ok" href="${dl}" download="members.csv"><i class="fas fa-file-csv"></i> تحميل CSV</a></p>` + rows.map(x => `<div class="card ad">
+    <h3><i class="fas fa-user"></i> ${esc(x.name)}</h3>
+    <div class="meta"><a href="mailto:${esc(x.email)}">${esc(x.email)}</a>${x.phone ? ` · <a href="tel:${esc(x.phone)}">${esc(x.phone)}</a>` : ""}${x.city ? " · " + esc(x.city) : ""} · ${esc(x.interest||"")} · ${esc(x.lang||"")}</div>
+    <div class="meta">${esc((x.created_at||"").slice(0,16).replace("T"," "))}</div>
+    <div class="acts"><button class="btn del" data-a="mdelete" data-id="${x.id}"><i class="fas fa-trash"></i> حذف</button></div></div>`).join("");
+}
+
 async function load(){
   $("list").innerHTML = '<p class="msg">...</p>';
+  if (status === "members") return loadMembers();
   const r = await fetch(C.supabaseUrl + "/rest/v1/listings?select=*&status=eq." + status + "&order=created_at.desc&limit=200", { headers: h() });
   if (r.status === 401){ localStorage.removeItem("mora-admin"); location.reload(); return; }
   const rows = r.ok ? await r.json() : [];
@@ -114,6 +131,7 @@ document.addEventListener("click", async e => {
   if (tb){ document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === tb)); status = tb.dataset.s; load(); return; }
   const b = e.target.closest("[data-a]"); if (!b) return;
   const id = b.dataset.id, a = b.dataset.a;
+  if (a === "mdelete"){ if (!confirm("حذف هاد التسجيل؟")) return; b.disabled = true; const r = await fetch(C.supabaseUrl + "/rest/v1/members?id=eq." + id, { method: "DELETE", headers: h() }); if (!r.ok) alert("وقع مشكل: " + r.status); load(); return; }
   if (a === "delete" && !confirm("متأكد بغيتي تحذف هاد الإعلان؟")) return;
   b.disabled = true;
   const url = C.supabaseUrl + "/rest/v1/listings?id=eq." + id;
