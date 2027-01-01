@@ -5,4 +5,25 @@
   <url><loc>https://mora-app-six.vercel.app/market/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://mora-app-six.vercel.app/discover/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://mora-app-six.vercel.app/en/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://mora-app-six.vercel.app/discover/tanger/</loc></url>
+  <url><loc>https://mora-app-six.vercel.app/discover/tetouan/</loc></url>
+  <url><loc>https://mora-app-six.vercel.app/discover/chefchaouen/</loc></url>
+  <url><loc>https://mora-app-six.vercel.app/discover/alhoceima/</loc></url>
+  <url><loc>https://mora-app-six.vercel.app/discover/asilah/</loc></url>
+  <url><loc>https://mora-app-six.vercel.app/discover/fes/</loc></url>
+  <url><loc>https://mora-app-six.vercel.app/discover/meknes/</loc></url>
+  <url><loc>https://mora-app-six.vercel.app/discover/ifrane/</loc></url>
+  <url><loc>https://mora-app-six.vercel.app/discover/rabat/</loc></url>
+  <url><loc>https://mora-app-six.vercel.app/discover/casablanca/</loc></url>
+  <url><loc>https://mora-app-six.vercel.app/discover/eljadida/</loc></url>
+  <url><loc>https://mora-app-six.vercel.app/discover/safi/</loc></url>
+  <url><loc>https://mora-app-six.vercel.app/discover/marrakech/</loc></url>
+  <url><loc>https://mora-app-six.vercel.app/discover/essaouira/</loc></url>
+  <url><loc>https://mora-app-six.vercel.app/discover/agadir/</loc></url>
+  <url><loc>https://mora-app-six.vercel.app/discover/ouarzazate/</loc></url>
+  <url><loc>https://mora-app-six.vercel.app/discover/merzouga/</loc></url>
+  <url><loc>https://mora-app-six.vercel.app/discover/dakhla/</loc></url>
+  <url><loc>https://mora-app-six.vercel.app/discover/oujda/</loc></url>
+  <url><loc>https://mora-app-six.vercel.app/discover/saidia/</loc></url>
+  <url><loc>https://mora-app-six.vercel.app/discover/nador/</loc></url>
 </urlset>

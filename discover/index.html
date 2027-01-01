@@ -71,6 +71,7 @@
     .row b{display:block;font-size:.78rem;color:var(--muted);font-weight:700}
     .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
     .acts a{font-size:.82rem;font-weight:700;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:5px 10px;background:#f8faf9}
+    .acts a.more{background:var(--green);color:#fff;border-color:var(--green)}
     .acts a:hover{background:var(--green);color:#fff;border-color:var(--green)}
     .band{background:#fff;border-block:1px solid var(--line)}
     .feature{display:grid;grid-template-columns:1fr 1.4fr;gap:26px;align-items:center}
@@ -254,7 +255,7 @@ function drawCities(){
       <div class="row"><i class="fas fa-utensils"></i><div><b>الماكلة</b>${esc(food)}</div></div>
       ${craft?`<div class="row"><i class="fas fa-gem"></i><div><b>الصناعة</b>${esc(craft)}</div></div>`:""}
       ${sea?`<div class="row"><i class="fas fa-water"></i><div><b>البحر والطبيعة</b>${esc(sea)}</div></div>`:""}
-      <div class="acts"><a href="/market/?cat=hotels&city=${m}">فنادق ورياض</a><a href="/market/?cat=restaurants&city=${m}">مطاعم</a><a href="/market/?cat=crafts&city=${m}">صناعة تقليدية</a><a href="/market/?cat=tourism&city=${m}">جولات</a></div>
+      <div class="acts"><a class="more" href="/discover/${id}/">دليل المدينة ›</a><a href="/market/?cat=hotels&city=${m}">فنادق ورياض</a><a href="/market/?cat=restaurants&city=${m}">مطاعم</a><a href="/market/?cat=crafts&city=${m}">صناعة تقليدية</a><a href="/market/?cat=tourism&city=${m}">جولات</a></div>
     </div></article>`;
   }).join("");
 }
