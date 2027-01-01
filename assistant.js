@@ -184,6 +184,8 @@
   box.querySelector(".chips").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) ask(b.textContent); });
   box.querySelector("form").addEventListener("submit", function (e) { e.preventDefault(); ask(input.value); });
   box.querySelector("header button").addEventListener("click", function () { box.classList.remove("open"); });
+  window.MoraAssistant = { open: function () { if (!box.classList.contains("open")) btn.click(); } };
+  if (location.hash === "#assistant") setTimeout(function () { window.MoraAssistant.open(); }, 300);
   btn.addEventListener("click", function () {
     var o = box.classList.toggle("open");
     if (o && !log.children.length) add("bot", T.hi);
