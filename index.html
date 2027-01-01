@@ -15,7 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://mora-app-six.vercel.app/og.jpg">
   <meta name="description" content="Morocco Everything (Mora-app): منصة مغربية تجمع العقارات الموثقة، سوق السيارات بلا سمسرة، ونماذج العقود والاستشارة القانونية في مكان واحد.">
-  <meta name="theme-color" content="#0f4c2a">
+  <meta name="theme-color" content="#1e6b5c">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -174,24 +174,25 @@
     .tool:nth-child(3)>i{background:linear-gradient(135deg,#1a9a55,#0f4c2a);box-shadow:0 8px 18px -8px #0f4c2a}
     .stat b i{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(232,185,49,.18);color:var(--gold);margin-inline-end:6px;font-size:.95rem}
     /* الفيديو */
-    .promo{background:linear-gradient(135deg,#0b2e1b,#0f4c2a 60%,#1a7a43);color:#fff;overflow:hidden}
-    .promo .in{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
-    .promo h2{font-size:clamp(1.6rem,4vw,2.5rem);margin:0 0 10px;font-weight:900;line-height:1.25}
-    .promo h2 span{color:var(--gold)}
-    .promo p{opacity:.9;margin:0 0 18px;font-size:1.05rem}
-    .promo .feats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 22px;padding:0;list-style:none}
-    .promo .feats li{display:flex;align-items:center;gap:10px;font-weight:700}
-    .promo .feats i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.12);color:var(--gold);flex:0 0 38px}
+    .vsec{background:linear-gradient(135deg,#0b2e1b,#0f4c2a 60%,#1a7a43);color:#fff;overflow:hidden}
+    .vsec .in{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+    .vsec h2{font-size:clamp(1.6rem,4vw,2.5rem);margin:0 0 10px;font-weight:900;line-height:1.25}
+    .vsec h2 span{color:var(--gold)}
+    .vsec p{opacity:.9;margin:0 0 18px;font-size:1.05rem}
+    .vsec .feats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 22px;padding:0;list-style:none}
+    .vsec .feats li{display:flex;align-items:center;gap:10px;font-weight:700}
+    .vsec .feats i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.12);color:var(--gold);flex:0 0 38px}
     .phone{position:relative;width:min(320px,80vw);margin:0 auto;border-radius:42px;padding:12px;background:#111;box-shadow:0 30px 60px -20px rgba(0,0,0,.6),0 0 0 2px rgba(255,255,255,.08)}
     .phone video{display:block;width:100%;aspect-ratio:9/16;border-radius:32px;background:#000;object-fit:cover}
     .phone:before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:90px;height:22px;border-radius:12px;background:#111;z-index:2}
-    .promo .btns{display:flex;gap:10px;flex-wrap:wrap}
-    .promo .btns a{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:12px 18px;font-weight:800;text-decoration:none}
-    .promo .b1{background:var(--gold);color:#1b1b1b}.promo .b2{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3)}
-    @media(max-width:860px){.promo .in{grid-template-columns:1fr}.promo .txt{text-align:center}.promo .feats{text-align:start}.promo .btns{justify-content:center}}
+    .vsec .btns{display:flex;gap:10px;flex-wrap:wrap}
+    .vsec .btns a{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:12px 18px;font-weight:800;text-decoration:none}
+    .vsec .b1{background:var(--gold);color:#1b1b1b}.vsec .b2{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3)}
+    @media(max-width:860px){.vsec .in{grid-template-columns:1fr}.vsec .txt{text-align:center}.vsec .feats{text-align:start}.vsec .btns{justify-content:center}}
       .okmsg{background:#ecfdf3;border:1px solid #b7ebc8;color:#0f4c2a;border-radius:12px;padding:12px;margin:8px 0;font-weight:700}
     .okmsg a{display:inline-flex;gap:6px;align-items:center;margin-top:6px;background:#25d366;color:#fff;border-radius:10px;padding:6px 12px;text-decoration:none}
   </style>
+  <link rel="stylesheet" href="/theme.css">
 </head>
 <body>
 
@@ -240,7 +241,7 @@
     <div class="stat"><b><i class="fas fa-scale-balanced"></i> القانون 09.08</b><small>حماية معطياتك الشخصية</small></div>
   </div>
 
-  <section class="promo" id="video">
+  <section class="vsec" id="video">
     <div class="wrap in">
       <div class="txt">
         <h2>المغرب كامل <span>فتطبيق واحد</span></h2>
