@@ -448,6 +448,7 @@ Promise.all([
   DB ? fetch(DB.supabaseUrl + "/rest/v1/listings?select=id,created_at,type,category,subcategory,title,description,city,price,condition,name,phone,images&status=eq.approved&order=created_at.desc&limit=500", { headers:{ apikey: DB.supabaseAnonKey, Authorization:"Bearer " + DB.supabaseAnonKey } }).then(r => r.ok ? r.json() : []).catch(() => []) : Promise.resolve([])
 ]).then(([a, b]) => { LIST = b.map(x => ({...x, id: "m" + x.id})).concat(a); render(); });
 </script>
+<script src="/assistant.js" defer></script>
 <script src="/lang.js"></script>
 </body>
 </html>
