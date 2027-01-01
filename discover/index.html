@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اكتشف المغرب: المدن، الشواطئ، الماكلة والصناعة التقليدية | Morocco Everything</title>
+  <meta name="description" content="دليل Morocco Everything: كل مدينة مغربية بمعالمها وماكلتها وصناعتها التقليدية، شواطئ الشمال، المطبخ المغربي والصناعة التقليدية، مع روابط مباشرة للفنادق والمطاعم في السوق.">
+  <meta name="theme-color" content="#0f4c2a">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="canonical" href="https://mora-app-six.vercel.app/discover/">
+  <meta property="og:title" content="اكتشف المغرب | Morocco Everything">
+  <meta property="og:image" content="https://mora-app-six.vercel.app/discover/img/chefchaouen.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root{--green:#0f4c2a;--green-2:#1a7a43;--red:#c1272d;--gold:#e8b931;--ink:#0f172a;--muted:#64748b;--bg:#f6f8f7;--line:#e5e9ec;--shadow:0 10px 30px rgba(15,23,42,.08)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:'Cairo',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+    a{color:inherit}
+    .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+    header{position:sticky;top:0;z-index:50;background:var(--green);color:#fff}
+    .nav{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+    .logo{font-weight:900;text-decoration:none;display:flex;gap:8px;align-items:center;white-space:nowrap}
+    .logo i{color:var(--gold)}
+    .nav-r{display:flex;gap:8px;align-items:center}
+    .nav-r>a{text-decoration:none;font-weight:700;color:var(--gold)}
+    .hero{position:relative;color:#fff;min-height:62vh;display:flex;align-items:flex-end;background:#0f4c2a url(img/chefchaouen.webp) center/cover}
+    .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.75))}
+    .hero .wrap{position:relative;padding-bottom:48px}
+    .hero h1{font-size:clamp(2rem,6vw,3.4rem);margin:0;font-weight:900;line-height:1.2}
+    .hero h1 span{color:var(--gold)}
+    .hero p{max-width:620px;opacity:.95;font-size:1.08rem}
+    .jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+    .jump a{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px;text-decoration:none;font-weight:700;font-size:.92rem}
+    .jump a:hover{background:var(--gold);color:#1b1b1b}
+    section{padding:56px 0}
+    .st{margin-bottom:24px}
+    .st h2{font-size:clamp(1.5rem,4vw,2.2rem);margin:0;font-weight:900}
+    .st p{color:var(--muted);margin:4px 0 0}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+    .tab{padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit;font-weight:700}
+    .tab.on{background:var(--green);color:#fff;border-color:var(--green)}
+    .cities{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+    .city{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+    .city .ph{height:170px;background:linear-gradient(135deg,var(--green),var(--green-2));background-size:cover;background-position:center;position:relative;display:flex;align-items:flex-end;padding:14px;color:#fff}
+    .city .ph:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.6))}
+    .city .ph h3{position:relative;margin:0;font-size:1.5rem;font-weight:900;line-height:1.1}
+    .city .ph small{display:block;font-size:.85rem;color:var(--gold);font-weight:700}
+    .city .ph .tag{position:absolute;top:12px;inset-inline-start:12px;background:rgba(0,0,0,.45);border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:700}
+    .city .bd{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .row{display:flex;gap:10px;align-items:flex-start;font-size:.95rem}
+    .row i{width:20px;text-align:center;margin-top:5px;color:var(--green-2)}
+    .row b{display:block;font-size:.78rem;color:var(--muted);font-weight:700}
+    .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+    .acts a{font-size:.82rem;font-weight:700;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:5px 10px;background:#f8faf9}
+    .acts a:hover{background:var(--green);color:#fff;border-color:var(--green)}
+    .band{background:#fff;border-block:1px solid var(--line)}
+    .feature{display:grid;grid-template-columns:1fr 1.4fr;gap:26px;align-items:center}
+    .feature .img{border-radius:22px;min-height:360px;background-size:cover;background-position:center;box-shadow:var(--shadow)}
+    @media(max-width:820px){.feature{grid-template-columns:1fr}.feature .img{min-height:240px}}
+    .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+    .it{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+    .it h4{margin:0 0 2px;font-size:1.05rem}
+    .it span{color:var(--gold);font-weight:700;font-size:.82rem}
+    .it p{margin:4px 0 0;color:#475569;font-size:.9rem}
+    .cta{background:linear-gradient(135deg,#0f4c2a,#1a7a43);color:#fff;border-radius:24px;padding:34px;text-align:center}
+    .cta h2{margin:0 0 6px;font-size:1.8rem}
+    .btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:800;border-radius:12px;padding:12px 20px;text-decoration:none;margin:6px}
+    .btn-gold{background:var(--gold);color:#1b1b1b}
+    .btn-w{background:#fff;color:var(--green)}
+    .note{color:var(--muted);font-size:.82rem;text-align:center;margin-top:16px}
+    footer{background:#0b1220;color:#94a3b8;text-align:center;padding:24px;margin-top:30px;font-size:.88rem}
+    footer a{color:#cbd5e1}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a href="/" class="logo">MOROCCO EVERYTHING <i class="fas fa-crown"></i></a>
+    <div class="nav-r"><a href="/market/"><i class="fas fa-store"></i> السوق</a></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>اكتشف <span>المغرب</span><br>مدينة بمدينة</h1>
+    <p>معالم كل مدينة، ماكلتها، صناعتها التقليدية وشواطئها، مع روابط مباشرة للفنادق والمطاعم والصناع فالسوق.</p>
+    <div class="jump">
+      <a href="#cities"><i class="fas fa-city"></i> المدن</a>
+      <a href="#beaches"><i class="fas fa-umbrella-beach"></i> شواطئ الشمال</a>
+      <a href="#food"><i class="fas fa-utensils"></i> الماكلة المغربية</a>
+      <a href="#crafts"><i class="fas fa-gem"></i> الصناعة التقليدية</a>
+    </div>
+  </div>
+</section>
+
+<section id="cities">
+  <div class="wrap">
+    <div class="st"><h2>المدن وامتيازاتها</h2><p>اختار الجهة، وكل بطاقة فيها شنو كتشتهر به المدينة.</p></div>
+    <div class="tabs" id="tabs"></div>
+    <div class="cities" id="cityGrid"></div>
+  </div>
+</section>
+
+<section class="band" id="beaches">
+  <div class="wrap feature">
+    <div class="img" style="background-image:url(img/north.webp)"></div>
+    <div>
+      <div class="st"><h2>شواطئ الشمال</h2><p>البحر الأبيض المتوسط والمحيط الأطلسي فجهة وحدة: ماء صافي، جبال الريف، وصيف ما كيتنساش.</p></div>
+      <div class="items" id="beachList"></div>
+      <div class="acts" style="margin-top:14px"><a href="/market/?cat=hotels&sub=holiday">كراء العطل</a><a href="/market/?cat=realestate&sub=holiday">شقق الصيف</a><a href="/market/?cat=sports&sub=water">رياضات مائية</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="food">
+  <div class="wrap feature">
+    <div>
+      <div class="st"><h2>الماكلة المغربية</h2><p>مطبخ من أغنى المطابخ فالعالم، وكل جهة عندها لمستها.</p></div>
+      <div class="items" id="foodList"></div>
+      <div class="acts" style="margin-top:14px"><a href="/market/?cat=restaurants&sub=moroccan">مطاعم مغربية</a><a href="/market/?cat=restaurants&sub=catering">ممون حفلات</a><a href="/market/?cat=food">منتوجات محلية</a></div>
+    </div>
+    <div class="img" style="background-image:url(img/food2.webp)"></div>
+  </div>
+</section>
+
+<section class="band" id="crafts">
+  <div class="wrap feature">
+    <div class="img" style="background-image:url(img/pottery.webp)"></div>
+    <div>
+      <div class="st"><h2>الصناعة التقليدية</h2><p>يد الصانع المغربي: حرف كتوارثات من جيل لجيل، وكل مدينة عندها حرفتها.</p></div>
+      <div class="items" id="craftList"></div>
+      <div class="acts" style="margin-top:14px"><a href="/market/?cat=crafts">كل الصناعة التقليدية</a><a href="/market/?cat=crafts&sub=carpets">زرابي</a><a href="/market/?cat=crafts&sub=pottery">فخار</a><a href="/market/?cat=crafts&sub=caftan">قفطان</a></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cta">
+      <h2>عندك رياض، مطعم، أو صنعة؟</h2>
+      <p style="opacity:.9;margin:0 0 10px">عرضها فـ Morocco Everything ووصل لزوار المغرب من كل العالم.</p>
+      <a class="btn btn-gold" href="/market/"><i class="fas fa-plus"></i> نشر إعلانك</a>
+      <a class="btn btn-w" href="/market/"><i class="fas fa-store"></i> تصفح السوق</a>
+    </div>
+    <p class="note">الصور فهاد الصفحة توضيحية.</p>
+  </div>
+</section>
+
+<footer>© <span id="y">2026</span> Morocco Everything · <a href="/">الرئيسية</a> · <a href="/market/">السوق</a></footer>
+
+<script>
+const REGIONS = [["all","كل الجهات"],["north","الشمال"],["center","الوسط والأطلسي"],["south","الجنوب والصحراء"],["east","الشرق"]];
+// [id, الاسم, Latin, الجهة, الصورة, المعالم, الماكلة, الصناعة, البحر/الطبيعة, اسم المدينة فالسوق]
+const CITIES = [
+ ["tanger","طنجة","Tanger","north","","القصبة، مغارة هرقل، رأس سبارطيل وملتقى البحرين","الحوت، البيصارة، الكالينطي","الطرز والمنسوجات","شاطئ أشقار والشاطئ البلدي","Tanger"],
+ ["tetouan","تطوان","Tétouan","north","north","المدينة العتيقة المصنفة تراث عالمي، الطابع الأندلسي","حلويات وطبخ أندلسي","الطرز، الخشب المنقوش، الزليج","مرتيل، المضيق، كابو نيكرو","Tétouan"],
+ ["chefchaouen","شفشاون","Chefchaouen","north","chefchaouen","المدينة الزرقاء وشلالات أقشور","جبن الماعز البلدي","الصوف والمنسوجات اليدوية","جبال الريف وواد اللو قريب","Chefchaouen"],
+ ["alhoceima","الحسيمة","Al Hoceima","north","","المنتزه الوطني وجزيرة بادس","الحوت والمأكولات البحرية","صناعة ريفية تقليدية","كيمادو، كالا بونيطا، صفيحة","Al Hoceima"],
+ ["asilah","أصيلة","Asilah","north","","الأسوار البرتغالية وجداريات موسمها الثقافي","الحوت المشوي","الفنون التشكيلية","شاطئ باراديس وشواطئ الأطلسي","Asilah"],
+ ["fes","فاس","Fès","center","fes","القرويين، باب بوجلود، دار الدباغة شوارة","البسطيلة والطبخ الفاسي","الفخار الأزرق، الجلد، النحاس، الزليج","","Fès"],
+ ["meknes","مكناس","Meknès","center","","باب منصور ووليلي الأثرية قريبة","الزيتون والمنتوجات الفلاحية","التكفيت (تطعيم المعدن بالفضة)","","Meknès"],
+ ["ifrane","إفران","Ifrane","center","atlas","سويسرا المغرب وغابات الأرز وقرود المكاك فغابة أزرو","أطباق جبلية دافية","منتوجات الخشب والصوف","بحيرات وثلج فالشتا","Ifrane"],
+ ["rabat","الرباط","Rabat","center","","صومعة حسان، قصبة الوداية، شالة","الطبخ الرباطي الأصيل","الزربية الرباطية والطرز","شاطئ الرباط والهرهورة","Rabat"],
+ ["casablanca","الدار البيضاء","Casablanca","center","","مسجد الحسن الثاني وكورنيش عين الذياب","الحوت والمأكولات البحرية","مركز التجارة والتسوق","كورنيش عين الذياب","Casablanca"],
+ ["eljadida","الجديدة","El Jadida","center","","الحي البرتغالي مازاغان والصهريج المصنف تراث عالمي","الحوت والسردين","صناعة تقليدية دكالية","شواطئ الجديدة ومولاي عبد الله","El Jadida"],
+ ["safi","آسفي","Safi","center","pottery","تلة الخزافين وقصر البحر","السردين وأطباق الحوت","عاصمة الفخار المغربي","شاطئ لالة فاطنة والصويرية القديمة","Safi"],
+ ["marrakech","مراكش","Marrakech","south","marrakech","جامع الفنا، الكتبية، حديقة ماجوريل","الطنجية المراكشية","الجلد، البلغة، الفوانيس، الزرابي","الأطلس الكبير قريب","Marrakech"],
+ ["essaouira","الصويرة","Essaouira","south","essaouira","الأسوار والميناء ومهرجان كناوة","السردين والحوت المشوي","خشب العرعار وزيت أركان","شاطئ الريح والكايت سيرف","Essaouira"],
+ ["agadir","أكادير","Agadir","south","agadir","الكورنيش، أكادير أوفلا وتغازوت","أملو، أركان، عسل سوس","الحلي الأمازيغية الفضية (تيزنيت قريبة)","تغازوت والسيرف","Agadir"],
+ ["ouarzazate","ورزازات","Ouarzazate","south","","آيت بن حدو المصنف تراث عالمي واستوديوهات السينما","الطاجين الجنوبي","الزرابي الأمازيغية","وادي درعة والواحات","Ouarzazate"],
+ ["merzouga","مرزوكة","Merzouga","south","merzouga","كثبان عرق الشبي","المدفونة (بيتزا الصحراء) فالريصاني","حلي وزرابي صحراوية","ليالي المخيمات تحت النجوم","Merzouga"],
+ ["dakhla","الداخلة","Dakhla","south","","البحيرة والطبيعة الصحراوية البحرية","المحار والحوت الطري","الملحفة والصناعة الحسانية","عاصمة الكايت سيرف","Dakhla"],
+ ["oujda","وجدة","Oujda","east","","المدينة القديمة والموسيقى الغرناطية","الكرانطيطا الوجدية","الطرز والمنسوجات الشرقية","","Oujda"],
+ ["saidia","السعيدية","Saïdia","east","","الجوهرة الزرقاء على المتوسط","الحوت ومنتوجات بركان","","شاطئ طويل بالرمل الذهبي","Saïdia"],
+ ["nador","الناظور","Nador","east","","بحيرة مارتشيكا","المأكولات البحرية","","رأس الماء وشواطئ المتوسط","Nador"]
+];
+const BEACHES = [
+ ["خليج تمودة","المضيق · الفنيدق · كابو نيكرو","ماء صافي ورمل أبيض، ومن أشهر مصايف المغرب."],
+ ["مرتيل","تطوان","كورنيش حيوي وشاطئ عائلي."],
+ ["واد لاو","إقليم تطوان","شاطئ هادئ بين الجبل والبحر."],
+ ["أشقار ورأس سبارطيل","طنجة","حيث كيتلاقى الأطلسي بالمتوسط، وغروب رائع."],
+ ["أصيلة","الأطلسي الشمالي","شواطئ واسعة ومدينة فنية."],
+ ["كيمادو وكالا بونيطا","الحسيمة","خلجان صغيرة بماء شفاف."],
+ ["كالا إيريس","إقليم الحسيمة","طبيعة خام وصيادين."],
+ ["السعيدية","الشرق","الجوهرة الزرقاء، شاطئ طويل بالرمل الذهبي."]
+];
+const FOOD = [
+ ["الكسكس","كل المغرب","طبق الجمعة، مسجل فقائمة التراث اللامادي لليونسكو مع دول المغرب العربي."],
+ ["الطاجين","كل المغرب","بالدجاج والحامض والزيتون، باللحم والبرقوق، أو بالحوت."],
+ ["البسطيلة","فاس","حلو ومالح: دجاج أو حوت، لوز وقرفة."],
+ ["الطنجية","مراكش","لحم كيطيب ساعات فالفرناتشي."],
+ ["الرفيسة","كل المغرب","مسمن مع الدجاج والعدس والتوابل، طبق المناسبات."],
+ ["الحريرة","كل المغرب","شوربة رمضان مع الشباكية والتمر."],
+ ["المشوي","كل المغرب","خروف مشوي فالمناسبات الكبيرة."],
+ ["المدفونة","الريصاني","خبز محشي باللحم والتوابل، بيتزا الصحراء."],
+ ["الكرانطيطا","وجدة","أكلة شعبية بالحمص."],
+ ["أملو وأركان","سوس","لوز وعسل وزيت أركان، فطور ما كيتنساش."],
+ ["أتاي بالنعناع","كل المغرب","رمز الضيافة المغربية."],
+ ["الحلويات التقليدية","كل المغرب","كعب الغزال، الشباكية، الغريبة والبريوات."]
+];
+const CRAFTS = [
+ ["الزليج","فاس · مكناس · تطوان","فسيفساء هندسية مقطوعة باليد."],
+ ["الفخار","آسفي · فاس","فخار آسفي الملون وفخار فاس الأزرق."],
+ ["الزرابي","الأطلس · الرباط · ورزازات","زرابي أمازيغية والزربية الرباطية."],
+ ["الجلد والبلغة","فاس · مراكش","دباغة تقليدية وبلغة مصنوعة باليد."],
+ ["خشب العرعار","الصويرة","علب وتحف بخشب العرعار المنقوش."],
+ ["التكفيت","مكناس","تطعيم الحديد بخيوط الفضة."],
+ ["الحلي الفضية","تيزنيت","حلي أمازيغية بالفضة والمينا."],
+ ["النحاس والفوانيس","فاس · مراكش","فوانيس مثقوبة كتعطي ضو ساحر."],
+ ["القفطان والجلابة","كل المغرب","خياطة وطرز تقليدي فاخر."],
+ ["زيت أركان","سوس","شجرة أركان محمية من طرف اليونسكو كمحمية للمحيط الحيوي."]
+];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+let region = "all";
+function drawTabs(){
+  document.getElementById("tabs").innerHTML = REGIONS.map(([id,n]) => `<button class="tab${region===id?" on":""}" data-r="${id}">${n}</button>`).join("");
+}
+function drawCities(){
+  document.getElementById("cityGrid").innerHTML = CITIES.filter(c => region==="all" || c[3]===region).map(c => {
+    const [id,ar,la,reg,img,known,food,craft,sea,mc] = c;
+    const bg = img ? ` style="background-image:url(img/${img}.webp)"` : "";
+    const rn = (REGIONS.find(r => r[0]===reg)||[])[1];
+    const m = encodeURIComponent(mc);
+    return `<article class="city" id="${id}"><div class="ph"${bg}><span class="tag">${rn}</span><h3>${esc(ar)}<small>${esc(la)}</small></h3></div><div class="bd">
+      <div class="row"><i class="fas fa-landmark"></i><div><b>المعالم</b>${esc(known)}</div></div>
+      <div class="row"><i class="fas fa-utensils"></i><div><b>الماكلة</b>${esc(food)}</div></div>
+      ${craft?`<div class="row"><i class="fas fa-gem"></i><div><b>الصناعة</b>${esc(craft)}</div></div>`:""}
+      ${sea?`<div class="row"><i class="fas fa-water"></i><div><b>البحر والطبيعة</b>${esc(sea)}</div></div>`:""}
+      <div class="acts"><a href="/market/?cat=hotels&city=${m}">فنادق ورياض</a><a href="/market/?cat=restaurants&city=${m}">مطاعم</a><a href="/market/?cat=crafts&city=${m}">صناعة تقليدية</a><a href="/market/?cat=tourism&city=${m}">جولات</a></div>
+    </div></article>`;
+  }).join("");
+}
+const list = (id, arr) => document.getElementById(id).innerHTML = arr.map(([h,s,p]) => `<div class="it"><h4>${esc(h)}</h4><span>${esc(s)}</span><p>${esc(p)}</p></div>`).join("");
+document.addEventListener("click", e => { const t = e.target.closest(".tab"); if (t){ region = t.dataset.r; drawTabs(); drawCities(); } });
+drawTabs(); drawCities(); list("beachList", BEACHES); list("foodList", FOOD); list("craftList", CRAFTS);
+document.getElementById("y").textContent = new Date().getFullYear();
+</script>
+<script src="/lang.js"></script>
+</body>
+</html>

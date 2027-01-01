@@ -235,7 +235,7 @@ const SUBS = {
   jobs:[["offers","عروض شغل","Offres d'emploi","Job offers"],["seekers","طلبات شغل","Demandes d'emploi","Job seekers"],["freelance","عمل حر","Freelance","Freelance"],["internships","تداريب","Stages","Internships"]],
   other:[]
 };
-const CITIES = ["Casablanca","Rabat","Marrakech","Fès","Tanger","Agadir","Meknès","Oujda","Kénitra","Tétouan","Safi","El Jadida","Béni Mellal","Nador","Laâyoune","Dakhla"];
+const CITIES = ["Casablanca","Rabat","Marrakech","Fès","Tanger","Agadir","Meknès","Oujda","Kénitra","Tétouan","Chefchaouen","Al Hoceima","Asilah","Larache","Safi","El Jadida","Essaouira","Ouarzazate","Merzouga","Errachidia","Ifrane","Béni Mellal","Nador","Saïdia","Taroudant","Tiznit","Laâyoune","Dakhla"];
 
 const L = {
 ar:{fPhotos:"التصاور (حتى 5)",consent:"كنوافق يبان رقم الهاتف ديالي فالإعلان باش يتاصلو بيا المشترين، وعلى شروط المنصة.",eConsent:"خاصك توافق باش ينشر الإعلان.",submit:"نشر الإعلان",submitB:"نشر الطلب",sending:"كنصيفطو...",sent:"توصلنا بالإعلان ديالك! غادي يبان فالسوق من بعد المراجعة.",eSend:"وقع مشكل فالإرسال، غادي نكملو فواتساب.",details:"التفاصيل",posted:"تنشر",fSub:"النوع",kSub:"النوع",dir:"rtl",title:"سوق كل شيء",sub:"بيع واشري أي منتوج فالمغرب، مباشرة بين الناس وبلا سمسرة.",postSell:"بيع منتوج",postBuy:"قول شنو بغيتي تشري",search:"قلب على أي منتوج...",allCats:"كل الفئات",allCities:"كل المدن",all:"الكل",forSale:"للبيع",wanted:"مطلوب للشراء",sellPill:"للبيع",buyPill:"مطلوب",contact:"تواصل",emptyH:"كن أول من ينشر هنا",emptyP:"ما كاين حتى إعلان فهاد الاختيار دابا. نشر إعلانك وغادي يبان هنا بعد المراجعة.",s1h:"عاين قبل ما تخلص",s1:"شوف المنتوج بعينيك وتأكد منو قبل الدفع.",s2h:"ما تصيفطش الفلوس مسبقاً",s2:"تجنب أي تحويل قبل الاستلام، وتلاقاو فبلاصة عامة.",s3h:"عقد للأشياء الكبيرة",s3:"للعقار والسيارات استعمل نموذج العقد ديالنا.",sellT:"نشر إعلان بيع",buyT:"طلب شراء",fTitle:"العنوان",pTitle:"مثلاً: iPhone 13 128GB",fCat:"الفئة",fCity:"المدينة",priceS:"الثمن (درهم)",priceB:"الميزانية (درهم)",fCond:"الحالة",conds:["جديد","مستعمل كالجديد","مستعمل"],fDesc:"الوصف",pDesc:"التفاصيل المهمة...",fName:"الاسم",fPhone:"الهاتف",photo:"من بعد ما تصيفط، زيد التصاور فنفس محادثة الواتساب.",send:"صيفط فواتساب",eTitle:"كتب عنوان واضح.",ePhone:"رقم الهاتف غير صحيح.",eName:"كتب سميتك.",terms:"الشروط والخصوصية",msgSell:"إعلان بيع جديد",msgBuy:"طلب شراء جديد",kTitle:"العنوان",kCat:"الفئة",kCity:"المدينة",kPrice:"الثمن",kBudget:"الميزانية",kCond:"الحالة",kDesc:"الوصف",kName:"الاسم",kPhone:"الهاتف",ask:"سلام، مهتم بالإعلان: "},
@@ -246,7 +246,7 @@ en:{fPhotos:"Photos (up to 5)",consent:"I agree to show my phone number on the a
 const params = new URLSearchParams(location.search);
 let lang = params.get("lang") || localStorage.getItem("mora-lang") || (document.referrer.includes("/fr/") ? "fr" : document.referrer.includes("/en/") ? "en" : "ar");
 if (!L[lang]) lang = "ar";
-let state = {cat: params.get("cat") || "all", sub: params.get("sub") || "all", type:"all", q:"", city:"all"};
+let state = {cat: params.get("cat") || "all", sub: params.get("sub") || "all", type:"all", q:"", city: params.get("city") || "all"};
 let LIST = [];
 let mode = "sell";
 const $ = id => document.getElementById(id);
