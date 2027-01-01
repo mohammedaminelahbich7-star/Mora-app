@@ -7,6 +7,8 @@
   <meta name="description" content="سوق Morocco Everything: بيع وشراء كل شيء في المغرب — عقارات، سيارات، مطاعم، فنادق، مزارات، ملاهي ليلية، صناعة تقليدية، هواتف والمزيد.">
   <meta name="theme-color" content="#0f4c2a">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="canonical" href="https://mora-app-six.vercel.app/market/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,7 +44,9 @@
     @media(max-width:700px){.bar{grid-template-columns:1fr 1fr}.bar input{grid-column:1/-1}}
     .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin:26px 0}
     .cat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 8px;text-align:center;cursor:pointer;transition:.2s;font-weight:600;font-size:.9rem}
-    .cat i{display:block;font-size:1.4rem;color:var(--green-2);margin-bottom:6px}
+    .cat i{width:46px;height:46px;margin:0 auto 8px;border-radius:14px;display:grid;place-items:center;font-size:1.15rem;color:#fff;background:linear-gradient(135deg,hsl(var(--h,150) 62% 46%),hsl(var(--h,150) 66% 30%));box-shadow:0 8px 16px -8px hsl(var(--h,150) 60% 35%);transition:.2s}
+    .cat:hover i{transform:translateY(-2px) scale(1.06)}
+    .cat.on i{background:#fff;color:hsl(var(--h,150) 60% 35%)}
     .cat:hover,.cat.on{border-color:var(--green-2);background:rgba(26,122,67,.07)}
     .subs{display:flex;gap:8px;flex-wrap:wrap;margin:-10px 0 18px}
     .subs:empty{display:none}
@@ -274,7 +278,7 @@ function applyLang(){
   opts($("aCat"), null, catItems);
   opts($("aCity"), null, CITIES.map(c => [c,c]));
   opts($("aCond"), null, d.conds.map(c => [c,c]));
-  $("cats").innerHTML = CATS.map(c => `<div class="cat${state.cat===c[0]?" on":""}" data-c="${c[0]}"><i class="fas ${c[1]}"></i>${catName(c[0])}</div>`).join("");
+  $("cats").innerHTML = CATS.map((c,i) => `<div class="cat${state.cat===c[0]?" on":""}" data-c="${c[0]}" style="--h:${(i*37+150)%360}"><i class="fas ${c[1]}"></i>${catName(c[0])}</div>`).join("");
   const subs = SUBS[state.cat] || [];
   $("subs").innerHTML = subs.length ? `<button class="sub${state.sub==="all"?" on":""}" data-s="all">${d.all}</button>` + subs.map(x => `<button class="sub${state.sub===x[0]?" on":""}" data-s="${x[0]}">${x[LI()]}</button>`).join("") : "";
   fillSub();
