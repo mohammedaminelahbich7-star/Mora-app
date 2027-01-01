@@ -1,0 +1,87 @@
+/* Morocco Everything — هوية بصرية موحدة: هادئة، عصرية، عالمية */
+:root{
+  --green:#1e6b5c;      /* أخضر زيتي هادئ (اللون الرئيسي) */
+  --green-2:#2e8b74;
+  --gold:#d9a441;       /* ذهبي زعفراني */
+  --red:#c0563f;        /* طيني مغربي */
+  --sand:#f3ece1;
+  --ink:#1f2937;
+  --muted:#6b7280;
+  --bg:#faf7f2;         /* عاجي دافئ */
+  --card:#ffffff;
+  --line:#ece6dc;
+  --radius:20px;
+  --shadow:0 8px 28px rgba(31,41,55,.06);
+  --shadow-h:0 16px 40px rgba(31,41,55,.10);
+}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg)!important;color:var(--ink);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-size:16.5px}
+::selection{background:rgba(217,164,65,.3)}
+a{transition:color .2s}
+:focus-visible{outline:3px solid rgba(46,139,116,.45);outline-offset:2px;border-radius:8px}
+
+/* الرأس */
+header{background:rgba(30,107,92,.94)!important;backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.06),0 6px 20px rgba(20,60,50,.12)}
+.promo:not(#video){background:linear-gradient(90deg,#c0563f,#d06a4f)!important}
+
+/* الواجهة */
+.hero{background:radial-gradient(1200px 500px at 80% -10%,rgba(217,164,65,.18),transparent 60%),linear-gradient(140deg,#174f45 0%,#1e6b5c 45%,#2e8b74 100%)!important}
+.hero:after{background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px)!important}
+.hero h1{letter-spacing:-.2px}
+.hero h1 span,.hero h2 span{color:#f0c978!important}
+
+/* عناوين الأقسام */
+section{scroll-margin-top:72px}
+.sec-title h2,.st h2{letter-spacing:-.2px}
+.sec-title h2:after{content:"";display:block;width:48px;height:4px;border-radius:4px;background:var(--gold);margin:10px auto 0}
+
+/* البطاقات */
+.card,.stat,.city,.it,.tool,.cat,.ad{border-color:var(--line)!important;border-radius:var(--radius)}
+.card,.stat,.city{box-shadow:var(--shadow)!important}
+.card:hover,.city:hover{transform:translateY(-3px)!important;box-shadow:var(--shadow-h)!important;border-color:rgba(46,139,116,.35)!important}
+.city{transition:.25s}
+.tool{border-style:solid!important;background:#fff}
+.stat b i{background:rgba(217,164,65,.16)!important;color:#b9852a!important}
+
+/* الأيقونات: لوحة ألوان متناسقة */
+.grid>.card:nth-child(1) .icon{--ic1:#2e8b74;--ic2:#1e6b5c}
+.grid>.card:nth-child(2) .icon{--ic1:#d47a5f;--ic2:#b04e38}
+.grid>.card:nth-child(3) .icon{--ic1:#e2b55a;--ic2:#c08a2c}
+.tool>i{background:linear-gradient(135deg,#d47a5f,#b04e38)!important;box-shadow:0 8px 18px -10px #b04e38!important}
+.tool:nth-child(2)>i{background:linear-gradient(135deg,#4f8fb0,#2f6786)!important;box-shadow:0 8px 18px -10px #2f6786!important}
+.tool:nth-child(3)>i{background:linear-gradient(135deg,#2e8b74,#1e6b5c)!important;box-shadow:0 8px 18px -10px #1e6b5c!important}
+.cat i{background:linear-gradient(135deg,hsl(var(--h,160) 34% 52%),hsl(var(--h,160) 38% 36%))!important;box-shadow:0 8px 16px -10px hsl(var(--h,160) 40% 30%)!important}
+.cat.on{background:var(--green)!important;border-color:var(--green)!important;color:#fff}
+.cat.on i{background:#fff!important;color:var(--green)!important}
+.row>i{background:linear-gradient(135deg,#2e8b74,#1e6b5c)!important}
+.row:nth-child(2)>i{background:linear-gradient(135deg,#e2b55a,#c08a2c)!important}
+.row:nth-child(3)>i{background:linear-gradient(135deg,#d47a5f,#b04e38)!important}
+.row:nth-child(4)>i{background:linear-gradient(135deg,#4f8fb0,#2f6786)!important}
+
+/* الأزرار */
+.btn{border-radius:14px!important;transition:transform .15s,box-shadow .2s,background .2s!important}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--green)!important;box-shadow:0 8px 20px -10px var(--green)}
+.btn-primary:hover{background:var(--green-2)!important}
+.btn-gold{background:var(--gold)!important;color:#2a2110!important}
+.btn-ghost{color:var(--green)!important}
+
+/* أقسام داكنة */
+.join{background:linear-gradient(140deg,#163f37,#1e5a4d)!important}
+.vsec{background:radial-gradient(900px 400px at 10% 0%,rgba(217,164,65,.14),transparent 60%),linear-gradient(140deg,#123a33,#1e6b5c 65%,#2e8b74)!important}
+.cta{background:linear-gradient(140deg,#174f45,#2e8b74)!important}
+.tools,.band{background:#fff!important;border-color:var(--line)!important}
+
+/* الحقول */
+input,select,textarea{border-radius:12px}
+.field:focus,input:focus,select:focus,textarea:focus{border-color:var(--green-2)!important;box-shadow:0 0 0 4px rgba(46,139,116,.12);outline:none}
+
+/* التذييل */
+footer{background:#142f2a!important;color:#b8c7c2!important}
+
+/* المساعد */
+.mora-ai-btn{background:linear-gradient(135deg,#e2b55a,#c08a2c)!important}
+.mora-ai header{background:linear-gradient(135deg,#1e6b5c,#2e8b74)!important}
+.mora-ai .me{background:var(--green)!important}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
