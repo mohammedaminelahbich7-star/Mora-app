@@ -31,15 +31,15 @@ T = {
    vT="المغرب كامل", vT2="ف 44 ثانية", vP="مدن، شواطئ، ماكلة، صناعة تقليدية، وسوق كامل بلا سمسرة.",
    hT="كيفاش كيخدم", h1h="نشر بالمجان", h1p="عنوان، ثمن، مدينة وتصاور. دقيقة وحدة.", h2h="كنراجعو", h2p="كل إعلان كيتشاف قبل ما ينشر، وكاين زر تبليغ.", h3h="تواصل مباشر", h3p="المشتري كيتاصل بالبائع فواتساب، بلا وسيط.",
    lT="أدوات قانونية", lS="معلومات استرشادية مبنية على القانون المغربي",
-   l1h="عقد تجاري", l1p="نموذج عقد قابل للتعبئة.", l1a="عرض النموذج",
+   l1h="نماذج العقود", l1p="بيع سيارة، كراء، أصل تجاري: عمّر واطبع.", l1a="عرض النموذج",
    l2h="أسئلة قانونية", l2p="أجوبة مختصرة على الأسئلة المتكررة.", l2a="اقرأ",
-   l3h="حساب الإرث", l3p="تقدير الأنصبة حسب مدونة الأسرة.", l3a="اطلب الحساب", l3wa="سلام، بغيت نحسب الإرث. الورثة هما: ...",
+   l3h="حساب الإرث", l3p="تقدير الأنصبة حسب مدونة الأسرة.", l3a="احسب دابا", l3wa="سلام، بغيت نحسب الإرث. الورثة هما: ...",
    disc="المعلومات القانونية استرشادية، ارجع دائماً لموثق أو محامٍ للتوثيق الرسمي.",
    jT="توصل بالجديد أولاً", jP="سجل بالإيميل وغادي نعلموك بالإعلانات والمدن والخدمات الجديدة.",
    jb=["إعلانات جديدة فمدينتك", "أولوية فالاستشارة", "مكافآت الإحالة"],
    fName="الاسم", fNamePh="مثلاً: محمد أمين", fEmail="البريد الإلكتروني", fPhone="الهاتف", opt="(اختياري)", fInt="مهتم بـ",
    ints=["السوق", "اكتشاف المغرب", "الخدمات القانونية", "كل شيء"], jBtn="سجّلني",
-   consent='بالتسجيل، أنت توافق على <a href="/TERMS_PRIVACY.md">الشروط والخصوصية</a>.',
+   consent='بالتسجيل، أنت توافق على <a href="/legal/terms/">الشروط والخصوصية</a>.',
    eName="المرجو كتابة الاسم.", eEmail="البريد الإلكتروني غير صحيح.", ePhone="رقم الهاتف غير صحيح.", sending="كنسجلو...",
    ok="مبروك! تسجلتي بنجاح.", ko="ما قدرناش نحفظو دابا، كمل فواتساب.", waMore="واتساب", joinMsg="طلب عضوية",
    faqT="أسئلة شائعة",
@@ -48,7 +48,7 @@ T = {
         ("واش العقود ملزمة؟", "النماذج مسودات كتسهل الخدمة، وكتولي ملزمة بعد التوثيق عند موثق أو عدول."),
         ("كيفاش كتحميو معطياتي؟", "كنلتزمو بالقانون 09.08 وما كنشاركوش معطياتك مع حتى طرف ثالث.")],
    fAbout="منصة مغربية كتجمع السوق، دليل المدن والمساعد القانوني فبلاصة وحدة.",
-   fApp="المنصة", fLegal="قانوني", fContact="تواصل", fRoad="خارطة الطريق", fPitch="عن المشروع", fCharter="الميثاق القانوني", fPriv="الشروط والخصوصية",
+   fApp="المنصة", fLegal="قانوني", fContact="تواصل", fRoad="خارطة الطريق", fPitch="عن المشروع", fCharter="الأدوات القانونية", fPriv="الشروط والخصوصية",
    rights="جميع الحقوق محفوظة", lang="ar"),
  "fr": dict(dir="ltr", path="/fr/", logoSub="Tout le Maroc dans une app",
    nMarket="Marché", nDiscover="Découvrir", nLegal="Juridique", nAsk="Assistant", post="Publier",
@@ -67,15 +67,15 @@ T = {
    vT="Tout le Maroc", vT2="en 44 secondes", vP="Villes, plages, cuisine, artisanat et un marché complet sans intermédiaire.",
    hT="Comment ça marche", h1h="Publiez gratuitement", h1p="Titre, prix, ville et photos. Une minute.", h2h="Nous vérifions", h2p="Chaque annonce est vue avant publication, avec un bouton de signalement.", h3h="Contact direct", h3p="L'acheteur contacte le vendeur sur WhatsApp, sans intermédiaire.",
    lT="Outils juridiques", lS="Informations indicatives basées sur le droit marocain",
-   l1h="Contrat commercial", l1p="Modèle de contrat à remplir.", l1a="Voir le modèle",
+   l1h="Modèles de contrats", l1p="Vente de voiture, bail, fonds de commerce : remplir et imprimer.", l1a="Voir le modèle",
    l2h="Questions juridiques", l2p="Réponses courtes aux questions fréquentes.", l2a="Lire",
-   l3h="Calcul d'héritage", l3p="Estimation des parts selon le Code de la famille.", l3a="Demander", l3wa="Bonjour, je veux calculer un héritage. Les héritiers sont : ...",
+   l3h="Calcul d'héritage", l3p="Estimation des parts selon le Code de la famille.", l3a="Calculer", l3wa="Bonjour, je veux calculer un héritage. Les héritiers sont : ...",
    disc="Les informations juridiques sont indicatives ; consultez toujours un notaire ou un avocat.",
    jT="Soyez informé en premier", jP="Inscrivez-vous avec votre e-mail pour recevoir les nouvelles annonces, villes et services.",
    jb=["Nouvelles annonces dans votre ville", "Priorité pour les consultations", "Récompenses de parrainage"],
    fName="Nom", fNamePh="Ex. : Mohammed Amine", fEmail="E-mail", fPhone="Téléphone", opt="(facultatif)", fInt="Intéressé par",
    ints=["Le marché", "Découvrir le Maroc", "Services juridiques", "Tout"], jBtn="M'inscrire",
-   consent='En vous inscrivant, vous acceptez les <a href="/TERMS_PRIVACY.md">conditions et la confidentialité</a>.',
+   consent='En vous inscrivant, vous acceptez les <a href="/legal/terms/">conditions et la confidentialité</a>.',
    eName="Veuillez indiquer votre nom.", eEmail="E-mail invalide.", ePhone="Numéro invalide.", sending="Inscription...",
    ok="Bravo ! Inscription réussie.", ko="Enregistrement impossible, continuez sur WhatsApp.", waMore="WhatsApp", joinMsg="Demande d'adhésion",
    faqT="Questions fréquentes",
@@ -84,7 +84,7 @@ T = {
         ("Les contrats sont-ils contraignants ?", "Ce sont des projets ; ils deviennent contraignants après légalisation chez un notaire ou des adouls."),
         ("Comment protégez-vous mes données ?", "Nous respectons la loi 09-08 et ne partageons vos données avec aucun tiers.")],
    fAbout="Plateforme marocaine qui réunit le marché, le guide des villes et l'assistant juridique.",
-   fApp="Plateforme", fLegal="Juridique", fContact="Contact", fRoad="Feuille de route", fPitch="À propos", fCharter="Charte juridique", fPriv="Conditions et confidentialité",
+   fApp="Plateforme", fLegal="Juridique", fContact="Contact", fRoad="Feuille de route", fPitch="À propos", fCharter="Outils juridiques", fPriv="Conditions et confidentialité",
    rights="Tous droits réservés", lang="fr"),
  "en": dict(dir="ltr", path="/en/", logoSub="All of Morocco in one app",
    nMarket="Market", nDiscover="Discover", nLegal="Legal", nAsk="Assistant", post="Post an ad",
@@ -103,15 +103,15 @@ T = {
    vT="All of Morocco", vT2="in 44 seconds", vP="Cities, beaches, food, crafts, and a full market with no brokers.",
    hT="How it works", h1h="Post for free", h1p="Title, price, city and photos. One minute.", h2h="We review", h2p="Every ad is checked before it goes live, with a report button.", h3h="Direct contact", h3p="Buyers reach sellers on WhatsApp, no middleman.",
    lT="Legal tools", lS="Guidance based on Moroccan law",
-   l1h="Commercial contract", l1p="A fillable contract template.", l1a="View template",
+   l1h="Contract templates", l1p="Car sale, lease, business sale: fill in and print.", l1a="View template",
    l2h="Legal questions", l2p="Short answers to common questions.", l2a="Read",
-   l3h="Inheritance calculator", l3p="Share estimates under the Family Code.", l3a="Request", l3wa="Hello, I want to calculate an inheritance. The heirs are: ...",
+   l3h="Inheritance calculator", l3p="Share estimates under the Family Code.", l3a="Calculate", l3wa="Hello, I want to calculate an inheritance. The heirs are: ...",
    disc="Legal information is for guidance only; always consult a notary or lawyer.",
    jT="Hear about it first", jP="Sign up with your email to get new ads, cities and services.",
    jb=["New ads in your city", "Priority consultations", "Referral rewards"],
    fName="Name", fNamePh="e.g. Mohammed Amine", fEmail="Email", fPhone="Phone", opt="(optional)", fInt="Interested in",
    ints=["The market", "Discovering Morocco", "Legal services", "Everything"], jBtn="Sign me up",
-   consent='By signing up, you agree to the <a href="/TERMS_PRIVACY.md">terms and privacy policy</a>.',
+   consent='By signing up, you agree to the <a href="/legal/terms/">terms and privacy policy</a>.',
    eName="Please enter your name.", eEmail="Invalid email.", ePhone="Invalid phone number.", sending="Signing up...",
    ok="Welcome! You're signed up.", ko="Couldn't save right now, continue on WhatsApp.", waMore="WhatsApp", joinMsg="Membership request",
    faqT="FAQ",
@@ -120,7 +120,7 @@ T = {
         ("Are the contracts binding?", "They are drafts; they become binding once authenticated by a notary or adouls."),
         ("How do you protect my data?", "We follow Moroccan law 09-08 and never share your data with third parties.")],
    fAbout="A Moroccan platform bringing the market, a city guide and a legal assistant together.",
-   fApp="Platform", fLegal="Legal", fContact="Contact", fRoad="Roadmap", fPitch="About", fCharter="Legal charter", fPriv="Terms and privacy",
+   fApp="Platform", fLegal="Legal", fContact="Contact", fRoad="Roadmap", fPitch="About", fCharter="Legal tools", fPriv="Terms and privacy",
    rights="All rights reserved", lang="en"),
 }
 
@@ -241,7 +241,7 @@ def body(t):
     <div class="nav-r">
       <a class="nl" href="/market/{mq}">{E(t["nMarket"])}</a>
       <a class="nl" href="/discover/">{E(t["nDiscover"])}</a>
-      <a class="nl" href="#legal">{E(t["nLegal"])}</a>
+      <a class="nl" href="/legal/">{E(t["nLegal"])}</a>
       <button class="nl" type="button" data-assist>{E(t["nAsk"])}</button>
       <a class="post" href="/market/{mq}#sell"><i class="fas fa-plus"></i><span>{E(t["post"])}</span></a>
     </div>
@@ -312,9 +312,9 @@ def body(t):
     <div class="wrap">
       <div class="sh"><div><h2>{E(t["lT"])}</h2><p>{E(t["lS"])}</p></div></div>
       <div class="tools">
-        <div class="tl"><i class="fas fa-file-signature"></i><div><h4>{E(t["l1h"])}</h4><p>{E(t["l1p"])}</p><a href="/smart-commercial-contract.md">{E(t["l1a"])}</a></div></div>
-        <div class="tl"><i class="fas fa-circle-question"></i><div><h4>{E(t["l2h"])}</h4><p>{E(t["l2p"])}</p><a href="/Legal-FAQ.md">{E(t["l2a"])}</a></div></div>
-        <div class="tl"><i class="fas fa-users"></i><div><h4>{E(t["l3h"])}</h4><p>{E(t["l3p"])}</p><a href="#" data-wa="{E(t["l3wa"])}">{E(t["l3a"])}</a></div></div>
+        <div class="tl"><i class="fas fa-file-signature"></i><div><h4>{E(t["l1h"])}</h4><p>{E(t["l1p"])}</p><a href="/legal/contract/">{E(t["l1a"])}</a></div></div>
+        <div class="tl"><i class="fas fa-circle-question"></i><div><h4>{E(t["l2h"])}</h4><p>{E(t["l2p"])}</p><a href="/legal/faq/">{E(t["l2a"])}</a></div></div>
+        <div class="tl"><i class="fas fa-users"></i><div><h4>{E(t["l3h"])}</h4><p>{E(t["l3p"])}</p><a href="/legal/inheritance/">{E(t["l3a"])}</a></div></div>
       </div>
       <p class="disc">{E(t["disc"])}</p>
     </div>
@@ -356,7 +356,7 @@ def body(t):
     <div class="foot">
       <div><h5>Morocco Everything</h5><p style="margin:0;opacity:.8">{E(t["fAbout"])}</p></div>
       <div><h5>{E(t["fApp"])}</h5><a href="/market/{mq}">{E(t["nMarket"])}</a><a href="/discover/">{E(t["nDiscover"])}</a><a href="/ROADMAP.md">{E(t["fRoad"])}</a><a href="/PITCH.md">{E(t["fPitch"])}</a></div>
-      <div><h5>{E(t["fLegal"])}</h5><a href="/TERMS.md">{E(t["fCharter"])}</a><a href="/TERMS_PRIVACY.md">{E(t["fPriv"])}</a><a href="/Legal-FAQ.md">{E(t["l2h"])}</a></div>
+      <div><h5>{E(t["fLegal"])}</h5><a href="/legal/">{E(t["fCharter"])}</a><a href="/legal/terms/">{E(t["fPriv"])}</a><a href="/legal/faq/">{E(t["l2h"])}</a></div>
       <div><h5>{E(t["fContact"])}</h5><a href="#" data-wa="Morocco Everything"><i class="fab fa-whatsapp"></i> WhatsApp</a><a href="/">العربية</a><a href="/fr/">Français</a><a href="/en/">English</a></div>
     </div>
     <div class="copy">© <span id="year">2027</span> Morocco Everything · {E(t["rights"])}</div>
