@@ -1,0 +1,437 @@
+#!/usr/bin/env python3
+"""Builds the three home pages (/, /fr/, /en/) from one template.
+Edit texts in T below, then run: python3 tools/build_home.py
+The <head> meta of each existing page is kept (everything before <style>)."""
+import re, json, html, os
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+E = html.escape
+
+CITIES = [("marrakech", "مراكش", "Marrakech", "marrakech"), ("fes", "فاس", "Fès", "fes"),
+          ("chefchaouen", "شفشاون", "Chefchaouen", "chefchaouen"), ("essaouira", "الصويرة", "Essaouira", "essaouira"),
+          ("agadir", "أكادير", "Agadir", "agadir"), ("merzouga", "مرزوكة", "Merzouga", "merzouga")]
+
+CHIPS = [("realestate", "fa-house-chimney"), ("cars", "fa-car-side"), ("hotels", "fa-hotel"), ("restaurants", "fa-utensils"),
+         ("crafts", "fa-gem"), ("tourism", "fa-mountain-sun"), ("phones", "fa-mobile-screen"), ("services", "fa-handshake")]
+
+T = {
+ "ar": dict(dir="rtl", path="/", q="", logoSub="كل المغرب فتطبيق واحد",
+   nMarket="السوق", nDiscover="اكتشف المغرب", nLegal="القانون", nAsk="المساعد", post="نشر إعلان",
+   badge="منصة مغربية · مجانية · بلا سمسرة",
+   h1a="بيع، اشري واكتشف", h1b="المغرب فتطبيق واحد",
+   lead="سوق مباشر بين الناس، دليل لكل مدينة، ومساعد ذكي يجاوبك على أي سؤال.",
+   ph="شنو كتقلب عليه؟ شقة، طوموبيل، رياض فمراكش...", go="قلّب",
+   chips=["عقارات", "سيارات", "فنادق ورياض", "مطاعم", "صناعة تقليدية", "جولات", "هواتف", "خدمات"],
+   pT="شنو تقدر تدير هنا", pS="ثلاثة أبواب، وكل واحد واضح",
+   p1h="السوق", p1="بيع واشري أي حاجة فالمغرب: عقار، طوموبيل، حرفة، خدمة. النشر مجاني وكيتراجع قبل ما يبان.", p1a="دخل للسوق",
+   p2h="اكتشف المغرب", p2="21 مدينة بمعالمها وماكلتها وصناعتها، شواطئ الشمال، وروابط مباشرة للفنادق والمطاعم.", p2a="اكتشف المدن",
+   p3h="المساعد والقانون", p3="مساعد ذكي 24/24 بالدارجة والفرنسية والإنجليزية، ونماذج عقود ومعلومات قانونية مغربية.", p3a="سول المساعد",
+   adsT="آخر الإعلانات", adsAll="شوف الكل", adsEmptyH="كن أول من ينشر", adsEmpty="السوق جديد، ونشر إعلانك دابا باش يبان هنا قدام الزوار.",
+   sell="للبيع", buy="مطلوب",
+   cT="مدن تستاهل الزيارة", cAll="كل المدن",
+   vT="المغرب كامل", vT2="ف 44 ثانية", vP="مدن، شواطئ، ماكلة، صناعة تقليدية، وسوق كامل بلا سمسرة.",
+   hT="كيفاش كيخدم", h1h="نشر بالمجان", h1p="عنوان، ثمن، مدينة وتصاور. دقيقة وحدة.", h2h="كنراجعو", h2p="كل إعلان كيتشاف قبل ما ينشر، وكاين زر تبليغ.", h3h="تواصل مباشر", h3p="المشتري كيتاصل بالبائع فواتساب، بلا وسيط.",
+   lT="أدوات قانونية", lS="معلومات استرشادية مبنية على القانون المغربي",
+   l1h="عقد تجاري", l1p="نموذج عقد قابل للتعبئة.", l1a="عرض النموذج",
+   l2h="أسئلة قانونية", l2p="أجوبة مختصرة على الأسئلة المتكررة.", l2a="اقرأ",
+   l3h="حساب الإرث", l3p="تقدير الأنصبة حسب مدونة الأسرة.", l3a="اطلب الحساب", l3wa="سلام، بغيت نحسب الإرث. الورثة هما: ...",
+   disc="المعلومات القانونية استرشادية، ارجع دائماً لموثق أو محامٍ للتوثيق الرسمي.",
+   jT="توصل بالجديد أولاً", jP="سجل بالإيميل وغادي نعلموك بالإعلانات والمدن والخدمات الجديدة.",
+   jb=["إعلانات جديدة فمدينتك", "أولوية فالاستشارة", "مكافآت الإحالة"],
+   fName="الاسم", fNamePh="مثلاً: محمد أمين", fEmail="البريد الإلكتروني", fPhone="الهاتف", opt="(اختياري)", fInt="مهتم بـ",
+   ints=["السوق", "اكتشاف المغرب", "الخدمات القانونية", "كل شيء"], jBtn="سجّلني",
+   consent='بالتسجيل، أنت توافق على <a href="/TERMS_PRIVACY.md">الشروط والخصوصية</a>.',
+   eName="المرجو كتابة الاسم.", eEmail="البريد الإلكتروني غير صحيح.", ePhone="رقم الهاتف غير صحيح.", sending="كنسجلو...",
+   ok="مبروك! تسجلتي بنجاح.", ko="ما قدرناش نحفظو دابا، كمل فواتساب.", waMore="واتساب", joinMsg="طلب عضوية",
+   faqT="أسئلة شائعة",
+   faq=[("واش النشر فالسوق مجاني؟", "إيه، النشر مجاني. كل إعلان كيتراجع قبل ما يبان باش يبقى السوق نقي."),
+        ("كيفاش نتواصل مع البائع؟", "من صفحة الإعلان، زر واتساب كيوصلك مباشرة بالبائع بلا وسيط."),
+        ("واش العقود ملزمة؟", "النماذج مسودات كتسهل الخدمة، وكتولي ملزمة بعد التوثيق عند موثق أو عدول."),
+        ("كيفاش كتحميو معطياتي؟", "كنلتزمو بالقانون 09.08 وما كنشاركوش معطياتك مع حتى طرف ثالث.")],
+   fAbout="منصة مغربية كتجمع السوق، دليل المدن والمساعد القانوني فبلاصة وحدة.",
+   fApp="المنصة", fLegal="قانوني", fContact="تواصل", fRoad="خارطة الطريق", fPitch="عن المشروع", fCharter="الميثاق القانوني", fPriv="الشروط والخصوصية",
+   rights="جميع الحقوق محفوظة", lang="ar"),
+ "fr": dict(dir="ltr", path="/fr/", logoSub="Tout le Maroc dans une app",
+   nMarket="Marché", nDiscover="Découvrir", nLegal="Juridique", nAsk="Assistant", post="Publier",
+   badge="Plateforme marocaine · Gratuite · Sans intermédiaire",
+   h1a="Achetez, vendez et découvrez", h1b="le Maroc dans une seule app",
+   lead="Un marché entre particuliers, un guide pour chaque ville et un assistant intelligent qui répond à tout.",
+   ph="Que cherchez-vous ? Appartement, voiture, riad à Marrakech...", go="Chercher",
+   chips=["Immobilier", "Voitures", "Hôtels & riads", "Restaurants", "Artisanat", "Excursions", "Téléphones", "Services"],
+   pT="Ce que vous pouvez faire", pS="Trois portes, chacune claire",
+   p1h="Le marché", p1="Achetez et vendez tout au Maroc : immobilier, voitures, artisanat, services. Publication gratuite et vérifiée.", p1a="Aller au marché",
+   p2h="Découvrir le Maroc", p2="21 villes, leurs monuments, cuisine et artisanat, les plages du Nord et des liens directs vers hôtels et restaurants.", p2a="Voir les villes",
+   p3h="Assistant & juridique", p3="Un assistant IA 24h/24 en darija, français et anglais, plus des modèles de contrats et infos juridiques marocaines.", p3a="Demander à l'assistant",
+   adsT="Dernières annonces", adsAll="Tout voir", adsEmptyH="Soyez le premier à publier", adsEmpty="Le marché vient d'ouvrir : publiez votre annonce pour apparaître ici.",
+   sell="À vendre", buy="Recherché",
+   cT="Villes à visiter", cAll="Toutes les villes",
+   vT="Tout le Maroc", vT2="en 44 secondes", vP="Villes, plages, cuisine, artisanat et un marché complet sans intermédiaire.",
+   hT="Comment ça marche", h1h="Publiez gratuitement", h1p="Titre, prix, ville et photos. Une minute.", h2h="Nous vérifions", h2p="Chaque annonce est vue avant publication, avec un bouton de signalement.", h3h="Contact direct", h3p="L'acheteur contacte le vendeur sur WhatsApp, sans intermédiaire.",
+   lT="Outils juridiques", lS="Informations indicatives basées sur le droit marocain",
+   l1h="Contrat commercial", l1p="Modèle de contrat à remplir.", l1a="Voir le modèle",
+   l2h="Questions juridiques", l2p="Réponses courtes aux questions fréquentes.", l2a="Lire",
+   l3h="Calcul d'héritage", l3p="Estimation des parts selon le Code de la famille.", l3a="Demander", l3wa="Bonjour, je veux calculer un héritage. Les héritiers sont : ...",
+   disc="Les informations juridiques sont indicatives ; consultez toujours un notaire ou un avocat.",
+   jT="Soyez informé en premier", jP="Inscrivez-vous avec votre e-mail pour recevoir les nouvelles annonces, villes et services.",
+   jb=["Nouvelles annonces dans votre ville", "Priorité pour les consultations", "Récompenses de parrainage"],
+   fName="Nom", fNamePh="Ex. : Mohammed Amine", fEmail="E-mail", fPhone="Téléphone", opt="(facultatif)", fInt="Intéressé par",
+   ints=["Le marché", "Découvrir le Maroc", "Services juridiques", "Tout"], jBtn="M'inscrire",
+   consent='En vous inscrivant, vous acceptez les <a href="/TERMS_PRIVACY.md">conditions et la confidentialité</a>.',
+   eName="Veuillez indiquer votre nom.", eEmail="E-mail invalide.", ePhone="Numéro invalide.", sending="Inscription...",
+   ok="Bravo ! Inscription réussie.", ko="Enregistrement impossible, continuez sur WhatsApp.", waMore="WhatsApp", joinMsg="Demande d'adhésion",
+   faqT="Questions fréquentes",
+   faq=[("La publication est-elle gratuite ?", "Oui. Chaque annonce est vérifiée avant d'apparaître pour garder un marché propre."),
+        ("Comment contacter le vendeur ?", "Depuis l'annonce, le bouton WhatsApp vous met en contact direct avec le vendeur."),
+        ("Les contrats sont-ils contraignants ?", "Ce sont des projets ; ils deviennent contraignants après légalisation chez un notaire ou des adouls."),
+        ("Comment protégez-vous mes données ?", "Nous respectons la loi 09-08 et ne partageons vos données avec aucun tiers.")],
+   fAbout="Plateforme marocaine qui réunit le marché, le guide des villes et l'assistant juridique.",
+   fApp="Plateforme", fLegal="Juridique", fContact="Contact", fRoad="Feuille de route", fPitch="À propos", fCharter="Charte juridique", fPriv="Conditions et confidentialité",
+   rights="Tous droits réservés", lang="fr"),
+ "en": dict(dir="ltr", path="/en/", logoSub="All of Morocco in one app",
+   nMarket="Market", nDiscover="Discover", nLegal="Legal", nAsk="Assistant", post="Post an ad",
+   badge="Moroccan platform · Free · No brokers",
+   h1a="Buy, sell and discover", h1b="Morocco in one app",
+   lead="A person-to-person market, a guide to every city, and a smart assistant that answers anything.",
+   ph="What are you looking for? Apartment, car, riad in Marrakech...", go="Search",
+   chips=["Real estate", "Cars", "Hotels & riads", "Restaurants", "Crafts", "Tours", "Phones", "Services"],
+   pT="What you can do here", pS="Three doors, each one clear",
+   p1h="The market", p1="Buy and sell anything in Morocco: property, cars, crafts, services. Posting is free and reviewed.", p1a="Go to the market",
+   p2h="Discover Morocco", p2="21 cities with their landmarks, food and crafts, northern beaches, and direct links to hotels and restaurants.", p2a="Explore cities",
+   p3h="Assistant & legal", p3="A 24/7 AI assistant in Darija, French and English, plus contract templates and Moroccan legal info.", p3a="Ask the assistant",
+   adsT="Latest ads", adsAll="See all", adsEmptyH="Be the first to post", adsEmpty="The market just opened: post your ad and it will show here.",
+   sell="For sale", buy="Wanted",
+   cT="Cities worth the trip", cAll="All cities",
+   vT="All of Morocco", vT2="in 44 seconds", vP="Cities, beaches, food, crafts, and a full market with no brokers.",
+   hT="How it works", h1h="Post for free", h1p="Title, price, city and photos. One minute.", h2h="We review", h2p="Every ad is checked before it goes live, with a report button.", h3h="Direct contact", h3p="Buyers reach sellers on WhatsApp, no middleman.",
+   lT="Legal tools", lS="Guidance based on Moroccan law",
+   l1h="Commercial contract", l1p="A fillable contract template.", l1a="View template",
+   l2h="Legal questions", l2p="Short answers to common questions.", l2a="Read",
+   l3h="Inheritance calculator", l3p="Share estimates under the Family Code.", l3a="Request", l3wa="Hello, I want to calculate an inheritance. The heirs are: ...",
+   disc="Legal information is for guidance only; always consult a notary or lawyer.",
+   jT="Hear about it first", jP="Sign up with your email to get new ads, cities and services.",
+   jb=["New ads in your city", "Priority consultations", "Referral rewards"],
+   fName="Name", fNamePh="e.g. Mohammed Amine", fEmail="Email", fPhone="Phone", opt="(optional)", fInt="Interested in",
+   ints=["The market", "Discovering Morocco", "Legal services", "Everything"], jBtn="Sign me up",
+   consent='By signing up, you agree to the <a href="/TERMS_PRIVACY.md">terms and privacy policy</a>.',
+   eName="Please enter your name.", eEmail="Invalid email.", ePhone="Invalid phone number.", sending="Signing up...",
+   ok="Welcome! You're signed up.", ko="Couldn't save right now, continue on WhatsApp.", waMore="WhatsApp", joinMsg="Membership request",
+   faqT="FAQ",
+   faq=[("Is posting free?", "Yes. Every ad is reviewed before it appears to keep the market clean."),
+        ("How do I contact a seller?", "From the ad, the WhatsApp button connects you directly with the seller."),
+        ("Are the contracts binding?", "They are drafts; they become binding once authenticated by a notary or adouls."),
+        ("How do you protect my data?", "We follow Moroccan law 09-08 and never share your data with third parties.")],
+   fAbout="A Moroccan platform bringing the market, a city guide and a legal assistant together.",
+   fApp="Platform", fLegal="Legal", fContact="Contact", fRoad="Roadmap", fPitch="About", fCharter="Legal charter", fPriv="Terms and privacy",
+   rights="All rights reserved", lang="en"),
+}
+
+CSS = r"""
+  <style>
+    :root{--green:#1e6b5c;--green-2:#2e8b74;--gold:#d9a441;--red:#c0563f;--ink:#1f2937;--muted:#6b7280;--bg:#faf7f2;--line:#ece6dc;--shadow:0 8px 28px rgba(31,41,55,.06)}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+    a{color:inherit;text-decoration:none} img{max-width:100%;display:block}
+    .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+    header{position:sticky;top:0;z-index:60;background:var(--green);color:#fff}
+    .nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.2px;white-space:nowrap}
+    .logo img{width:34px;height:34px;border-radius:10px}
+    .logo small{display:block;font-size:.68rem;font-weight:600;opacity:.8;letter-spacing:0;line-height:1}
+    .nav-r{display:flex;align-items:center;gap:6px}
+    .nl{padding:8px 12px;border-radius:10px;font-weight:700;font-size:.95rem;opacity:.92;background:none;border:0;color:inherit;font-family:inherit;cursor:pointer}
+    .nl:hover{background:rgba(255,255,255,.1);opacity:1}
+    .post{display:inline-flex;gap:8px;align-items:center;background:var(--gold);color:#2a2110;font-weight:800;padding:9px 16px;border-radius:12px;margin-inline-start:6px}
+    @media(max-width:820px){.nl{display:none}.post span{display:none}.post{padding:9px 12px}.logo small{display:none}}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:14px;font-weight:800;border:0;cursor:pointer;font-family:inherit;font-size:1rem}
+    .btn-primary{background:var(--green);color:#fff} .btn-gold{background:var(--gold);color:#2a2110} .btn-ghost{background:#fff;color:var(--green);border:1px solid var(--line)}
+    /* hero */
+    .hero{position:relative;color:#fff;padding:64px 0 70px;overflow:hidden}
+    .hero:after{content:"";position:absolute;inset:0;background-size:22px 22px;pointer-events:none}
+    .hero .wrap{position:relative;z-index:1;text-align:center;max-width:820px}
+    .badge{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:6px 14px;border-radius:999px;font-size:.85rem;font-weight:700}
+    .hero h1{font-size:clamp(1.9rem,5vw,3.1rem);line-height:1.25;margin:18px 0 12px;font-weight:900}
+    .hero h1 span{display:block}
+    .hero p{font-size:1.1rem;opacity:.9;margin:0 auto 26px;max-width:620px}
+    .search{display:flex;gap:8px;background:#fff;padding:8px;border-radius:18px;box-shadow:0 20px 50px -20px rgba(0,0,0,.45);max-width:680px;margin:0 auto}
+    .search i{color:var(--muted);align-self:center;padding:0 10px}
+    .search input{flex:1;border:0;outline:0;font:inherit;font-size:1rem;min-width:0;color:var(--ink);background:none}
+    .search input:focus{box-shadow:none!important}
+    .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px}
+    .chips a{display:inline-flex;gap:7px;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:7px 14px;border-radius:999px;font-weight:700;font-size:.9rem}
+    .chips a:hover{background:#fff;color:var(--green)} .chips i{color:#f0c978}
+    .chips a:hover i{color:var(--gold)}
+    /* sections */
+    section.s{padding:64px 0} .sh{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:24px}
+    .sh h2{margin:0;font-size:clamp(1.4rem,3vw,1.9rem);font-weight:900} .sh p{margin:4px 0 0;color:var(--muted)}
+    .sh a{color:var(--green);font-weight:800;white-space:nowrap}
+    .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .pl{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:.25s}
+    .pl:hover{transform:translateY(-4px);border-color:rgba(46,139,116,.35)}
+    .pl .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:#fff;font-size:1.4rem;margin-bottom:16px}
+    .pl:nth-child(1) .ic{background:linear-gradient(135deg,#2e8b74,#1e6b5c)} .pl:nth-child(2) .ic{background:linear-gradient(135deg,#e2b55a,#c08a2c)} .pl:nth-child(3) .ic{background:linear-gradient(135deg,#d47a5f,#b04e38)}
+    .pl h3{margin:0 0 6px;font-size:1.25rem} .pl p{margin:0 0 18px;color:var(--muted);flex:1}
+    .pl .go{color:var(--green);font-weight:800;display:inline-flex;gap:8px;align-items:center;background:none;border:0;padding:0;font:inherit;font-weight:800;cursor:pointer;text-align:start}
+    [dir=rtl] .go i.fa-arrow-right{transform:scaleX(-1)}
+    .ads{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+    .ad{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.2s}
+    .ad:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+    .ad .ph{aspect-ratio:4/3;background:#eef2f0;display:grid;place-items:center;color:#9fb3a8;font-size:2rem}
+    .ad .ph img{width:100%;height:100%;object-fit:cover}
+    .ad .bd{padding:12px 14px} .ad h3{margin:0;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .ad .pr{color:var(--green);font-weight:900} .ad .mt{color:var(--muted);font-size:.85rem}
+    .pill{display:inline-block;font-size:.72rem;font-weight:800;padding:1px 9px;border-radius:999px;background:rgba(46,139,116,.12);color:var(--green)} .pill.b{background:rgba(192,86,63,.12);color:var(--red)}
+    .empty{grid-column:1/-1;background:#fff;border:2px dashed var(--line);border-radius:20px;padding:34px;text-align:center}
+    .empty i{font-size:2rem;color:var(--gold)} .empty h3{margin:8px 0 4px} .empty p{color:var(--muted);margin:0 0 16px}
+    .cities{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+    .ct{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/4;background:#ccc center/cover;color:#fff;display:flex;align-items:flex-end;padding:14px;transition:.25s}
+    .ct:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(10,30,25,.8))}
+    .ct:hover{transform:translateY(-4px)} .ct b{position:relative;font-size:1.1rem;line-height:1.2} .ct small{display:block;font-weight:600;opacity:.85;font-size:.8rem}
+    @media(max-width:900px){.pillars{grid-template-columns:1fr}.cities{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:520px){.cities{grid-template-columns:repeat(2,1fr)}.hero{padding:44px 0 50px}section.s{padding:46px 0}}
+    .vsec{color:#fff;padding:60px 0}
+    .vsec .in{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+    .vsec h2{font-size:clamp(1.6rem,3.5vw,2.3rem);margin:0 0 10px;font-weight:900} .vsec h2 span{color:#f0c978}
+    .vsec p{opacity:.9;margin:0 0 22px;font-size:1.05rem}
+    .phone{justify-self:center;width:min(270px,70vw);aspect-ratio:9/16;border-radius:34px;padding:9px;background:#0d1f1b;box-shadow:0 30px 60px -25px rgba(0,0,0,.6)}
+    .phone video{width:100%;height:100%;object-fit:cover;border-radius:26px;background:#000}
+    @media(max-width:820px){.vsec .in{grid-template-columns:1fr;text-align:center}}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+    .st{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;position:relative}
+    .st:before{counter-increment:s;content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--gold);color:#2a2110;font-weight:900;display:grid;place-items:center;margin-bottom:10px}
+    .st h4{margin:0 0 4px;font-size:1.1rem} .st p{margin:0;color:var(--muted)}
+    .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .tl{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;gap:14px;align-items:flex-start}
+    .tl>i{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#4f8fb0,#2f6786)}
+    .tl h4{margin:0} .tl p{margin:2px 0 8px;color:var(--muted);font-size:.93rem} .tl a{color:var(--green);font-weight:800}
+    .disc{color:var(--muted);font-size:.85rem;margin-top:14px;text-align:center}
+    @media(max-width:820px){.steps,.tools{grid-template-columns:1fr}}
+    .join{border-radius:26px;color:#fff;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+    .join h2{margin:0 0 8px;font-size:1.7rem} .join p{opacity:.9;margin:0 0 14px}
+    .join ul{list-style:none;padding:0;margin:0;display:grid;gap:8px} .join li i{color:#f0c978;margin-inline-end:8px}
+    .join form{background:#fff;color:var(--ink);border-radius:20px;padding:20px;display:grid;gap:8px}
+    .join label{font-weight:700;font-size:.9rem} .field{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fcfbf9}
+    .err{color:var(--red);font-weight:700;min-height:0} .okmsg{color:var(--green);font-weight:700} .okmsg a{color:#128c7e;text-decoration:underline}
+    .consent{font-size:.8rem;color:var(--muted);margin:0} .consent a{text-decoration:underline}
+    @media(max-width:820px){.join{grid-template-columns:1fr;padding:24px}}
+    details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:10px}
+    summary{font-weight:800;cursor:pointer} details p{color:var(--muted);margin:8px 0 0}
+    footer{padding:40px 0 30px;margin-top:20px}
+    .foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px}
+    .foot h5{color:#fff;margin:0 0 10px;font-size:1rem} .foot a{display:block;padding:3px 0;opacity:.85} .foot a:hover{opacity:1;color:#f0c978}
+    .copy{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top:16px;font-size:.85rem;opacity:.8;text-align:center}
+    @media(max-width:720px){.foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}}
+  </style>
+  <link rel="stylesheet" href="/theme.css">
+</head>
+"""
+
+def body(t):
+    L = t["lang"]; p = t["path"]
+    chips = "".join(f'<a href="/market/?cat={c}{"" if L=="ar" else "&lang="+L}"><i class="fas {i}"></i>{E(n)}</a>' for (c, i), n in zip(CHIPS, t["chips"]))
+    mq = "" if L == "ar" else f"?lang={L}"
+    cities = "".join(f'<a class="ct" href="/discover/{cid}/" style="background-image:url(/discover/img/{img}.webp)"><b>{E(ar if L=="ar" else la)}<small>{E(la if L=="ar" else ar)}</small></b></a>' for cid, ar, la, img in CITIES)
+    jb = "".join(f'<li><i class="fas fa-check-circle"></i>{E(x)}</li>' for x in t["jb"])
+    ints = "".join(f"<option>{E(x)}</option>" for x in t["ints"])
+    faq = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in t["faq"])
+    arrow = '<i class="fas fa-arrow-right"></i>'
+    J = json.dumps({k: t[k] for k in ["eName", "eEmail", "ePhone", "sending", "ok", "ko", "waMore", "joinMsg", "sell", "buy", "fName", "fEmail", "fPhone", "fInt", "lang"]}, ensure_ascii=False)
+    return rf'''<body>
+<header>
+  <div class="wrap nav">
+    <a href="{p}" class="logo"><img src="/icons/icon-192.png" alt="" width="34" height="34"><span>Morocco Everything<small>{E(t["logoSub"])}</small></span></a>
+    <div class="nav-r">
+      <a class="nl" href="/market/{mq}">{E(t["nMarket"])}</a>
+      <a class="nl" href="/discover/">{E(t["nDiscover"])}</a>
+      <a class="nl" href="#legal">{E(t["nLegal"])}</a>
+      <button class="nl" type="button" data-assist>{E(t["nAsk"])}</button>
+      <a class="post" href="/market/{mq}#sell"><i class="fas fa-plus"></i><span>{E(t["post"])}</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <span class="badge"><i class="fas fa-shield-halved"></i> {E(t["badge"])}</span>
+      <h1>{E(t["h1a"])}<span>{E(t["h1b"])}</span></h1>
+      <p>{E(t["lead"])}</p>
+      <form class="search" role="search" action="/market/" method="get">
+        <i class="fas fa-magnifying-glass"></i>
+        <input name="q" type="search" placeholder="{E(t["ph"])}" aria-label="{E(t["go"])}">
+        {"" if L=="ar" else f'<input type="hidden" name="lang" value="{L}">'}
+        <button class="btn btn-primary" type="submit">{E(t["go"])}</button>
+      </form>
+      <nav class="chips" aria-label="categories">{chips}</nav>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="wrap">
+      <div class="sh"><div><h2>{E(t["pT"])}</h2><p>{E(t["pS"])}</p></div></div>
+      <div class="pillars">
+        <a class="pl" href="/market/{mq}"><div class="ic"><i class="fas fa-store"></i></div><h3>{E(t["p1h"])}</h3><p>{E(t["p1"])}</p><span class="go">{E(t["p1a"])} {arrow}</span></a>
+        <a class="pl" href="/discover/"><div class="ic"><i class="fas fa-map-location-dot"></i></div><h3>{E(t["p2h"])}</h3><p>{E(t["p2"])}</p><span class="go">{E(t["p2a"])} {arrow}</span></a>
+        <div class="pl"><div class="ic"><i class="fas fa-robot"></i></div><h3>{E(t["p3h"])}</h3><p>{E(t["p3"])}</p><button class="go" type="button" data-assist>{E(t["p3a"])} {arrow}</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" style="padding-top:0">
+    <div class="wrap">
+      <div class="sh"><h2>{E(t["adsT"])}</h2><a href="/market/{mq}">{E(t["adsAll"])} {arrow}</a></div>
+      <div class="ads" id="ads"><div class="empty"><i class="fas fa-store"></i><h3>{E(t["adsEmptyH"])}</h3><p>{E(t["adsEmpty"])}</p><a class="btn btn-gold" href="/market/{mq}#sell"><i class="fas fa-plus"></i> {E(t["post"])}</a></div></div>
+    </div>
+  </section>
+
+  <section class="s" style="padding-top:0">
+    <div class="wrap">
+      <div class="sh"><h2>{E(t["cT"])}</h2><a href="/discover/">{E(t["cAll"])} {arrow}</a></div>
+      <div class="cities">{cities}</div>
+    </div>
+  </section>
+
+  <section class="vsec" id="video">
+    <div class="wrap in">
+      <div><h2>{E(t["vT"])} <span>{E(t["vT2"])}</span></h2><p>{E(t["vP"])}</p>
+        <a class="btn btn-gold" href="/discover/"><i class="fas fa-map-location-dot"></i> {E(t["p2a"])}</a></div>
+      <div class="phone"><video src="/media/promo.mp4" poster="/media/promo-poster.webp" controls playsinline muted loop preload="none"></video></div>
+    </div>
+  </section>
+
+  <section class="s" id="how">
+    <div class="wrap">
+      <div class="sh"><h2>{E(t["hT"])}</h2></div>
+      <div class="steps">
+        <div class="st"><h4>{E(t["h1h"])}</h4><p>{E(t["h1p"])}</p></div>
+        <div class="st"><h4>{E(t["h2h"])}</h4><p>{E(t["h2p"])}</p></div>
+        <div class="st"><h4>{E(t["h3h"])}</h4><p>{E(t["h3p"])}</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="legal" style="padding-top:0">
+    <div class="wrap">
+      <div class="sh"><div><h2>{E(t["lT"])}</h2><p>{E(t["lS"])}</p></div></div>
+      <div class="tools">
+        <div class="tl"><i class="fas fa-file-signature"></i><div><h4>{E(t["l1h"])}</h4><p>{E(t["l1p"])}</p><a href="/smart-commercial-contract.md">{E(t["l1a"])}</a></div></div>
+        <div class="tl"><i class="fas fa-circle-question"></i><div><h4>{E(t["l2h"])}</h4><p>{E(t["l2p"])}</p><a href="/Legal-FAQ.md">{E(t["l2a"])}</a></div></div>
+        <div class="tl"><i class="fas fa-users"></i><div><h4>{E(t["l3h"])}</h4><p>{E(t["l3p"])}</p><a href="#" data-wa="{E(t["l3wa"])}">{E(t["l3a"])}</a></div></div>
+      </div>
+      <p class="disc">{E(t["disc"])}</p>
+    </div>
+  </section>
+
+  <section class="s" id="join" style="padding-top:0">
+    <div class="wrap">
+      <div class="join">
+        <div><h2>{E(t["jT"])}</h2><p>{E(t["jP"])}</p><ul>{jb}</ul></div>
+        <form id="joinForm" novalidate>
+          <label for="name">{E(t["fName"])}</label>
+          <input class="field" id="name" type="text" placeholder="{E(t["fNamePh"])}" autocomplete="name">
+          <label for="jemail">{E(t["fEmail"])}</label>
+          <input class="field" id="jemail" type="email" placeholder="example@gmail.com" autocomplete="email" inputmode="email" dir="ltr">
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0" aria-hidden="true">
+          <label for="phone">{E(t["fPhone"])} <small style="color:var(--muted);font-weight:400">{E(t["opt"])}</small></label>
+          <input class="field" id="phone" type="tel" placeholder="06XXXXXXXX" autocomplete="tel" inputmode="tel" dir="ltr">
+          <label for="interest">{E(t["fInt"])}</label>
+          <select class="field" id="interest">{ints}</select>
+          <div class="err" id="err"></div>
+          <div class="okmsg" id="okmsg" style="display:none"></div>
+          <button class="btn btn-primary" style="width:100%" type="submit"><i class="fas fa-paper-plane"></i> {E(t["jBtn"])}</button>
+          <p class="consent">{t["consent"]}</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="faq" style="padding-top:0">
+    <div class="wrap" style="max-width:800px">
+      <div class="sh"><h2>{E(t["faqT"])}</h2></div>
+      {faq}
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><h5>Morocco Everything</h5><p style="margin:0;opacity:.8">{E(t["fAbout"])}</p></div>
+      <div><h5>{E(t["fApp"])}</h5><a href="/market/{mq}">{E(t["nMarket"])}</a><a href="/discover/">{E(t["nDiscover"])}</a><a href="/ROADMAP.md">{E(t["fRoad"])}</a><a href="/PITCH.md">{E(t["fPitch"])}</a></div>
+      <div><h5>{E(t["fLegal"])}</h5><a href="/TERMS.md">{E(t["fCharter"])}</a><a href="/TERMS_PRIVACY.md">{E(t["fPriv"])}</a><a href="/Legal-FAQ.md">{E(t["l2h"])}</a></div>
+      <div><h5>{E(t["fContact"])}</h5><a href="#" data-wa="Morocco Everything"><i class="fab fa-whatsapp"></i> WhatsApp</a><a href="/">العربية</a><a href="/fr/">Français</a><a href="/en/">English</a></div>
+    </div>
+    <div class="copy">© <span id="year">2027</span> Morocco Everything · {E(t["rights"])}</div>
+  </div>
+</footer>
+
+<script>
+  const TX = {J};
+  const WA_NUMBER = "212660603527";
+  const waLink = m => "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(m);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}}[m]));
+  document.querySelectorAll("[data-wa]").forEach(el => {{ el.href = waLink(el.dataset.wa); el.target = "_blank"; el.rel = "noopener"; }});
+  document.querySelectorAll("[data-assist]").forEach(b => b.addEventListener("click", () => window.MoraAssistant && window.MoraAssistant.open()));
+
+  // آخر الإعلانات
+  (async () => {{
+    const C = window.MORA_CONFIG || {{}};
+    let rows = [];
+    try {{
+      const r = await fetch(C.supabaseUrl + "/rest/v1/listings?select=id,created_at,type,title,city,price,images&status=eq.approved&order=created_at.desc&limit=8", {{ headers: {{ apikey: C.supabaseAnonKey, Authorization: "Bearer " + C.supabaseAnonKey }} }});
+      if (r.ok) rows = (await r.json()).map(x => ({{ ...x, id: "m" + x.id }}));
+    }} catch (_) {{}}
+    try {{ const d = await (await fetch("/listings.json", {{ cache: "no-store" }})).json(); if (Array.isArray(d.listings)) rows = rows.concat(d.listings); }} catch (_) {{}}
+    rows = rows.slice(0, 8); if (!rows.length) return;
+    const q = TX.lang === "ar" ? "" : "&lang=" + TX.lang;
+    document.getElementById("ads").innerHTML = rows.map(x => {{
+      const im = (x.images && x.images[0]) || x.image;
+      const ph = /^https:\/\//.test(im || "") ? `<img src="${{esc(im)}}" alt="" loading="lazy">` : `<i class="fas fa-box-open"></i>`;
+      const pr = x.price ? Number(x.price).toLocaleString(TX.lang === "ar" ? "ar-MA" : TX.lang) + " MAD" : "";
+      return `<a class="ad" href="/market/?ad=${{encodeURIComponent(x.id)}}${{q}}"><div class="ph">${{ph}}</div><div class="bd"><span class="pill ${{x.type === "buy" ? "b" : ""}}">${{x.type === "buy" ? TX.buy : TX.sell}}</span><h3>${{esc(x.title)}}</h3><div class="pr">${{pr}}</div><div class="mt"><i class="fas fa-location-dot"></i> ${{esc(x.city || "")}}</div></div></a>`;
+    }}).join("");
+  }})();
+
+  // التسجيل
+  document.getElementById("joinForm").addEventListener("submit", async e => {{
+    e.preventDefault();
+    const $v = id => document.getElementById(id).value.trim();
+    const name = $v("name"), email = $v("jemail").toLowerCase(), phone = $v("phone").replace(/\s|-/g, ""), interest = document.getElementById("interest").value;
+    const err = document.getElementById("err"), okm = document.getElementById("okmsg"), btn = e.target.querySelector("button[type=submit]");
+    if ($v("website")) return;
+    if (name.length < 2) {{ err.textContent = TX.eName; return; }}
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{{2,}}$/.test(email)) {{ err.textContent = TX.eEmail; return; }}
+    if (phone && !/^(\+212|00212|0)[5-7]\d{{8}}$|^(\+|00)[1-9]\d{{7,14}}$/.test(phone)) {{ err.textContent = TX.ePhone; return; }}
+    err.textContent = "";
+    const msg = TX.joinMsg + "\n" + TX.fName + ": " + name + "\n" + TX.fEmail + ": " + email + (phone ? "\n" + TX.fPhone + ": " + phone : "") + "\n" + TX.fInt + ": " + interest;
+    const old = btn.innerHTML; btn.disabled = true; btn.textContent = TX.sending;
+    let saved = false;
+    try {{
+      const C = window.MORA_CONFIG || {{}};
+      const r = await fetch(C.supabaseUrl + "/rest/v1/members", {{ method: "POST", headers: {{ apikey: C.supabaseAnonKey, Authorization: "Bearer " + C.supabaseAnonKey, "Content-Type": "application/json", Prefer: "return=minimal" }},
+        body: JSON.stringify({{ name, email, phone: phone || null, city: null, interest, lang: TX.lang }}) }});
+      saved = r.ok;
+    }} catch (_) {{}}
+    btn.disabled = false; btn.innerHTML = old;
+    okm.style.display = "";
+    okm.innerHTML = (saved ? TX.ok : TX.ko) + ' <a target="_blank" rel="noopener" href="' + waLink(msg) + '"><i class="fab fa-whatsapp"></i> ' + TX.waMore + '</a>';
+    if (saved) e.target.reset();
+  }});
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+<script src="/config.js"></script>
+<script src="/assistant.js" defer></script>
+<script src="/tabbar.js" defer></script>
+<script src="/lang.js"></script>
+</body>
+</html>
+'''
+
+for key, f in [("ar", "index.html"), ("fr", "fr/index.html"), ("en", "en/index.html")]:
+    path = os.path.join(ROOT, f); old = open(path, encoding="utf-8").read()
+    head = old[:old.index("  <style>")].rstrip() + "\n"
+    # config.js must load before the ads script runs: move it into head
+    if "/config.js" not in head:
+        head += '  <script src="/config.js"></script>\n'
+    page = head + CSS + body(T[key])
+    page = page.replace('<script src="/config.js"></script>\n<script src="/assistant.js"', '<script src="/assistant.js"', 1)
+    open(path, "w", encoding="utf-8").write(page)
+    print("built", f, len(page))
