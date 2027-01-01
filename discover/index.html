@@ -7,6 +7,8 @@
   <meta name="description" content="دليل Morocco Everything: كل مدينة مغربية بمعالمها وماكلتها وصناعتها التقليدية، شواطئ الشمال، المطبخ المغربي والصناعة التقليدية، مع روابط مباشرة للفنادق والمطاعم في السوق.">
   <meta name="theme-color" content="#0f4c2a">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="canonical" href="https://mora-app-six.vercel.app/discover/">
   <meta property="og:title" content="اكتشف المغرب | Morocco Everything">
@@ -53,7 +55,11 @@
     .city .ph .tag{position:absolute;top:12px;inset-inline-start:12px;background:rgba(0,0,0,.45);border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:700}
     .city .bd{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
     .row{display:flex;gap:10px;align-items:flex-start;font-size:.95rem}
-    .row i{width:20px;text-align:center;margin-top:5px;color:var(--green-2)}
+    .row>i{flex:0 0 30px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:.85rem;color:#fff;background:linear-gradient(135deg,#1a9a55,#0f4c2a)}
+    .row:nth-child(2)>i{background:linear-gradient(135deg,#f0a63a,#c9701a)}
+    .row:nth-child(3)>i{background:linear-gradient(135deg,#8b5cf6,#5b2fb8)}
+    .row:nth-child(4)>i{background:linear-gradient(135deg,#3ba0d8,#1e5f9a)}
+    .vid{display:flex;justify-content:center}.vid video{width:min(340px,85vw);aspect-ratio:9/16;border-radius:28px;background:#000;box-shadow:var(--shadow);border:10px solid #111}
     .row b{display:block;font-size:.78rem;color:var(--muted);font-weight:700}
     .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
     .acts a{font-size:.82rem;font-weight:700;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:5px 10px;background:#f8faf9}
@@ -94,6 +100,7 @@
       <a href="#beaches"><i class="fas fa-umbrella-beach"></i> شواطئ الشمال</a>
       <a href="#food"><i class="fas fa-utensils"></i> الماكلة المغربية</a>
       <a href="#crafts"><i class="fas fa-gem"></i> الصناعة التقليدية</a>
+      <a href="#video"><i class="fas fa-circle-play"></i> الفيديو</a>
     </div>
   </div>
 </section>
@@ -136,6 +143,13 @@
       <div class="items" id="craftList"></div>
       <div class="acts" style="margin-top:14px"><a href="/market/?cat=crafts">كل الصناعة التقليدية</a><a href="/market/?cat=crafts&sub=carpets">زرابي</a><a href="/market/?cat=crafts&sub=pottery">فخار</a><a href="/market/?cat=crafts&sub=caftan">قفطان</a></div>
     </div>
+  </div>
+</section>
+
+<section id="video">
+  <div class="wrap">
+    <div class="st" style="text-align:center"><h2>شوف المغرب فـ 44 ثانية</h2></div>
+    <div class="vid"><video src="/media/promo.mp4" poster="/media/promo-poster.webp" controls playsinline muted loop preload="none"></video></div>
   </div>
 </section>
 
