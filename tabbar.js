@@ -37,4 +37,30 @@
     else if (a.classList.contains("post") && /^\/market\//.test(path) && typeof window.openDlg === "function") { e.preventDefault(); window.openDlg("sell"); }
   });
   document.body.appendChild(nav);
+
+  // رأس موحد فكل الصفحات: نفس الروابط ونفس الشعار
+  var H = {
+    ar: ["السوق", "اكتشف المغرب", "القانون", "المساعد", "نشر إعلان"],
+    fr: ["Marché", "Découvrir", "Juridique", "Assistant", "Publier"],
+    en: ["Market", "Discover", "Legal", "Assistant", "Post an ad"]
+  }[lang] || ["السوق", "اكتشف المغرب", "القانون", "المساعد", "نشر إعلان"];
+  var navR = document.querySelector("header .nav-r");
+  var logo = document.querySelector("header .logo");
+  if (navR && !navR.querySelector(".post")) {
+    var hc = document.createElement("style");
+    hc.textContent = "header .nav{height:64px}header .logo{display:flex;align-items:center;gap:10px;font-weight:900;text-decoration:none;white-space:nowrap;letter-spacing:.2px}header .logo img{width:32px;height:32px;border-radius:9px}" +
+      "header .nl{padding:8px 12px;border-radius:10px;font-weight:700;font-size:.95rem;color:#fff!important;text-decoration:none;background:none;border:0;font-family:inherit;cursor:pointer;opacity:.92}header .nl:hover{background:rgba(255,255,255,.1);opacity:1}" +
+      "header .post{display:inline-flex;gap:8px;align-items:center;background:#d9a441;color:#2a2110!important;font-weight:800;padding:9px 16px;border-radius:12px;text-decoration:none;margin-inline-start:6px}" +
+      "header .nav-r{display:flex;align-items:center;gap:6px}@media(max-width:820px){header .nl{display:none}header .post span{display:none}header .post{padding:9px 12px}}";
+    document.head.appendChild(hc);
+    Array.prototype.slice.call(navR.children).forEach(function (c) { if (c.tagName === "A") c.remove(); });
+    var box = document.createElement("span"); box.style.display = "contents";
+    box.innerHTML = '<a class="nl" href="/market/' + q + '">' + H[0] + '</a><a class="nl" href="/discover/">' + H[1] + '</a><a class="nl" href="' + home + '#legal">' + H[2] + '</a><button class="nl" type="button" data-ma>' + H[3] + '</button><a class="post" href="/market/' + q + '#sell"><i class="fas fa-plus"></i><span>' + H[4] + "</span></a>";
+    navR.insertBefore(box, navR.firstChild);
+    box.addEventListener("click", function (e) {
+      var t = e.target.closest("[data-ma]"); if (t) { e.preventDefault(); if (window.MoraAssistant) window.MoraAssistant.open(); return; }
+      var p = e.target.closest(".post"); if (p && /^\/market\//.test(path) && typeof window.openDlg === "function") { e.preventDefault(); window.openDlg("sell"); }
+    });
+    if (logo) logo.innerHTML = '<img src="/icons/icon-192.png" alt="" width="32" height="32"><span>Morocco Everything</span>';
+  }
 })();
