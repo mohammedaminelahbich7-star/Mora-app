@@ -304,7 +304,6 @@ def body(t):
     cn = {c[0]: c[li] for c in MCATS}
     tiles = "".join(f'<a class="tl" style="--g:linear-gradient(145deg,{g})" href="/market/?cat={c}{"" if L=="ar" else "&lang="+L}"><i class="fas {ic}"></i><b>{E(cn.get(c,c))}</b></a>' for c, ic, g in TILES)
     return rf'''<body>
-<script src="/welcome.js"></script>
 <header>
   <div class="wrap nav">
     <a href="{p}" class="logo"><img src="/icons/icon-192.png" alt="" width="34" height="34"><span>Morocco Everything<small>{E(t["logoSub"])}</small></span></a>

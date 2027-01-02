@@ -1,6 +1,6 @@
 /* Morocco Everything: service worker خفيف للسرعة والشبكات الضعيفة */
-const V = "mora-v1";
-const CORE = ["/", "/market/", "/discover/", "/theme.css", "/tabbar.js", "/lang.js", "/assistant.js", "/welcome.js", "/config.js", "/favicon.svg", "/icons/icon-192.png"];
+const V = "mora-v2";
+const CORE = ["/", "/market/", "/discover/", "/theme.css", "/tabbar.js", "/lang.js", "/assistant.js", "/config.js", "/favicon.svg", "/icons/icon-192.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).catch(() => {})); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {
