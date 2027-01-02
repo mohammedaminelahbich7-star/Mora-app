@@ -15,7 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://mora-app-six.vercel.app/og.jpg">
   <meta name="description" content="Morocco Everything (Mora-app) : la plateforme marocaine qui réunit immobilier vérifié, marché automobile sans intermédiaire, modèles de contrats et conseil juridique.">
-  <meta name="theme-color" content="#1e6b5c">
+  <meta name="theme-color" content="#c1272d">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -93,12 +93,12 @@
     .pill{display:inline-block;font-size:.72rem;font-weight:800;padding:1px 9px;border-radius:999px;background:rgba(46,139,116,.12);color:var(--green)} .pill.b{background:rgba(192,86,63,.12);color:var(--red)}
     .empty{grid-column:1/-1;background:#fff;border:2px dashed var(--line);border-radius:20px;padding:34px;text-align:center}
     .empty i{font-size:2rem;color:var(--gold)} .empty h3{margin:8px 0 4px} .empty p{color:var(--muted);margin:0 0 16px}
-    .cities{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+    .cities{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);grid-template-rows:repeat(2,auto);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;-webkit-overflow-scrolling:touch} .cities .ct{scroll-snap-align:start;min-width:150px}
     .ct{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/4;background:#ccc center/cover;color:#fff;display:flex;align-items:flex-end;padding:14px;transition:.25s}
-    .ct:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(10,30,25,.8))}
+    .ct:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(60,10,12,.82))}
     .ct:hover{transform:translateY(-4px)} .ct b{position:relative;font-size:1.1rem;line-height:1.2} .ct small{display:block;font-weight:600;opacity:.85;font-size:.8rem}
-    @media(max-width:900px){.pillars{grid-template-columns:1fr}.cities{grid-template-columns:repeat(3,1fr)}}
-    @media(max-width:520px){.cities{grid-template-columns:repeat(2,1fr)}.hero{padding:44px 0 50px}section.s{padding:46px 0}}
+    @media(max-width:900px){.pillars{grid-template-columns:1fr}}
+    @media(max-width:520px){.hero{padding:44px 0 50px}section.s{padding:46px 0}}
     .vsec{color:#fff;padding:60px 0}
     .vsec .in{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
     .vsec h2{font-size:clamp(1.6rem,3.5vw,2.3rem);margin:0 0 10px;font-weight:900} .vsec h2 span{color:#f0c978}
@@ -185,7 +185,7 @@
   <section class="s" style="padding-top:0">
     <div class="wrap">
       <div class="sh"><h2>Villes à visiter</h2><a href="/discover/">Toutes les villes <i class="fas fa-arrow-right"></i></a></div>
-      <div class="cities"><a class="ct" href="/discover/marrakech/" style="background-image:url(/discover/img/city-marrakech.webp)"><b>Marrakech<small>مراكش</small></b></a><a class="ct" href="/discover/fes/" style="background-image:url(/discover/img/city-fes.webp)"><b>Fès<small>فاس</small></b></a><a class="ct" href="/discover/chefchaouen/" style="background-image:url(/discover/img/city-chefchaouen.webp)"><b>Chefchaouen<small>شفشاون</small></b></a><a class="ct" href="/discover/essaouira/" style="background-image:url(/discover/img/city-essaouira.webp)"><b>Essaouira<small>الصويرة</small></b></a><a class="ct" href="/discover/agadir/" style="background-image:url(/discover/img/city-agadir.webp)"><b>Agadir<small>أكادير</small></b></a><a class="ct" href="/discover/merzouga/" style="background-image:url(/discover/img/city-merzouga.webp)"><b>Merzouga<small>مرزوكة</small></b></a></div>
+      <div class="cities"><a class="ct" href="/discover/marrakech/" style="background-image:url(/discover/img/city-marrakech.webp)"><b>Marrakech<small>مراكش</small></b></a><a class="ct" href="/discover/fes/" style="background-image:url(/discover/img/city-fes.webp)"><b>Fès<small>فاس</small></b></a><a class="ct" href="/discover/chefchaouen/" style="background-image:url(/discover/img/city-chefchaouen.webp)"><b>Chefchaouen<small>شفشاون</small></b></a><a class="ct" href="/discover/essaouira/" style="background-image:url(/discover/img/city-essaouira.webp)"><b>Essaouira<small>الصويرة</small></b></a><a class="ct" href="/discover/agadir/" style="background-image:url(/discover/img/city-agadir.webp)"><b>Agadir<small>أكادير</small></b></a><a class="ct" href="/discover/merzouga/" style="background-image:url(/discover/img/city-merzouga.webp)"><b>Merzouga<small>مرزوكة</small></b></a><a class="ct" href="/discover/tanger/" style="background-image:url(/discover/img/city-tanger.webp)"><b>Tanger<small>طنجة</small></b></a><a class="ct" href="/discover/casablanca/" style="background-image:url(/discover/img/city-casablanca.webp)"><b>Casablanca<small>الدار البيضاء</small></b></a><a class="ct" href="/discover/rabat/" style="background-image:url(/discover/img/city-rabat.webp)"><b>Rabat<small>الرباط</small></b></a><a class="ct" href="/discover/tetouan/" style="background-image:url(/discover/img/city-tetouan.webp)"><b>Tétouan<small>تطوان</small></b></a><a class="ct" href="/discover/meknes/" style="background-image:url(/discover/img/city-meknes.webp)"><b>Meknès<small>مكناس</small></b></a><a class="ct" href="/discover/ouarzazate/" style="background-image:url(/discover/img/city-ouarzazate.webp)"><b>Ouarzazate<small>ورزازات</small></b></a><a class="ct" href="/discover/dakhla/" style="background-image:url(/discover/img/city-dakhla.webp)"><b>Dakhla<small>الداخلة</small></b></a><a class="ct" href="/discover/safi/" style="background-image:url(/discover/img/city-safi.webp)"><b>Safi<small>آسفي</small></b></a><a class="ct" href="/discover/eljadida/" style="background-image:url(/discover/img/city-eljadida.webp)"><b>El Jadida<small>الجديدة</small></b></a><a class="ct" href="/discover/asilah/" style="background-image:url(/discover/img/city-asilah.webp)"><b>Asilah<small>أصيلة</small></b></a><a class="ct" href="/discover/alhoceima/" style="background-image:url(/discover/img/city-alhoceima.webp)"><b>Al Hoceima<small>الحسيمة</small></b></a><a class="ct" href="/discover/ifrane/" style="background-image:url(/discover/img/city-ifrane.webp)"><b>Ifrane<small>إفران</small></b></a><a class="ct" href="/discover/oujda/" style="background-image:url(/discover/img/city-oujda.webp)"><b>Oujda<small>وجدة</small></b></a><a class="ct" href="/discover/nador/" style="background-image:url(/discover/img/city-nador.webp)"><b>Nador<small>الناظور</small></b></a><a class="ct" href="/discover/saidia/" style="background-image:url(/discover/img/city-saidia.webp)"><b>Saïdia<small>السعيدية</small></b></a></div>
     </div>
   </section>
 

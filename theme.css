@@ -1,9 +1,9 @@
 /* Morocco Everything — هوية بصرية موحدة: هادئة، عصرية، عالمية */
 :root{
-  --green:#1e6b5c;      /* أخضر زيتي هادئ (اللون الرئيسي) */
-  --green-2:#2e8b74;
+  --green:#006233;      /* أخضر مغربي */
+  --green-2:#0a7a45;
   --gold:#d9a441;       /* ذهبي زعفراني */
-  --red:#c0563f;        /* طيني مغربي */
+  --red:#c1272d;        /* أحمر مغربي */
   --sand:#f3ece1;
   --ink:#1f2937;
   --muted:#6b7280;
@@ -21,11 +21,11 @@ a{transition:color .2s}
 :focus-visible{outline:3px solid rgba(46,139,116,.45);outline-offset:2px;border-radius:8px}
 
 /* الرأس */
-header{background:rgba(30,107,92,.94)!important;backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.06),0 6px 20px rgba(20,60,50,.12)}
+header{background:linear-gradient(90deg,rgba(161,29,35,.97),rgba(193,39,45,.97))!important;border-bottom:3px solid #006233;backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.06),0 6px 20px rgba(20,60,50,.12)}
 .promo:not(#video){background:linear-gradient(90deg,#c0563f,#d06a4f)!important}
 
 /* الواجهة */
-.hero{background:radial-gradient(1200px 500px at 80% -10%,rgba(217,164,65,.18),transparent 60%),linear-gradient(140deg,#174f45 0%,#1e6b5c 45%,#2e8b74 100%)!important}
+.hero{background:radial-gradient(900px 480px at 0% 110%,rgba(0,98,51,.65),transparent 62%),radial-gradient(900px 420px at 100% -10%,rgba(217,164,65,.20),transparent 60%),linear-gradient(140deg,#7f171c 0%,#b3222a 50%,#c1272d 100%)!important}
 .hero:after{background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px)!important}
 .hero h1{letter-spacing:-.2px}
 .hero h1 span,.hero h2 span{color:#f0c978!important}
@@ -85,3 +85,9 @@ footer{background:#142f2a!important;color:#b8c7c2!important}
 .mora-ai .me{background:var(--green)!important}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* أحمر وأخضر: الهوية المغربية */
+.btn-primary,.btn-g,.btn.green{background:#006233!important;color:#fff!important}
+.sec-title h2:after{background:linear-gradient(90deg,#c1272d 50%,#006233 50%)!important}
+.top{background:radial-gradient(800px 400px at 0% 120%,rgba(0,98,51,.6),transparent 60%),linear-gradient(140deg,#7f171c,#c1272d)!important}
+header .logo img{box-shadow:0 0 0 2px rgba(255,255,255,.92)}
