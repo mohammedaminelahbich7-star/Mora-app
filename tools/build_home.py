@@ -321,18 +321,8 @@ def body(t):
     </div>
   </section>
 
-  <section class="s">
-    <div class="wrap">
-      <div class="sh"><div><h2>{E(t["pT"])}</h2><p>{E(t["pS"])}</p></div></div>
-      <div class="pillars">
-        <a class="pl" href="/market/{mq}"><div class="ic"><i class="fas fa-store"></i></div><h3>{E(t["p1h"])}</h3><p>{E(t["p1"])}</p><span class="go">{E(t["p1a"])} {arrow}</span></a>
-        <a class="pl" href="/discover/"><div class="ic"><i class="fas fa-map-location-dot"></i></div><h3>{E(t["p2h"])}</h3><p>{E(t["p2"])}</p><span class="go">{E(t["p2a"])} {arrow}</span></a>
-        <div class="pl"><div class="ic"><i class="fas fa-robot"></i></div><h3>{E(t["p3h"])}</h3><p>{E(t["p3"])}</p><button class="go" type="button" data-assist>{E(t["p3a"])} {arrow}</button></div>
-      </div>
-    </div>
-  </section>
 
-  <section class="s" style="padding-top:0">
+  <section class="s">
     <div class="wrap">
       <div class="sh"><h2>{E(t["adsT"])}</h2><a href="/market/{mq}">{E(t["adsAll"])} {arrow}</a></div>
       <div class="ads" id="ads"><div class="empty"><i class="fas fa-store"></i><h3>{E(t["adsEmptyH"])}</h3><p>{E(t["adsEmpty"])}</p><a class="btn btn-gold" href="/market/{mq}#sell"><i class="fas fa-plus"></i> {E(t["post"])}</a></div></div>
@@ -346,13 +336,6 @@ def body(t):
     </div>
   </section>
 
-  <section class="vsec" id="video">
-    <div class="wrap in">
-      <div><h2>{E(t["vT"])} <span>{E(t["vT2"])}</span></h2><p>{E(t["vP"])}</p>
-        <a class="btn btn-gold" href="/discover/"><i class="fas fa-map-location-dot"></i> {E(t["p2a"])}</a></div>
-      <div class="phone"><video src="/media/promo.mp4" poster="/media/promo-poster.webp" controls playsinline muted loop preload="none"></video></div>
-    </div>
-  </section>
 
   <section class="s" id="how">
     <div class="wrap">
