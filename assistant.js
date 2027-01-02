@@ -177,7 +177,7 @@
     var to = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
     fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: hist, lang: LANG }), signal: ctl ? ctl.signal : undefined })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) { clearTimeout(to); if (j && j.reply) done(j.reply, loc ? loc.links : []); else done(loc ? loc.text : T.unk, loc ? loc.links : []); })
+      .then(function (j) { clearTimeout(to); if (j && j.reply) done((j.agentName ? "【" + j.agentName + "】\n" : "") + j.reply, loc ? loc.links : []); else done(loc ? loc.text : T.unk, loc ? loc.links : []); })
       .catch(function () { clearTimeout(to); done(loc ? loc.text : T.unk, loc ? loc.links : []); });
   }
   box.querySelector(".chips").innerHTML = T.chips.map(function (c) { return "<button type=\"button\">" + esc(c) + "</button>"; }).join("");
