@@ -62,6 +62,6 @@ for cid in sorted(os.listdir(os.path.join(ROOT, "discover"))):
 f = os.path.join(ROOT, "discover", "index.html"); s = open(f, encoding="utf-8").read()
 def fix(m):
     cid = m.group(1)
-    return m.group(0) if cid not in cred else f'["{cid}",{m.group(2)},"city-{cid}",'
+    return m.group(0) if cid not in cred else f'["{cid}",{m.group(2)}"city-{cid}",'
 s = re.sub(r'\["([a-z]+)",((?:"[^"]*",){3})"[^"]*",', fix, s)
 open(f, "w", encoding="utf-8").write(s)

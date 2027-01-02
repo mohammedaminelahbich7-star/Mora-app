@@ -92,7 +92,7 @@ footer{background:#142f2a!important;color:#b8c7c2!important}
 .top{background:radial-gradient(800px 400px at 100% 120%,rgba(193,39,45,.45),transparent 60%),linear-gradient(140deg,#003d20,#006233)!important}
 header .logo img{box-shadow:none}
 /* الأحمر كلون مميز */
-header .post,a.post,.btn-red,.btn-o{background:#c1272d!important;color:#fff!important}
+header .post,.btn-red,.btn-o{background:#c1272d!important;color:#fff!important}
 .hero h1 span,.hero h2 span{color:#ffd27a!important}
 .badge,.tag,.new{background:#c1272d!important;color:#fff!important}
 .pillar i,.tile>i,.ic{box-shadow:0 0 0 3px rgba(193,39,45,.12)}
