@@ -91,7 +91,8 @@
     .note{color:var(--muted);font-size:.82rem;text-align:center;margin-top:16px}
     footer{background:#0b1220;color:#94a3b8;text-align:center;padding:24px;margin-top:30px;font-size:.88rem}
     footer a{color:#cbd5e1}
-  </style>
+  .plc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;text-decoration:none}.plc span{font-size:.82rem;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(46,139,116,.1);color:var(--green)}.plc span i{color:var(--gold)}
+</style>
   <link rel="stylesheet" href="/theme.css">
 </head>
 <body>
@@ -256,6 +257,7 @@ function drawCities(){
       <div class="row"><i class="fas fa-utensils"></i><div><b>الماكلة</b>${esc(food)}</div></div>
       ${craft?`<div class="row"><i class="fas fa-gem"></i><div><b>الصناعة</b>${esc(craft)}</div></div>`:""}
       ${sea?`<div class="row"><i class="fas fa-water"></i><div><b>البحر والطبيعة</b>${esc(sea)}</div></div>`:""}
+      <a class="plc" href="/discover/${id}/#places"><span><i class="fas fa-landmark"></i> مزارات</span><span><i class="fas fa-utensils"></i> مطاعم</span><span><i class="fas fa-hotel"></i> فنادق</span><span><i class="fas fa-hospital"></i> مستشفيات</span><span><i class="fas fa-prescription-bottle-medical"></i> صيدليات</span></a>
       <div class="acts"><a class="more" href="/discover/${id}/">دليل المدينة ›</a><a href="/market/?cat=hotels&city=${m}">فنادق ورياض</a><a href="/market/?cat=restaurants&city=${m}">مطاعم</a><a href="/market/?cat=crafts&city=${m}">صناعة تقليدية</a><a href="/market/?cat=tourism&city=${m}">جولات</a></div>
     </div></article>`;
   }).join("");
