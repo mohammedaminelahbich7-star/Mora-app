@@ -147,6 +147,7 @@
     <button class="tab" data-type="buy" data-t="wanted"></button>
   </div>
 
+  <div id="typeBar" style="display:flex;gap:8px;margin:6px 0 12px;flex-wrap:wrap"></div>
   <div class="grid" id="list"></div>
 
   <div class="safe">
@@ -160,6 +161,7 @@
   <form class="dlg" id="adForm" method="dialog" novalidate>
     <button class="x" type="button" id="close" aria-label="close">×</button>
     <h2 id="dlgTitle"></h2>
+    <div id="buyAI" style="display:none;margin:0 0 12px;padding:12px;border-radius:14px;background:rgba(0,98,51,.07);border:1px solid rgba(0,98,51,.2)"><label id="buyAIl" style="font-weight:800;font-size:.9rem"></label><div style="display:flex;gap:8px;margin-top:6px"><input class="field" id="buyAIq" style="flex:1"><button type="button" id="buyAIgo" class="btn" style="background:#c1272d;color:#fff;border:0;border-radius:12px;padding:0 14px;font-weight:800;white-space:nowrap"><i class="fas fa-wand-magic-sparkles"></i> <span></span></button></div></div>
     <label data-t="fTitle"></label>
     <input class="field" id="aTitle" data-tp="pTitle">
     <div class="row">
@@ -309,7 +311,8 @@ function fillSub(){
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 
-function contactUrl(x){ const m = t("ask") + x.title + (x.id ? " (#" + x.id + ")" : ""); return x.phone ? waTo(x.phone, m) : wa(m); }
+const OFR = {"ar": ["قدّم عرض", "سلام، شفت طلبك فـ Morocco Everything: ", "وعندي عرض: ", "الكل", "عروض البيع", "طلبات الشراء", "قول شنو بغيتي بجملة وحدة، والذكاء الاصطناعي يعمر الفورم", "مثلاً: بغيت موطور 125 فأكادير بأقل من 1 مليون", "عمّر الفورم"], "fr": ["Faire une offre", "Bonjour, j'ai vu votre demande sur Morocco Everything : ", "Mon offre : ", "Tout", "Offres", "Demandes d'achat", "Décrivez votre besoin en une phrase, l'IA remplit le formulaire", "Ex. : moto 125 à Agadir moins de 10000 DH", "Remplir"], "en": ["Make an offer", "Hi, I saw your request on Morocco Everything: ", "My offer: ", "All", "For sale", "Buy requests", "Say what you want in one sentence and AI fills the form", "e.g. 125cc motorbike in Agadir under 10000 MAD", "Fill form"]};
+function contactUrl(x){ const m = x.type === "buy" ? OFR[lang][1] + x.title + (x.id ? " (#" + x.id + ") " : " ") + OFR[lang][2] : t("ask") + x.title + (x.id ? " (#" + x.id + ")" : ""); return x.phone ? waTo(x.phone, m) : wa(m); }
 function toast(msg){ const el = $("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 5000); }
 function adUrl(x){ return location.origin + "/market/?ad=" + encodeURIComponent(x.id) + (lang !== "ar" ? "&lang=" + lang : ""); }
 async function shareAd(id){
@@ -331,7 +334,7 @@ function showDetail(id){
     <div class="meta"><i class="fas fa-location-dot"></i> ${esc(x.city||"")} · ${esc(catName(x.category))}${x.subcategory ? " › " + esc(subName(x.category, x.subcategory)) : ""}${x.condition ? " · " + esc(x.condition) : ""}${when ? " · " + t("posted") + " " + esc(when) : ""}</div>
     ${x.description ? `<p style="white-space:pre-line">${esc(x.description)}</p>` : ""}
     ${x.name ? `<p class="meta"><i class="fas fa-user"></i> ${esc(x.name)}</p>` : ""}
-    <a class="btn btn-wa" style="width:100%" target="_blank" rel="noopener" href="${contactUrl(x)}"><i class="fab fa-whatsapp"></i> ${t("contact")}</a>
+    <a class="btn btn-wa" style="width:100%" target="_blank" rel="noopener" href="${contactUrl(x)}"><i class="fab fa-whatsapp"></i> ${x.type==="buy" ? OFR[lang][0] : t("contact")}</a>
     <div class="dacts"><button type="button" class="btn btn-ghost" data-share="${esc(x.id)}"><i class="fas fa-share-nodes"></i> ${t("share")}</button><a class="btn btn-ghost" target="_blank" rel="noopener" href="${wa(t("reportMsg") + x.title + " (#" + x.id + ") " + adUrl(x))}"><i class="fas fa-flag"></i> ${t("report")}</a></div>`;
   $("det").showModal();
   history.replaceState(null, "", adUrl(x).replace(location.origin, ""));
@@ -383,13 +386,14 @@ function render(){
       <span class="pill ${x.type==="buy"?"buy":""}">${x.type==="buy"?t("buyPill"):t("sellPill")}</span>
       <h3>${esc(x.title)}</h3><div class="price">${price}</div>${(x.date||x.created_at) ? `<div class="meta"><i class="fas fa-circle-check" style="color:var(--green-2)"></i> ${t("reviewed")} · ${esc(String(x.date||x.created_at).slice(0,10))}</div>` : ""}
       <div class="meta"><i class="fas fa-location-dot"></i> ${esc(x.city)} · ${esc(catName(x.category))}${x.subcategory ? " › " + esc(subName(x.category, x.subcategory)) : ""}</div>
-      <a class="btn btn-wa" target="_blank" rel="noopener" href="${contactUrl(x)}"><i class="fab fa-whatsapp"></i> ${t("contact")}</a>
+      <a class="btn btn-wa" target="_blank" rel="noopener" href="${contactUrl(x)}"><i class="fab fa-whatsapp"></i> ${x.type==="buy" ? OFR[lang][0] : t("contact")}</a>
     </div></div>`;
   }).join("");
 }
 
 function openDlg(m){
   mode = m;
+  $("buyAI").style.display = m === "buy" ? "" : "none"; $("buyAIl").textContent = OFR[lang][6]; $("buyAIq").placeholder = OFR[lang][7]; $("buyAIgo").querySelector("span").textContent = OFR[lang][8];
   const _u = new URLSearchParams(location.search), _c = _u.get("cat"), _v = _u.get("city");
   if (_c && [...$("aCat").options].some(o => o.value === _c)) { $("aCat").value = _c; $("aCat").dispatchEvent(new Event("change")); }
   if (_v && [...$("aCity").options].some(o => o.value === _v)) $("aCity").value = _v;
@@ -418,6 +422,23 @@ document.addEventListener("click", e => {
 });
 $("close").onclick = () => $("dlg").close();
 $("go").onclick = () => { state.q = $("q").value.trim(); if (state.cat !== $("fCat").value) state.sub = "all"; state.cat = $("fCat").value; state.city = $("fCity").value; state.min = state.max = null; applyLang(); smartSearch($("q").value.trim()); };
+function drawTypeBar(){
+  const b = $("typeBar"); if (!b) return;
+  b.innerHTML = [["all",3],["sell",4],["buy",5]].map(([v,i]) => `<button type="button" data-ty="${v}" style="border:1px solid ${state.type===v?"#006233":"var(--line)"};background:${state.type===v?"#006233":"#fff"};color:${state.type===v?"#fff":"inherit"};border-radius:999px;padding:7px 14px;font:inherit;font-weight:800;cursor:pointer">${v==="buy"?'<i class="fas fa-hand-holding-heart" style="color:'+(state.type==="buy"?"#fff":"#c1272d")+'"></i> ':""}${OFR[lang][i]}</button>`).join("");
+  b.querySelectorAll("button").forEach(x => x.onclick = () => { state.type = x.dataset.ty; drawTypeBar(); render(); });
+}
+setTimeout(() => { if (new URLSearchParams(location.search).get("type") === "buy") state.type = "buy"; drawTypeBar(); render(); }, 0);
+$("buyAIgo") && ($("buyAIgo").onclick = () => {
+  const q = $("buyAIq").value.trim(); if (!q) return; const btn = $("buyAIgo"); btn.disabled = true;
+  fetch("/api/ai", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({mode:"parse", q})}).then(r => r.ok ? r.json() : null).then(f => {
+    btn.disabled = false; if (!f) return;
+    if (f.cat && [...$("aCat").options].some(o => o.value === f.cat)) { $("aCat").value = f.cat; $("aCat").dispatchEvent(new Event("change")); }
+    if (f.city && [...$("aCity").options].some(o => o.value === f.city)) $("aCity").value = f.city;
+    if (typeof f.max === "number") $("aPrice").value = f.max;
+    if (!$("aTitle").value) $("aTitle").value = q.slice(0, 80);
+    if (!$("aDesc").value) $("aDesc").value = q;
+  }).catch(() => { btn.disabled = false; });
+});
 function smartSearch(raw){
   const note = $("aiNote"); if (note) note.remove();
   if (!raw || raw.trim().split(/\s+/).length < 2) return;
