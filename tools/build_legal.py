@@ -21,7 +21,7 @@ def shell(path, title, desc, h1, lead, content, script=""):
   <meta property="og:url" content="{B}{path}">
   <meta property="og:image" content="{B}/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#c1272d">
+  <meta name="theme-color" content="#006233">
   <link rel="canonical" href="{B}{path}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -35,7 +35,7 @@ def shell(path, title, desc, h1, lead, content, script=""):
     header{{position:sticky;top:0;z-index:60;background:var(--green);color:#fff}}
     .nav{{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}}
     .logo{{font-weight:900}} .nav-r{{display:flex;align-items:center;gap:6px}}
-    .top{{background:linear-gradient(140deg,#7f171c,#c1272d);color:#fff;padding:40px 0 46px}}
+    .top{{background:linear-gradient(140deg,#003d20,#006233);color:#fff;padding:40px 0 46px}}
     .crumb{{font-size:.85rem;opacity:.85}} .top h1{{margin:6px 0 6px;font-size:clamp(1.6rem,4vw,2.3rem);font-weight:900}} .top p{{margin:0;opacity:.9;max-width:680px}}
     main{{padding:28px 0 50px}}
     .card{{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px}}

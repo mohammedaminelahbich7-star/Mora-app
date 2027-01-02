@@ -4,10 +4,10 @@
   "description": "عقارات موثقة، سيارات بلا سمسرة، وخدمات قانونية مغربية في فضاء رقمي واحد.",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "/",
+  "start_url": "/?app=1",
   "display": "standalone",
   "background_color": "#faf7f2",
-  "theme_color": "#c1272d",
+  "theme_color": "#006233",
   "icons": [
     {
       "src": "/icons/icon-192.png",

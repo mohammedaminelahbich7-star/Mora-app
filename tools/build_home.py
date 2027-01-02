@@ -253,6 +253,7 @@ def body(t):
     arrow = '<i class="fas fa-arrow-right"></i>'
     J = json.dumps({k: t[k] for k in ["eName", "eEmail", "ePhone", "sending", "ok", "ko", "waMore", "joinMsg", "sell", "buy", "fName", "fEmail", "fPhone", "fInt", "lang"]}, ensure_ascii=False)
     return rf'''<body>
+<script src="/welcome.js"></script>
 <header>
   <div class="wrap nav">
     <a href="{p}" class="logo"><img src="/icons/icon-192.png" alt="" width="34" height="34"><span>Morocco Everything<small>{E(t["logoSub"])}</small></span></a>
