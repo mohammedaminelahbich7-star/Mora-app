@@ -8,7 +8,8 @@
 "kind": "متحف",
 "phone": "+212 539 93 53 17",
 "lat": 35.78386,
-"lon": -5.81088
+"lon": -5.81088,
+"img": "https://commons.wikimedia.org/wiki/Special:FilePath/Museo_del_Antiguo_Legado_Estadounidense%2C_T%C3%A1nger%2C_Marruecos%2C_2015-12-11%2C_DD_44-46_HDR.JPG?width=480"
 },
 {
 "name": "Musée des cultures méditerranéennes",
@@ -17,7 +18,8 @@
 "kind": "متحف",
 "phone": "+212 539 334481",
 "lat": 35.78833,
-"lon": -5.81254
+"lon": -5.81254,
+"img": "https://commons.wikimedia.org/wiki/Special:FilePath/Kasbah_Museum_of_Tangier_17092021_003.jpg?width=480"
 },
 {
 "name": "Bab Al Bahr",
@@ -26,7 +28,8 @@
 "kind": "باب تاريخي",
 "phone": "",
 "lat": 35.78892,
-"lon": -5.81203
+"lon": -5.81203,
+"img": "https://commons.wikimedia.org/wiki/Special:FilePath/Kasbah_Bab_bhar_-_Tanger.jpg?width=480"
 },
 {
 "name": "Musée des artistes voyageurs",
@@ -82,7 +85,8 @@
 "kind": "فندق",
 "phone": "",
 "lat": 35.78751,
-"lon": -5.80951
+"lon": -5.80951,
+"img": "https://commons.wikimedia.org/wiki/Special:FilePath/Hotel_Continental_Tangier.jpg?width=480"
 },
 {
 "name": "Hilton Garden Inn Tanger City Center",
@@ -369,6 +373,100 @@
 "lat": 35.78453,
 "lon": -5.82124
 }
+],
+"nightlife": [
+{
+"name": "Block House Lounge",
+"alt": "",
+"addr": "Avenue Mohammed VI",
+"kind": "ملهى ليلي",
+"phone": "+212 6 18 99 89 13",
+"lat": 35.77874,
+"lon": -5.80028
+},
+{
+"name": "Nord-Pinus Bar",
+"alt": "",
+"addr": "Rue Riad Sultan",
+"kind": "بار",
+"phone": "+212 661 22 81 40",
+"lat": 35.789,
+"lon": -5.81348
+},
+{
+"name": "THE TRIPLE BAMBOU",
+"alt": "",
+"addr": "Rue Lyon",
+"kind": "بار",
+"phone": "",
+"lat": 35.7719,
+"lon": -5.80507
+},
+{
+"name": "The Windmill",
+"alt": "",
+"addr": "Avenue Mohammed VI",
+"kind": "بار",
+"phone": "",
+"lat": 35.77934,
+"lon": -5.80136
+},
+{
+"name": "بويرتو مارينا",
+"alt": "Puerto Marina",
+"addr": "",
+"kind": "بار",
+"phone": "",
+"lat": 35.77394,
+"lon": -5.79784
+},
+{
+"name": "Delice Sevilla",
+"alt": "",
+"addr": "",
+"kind": "بار",
+"phone": "",
+"lat": 35.77715,
+"lon": -5.80532
+},
+{
+"name": "London Pub",
+"alt": "",
+"addr": "",
+"kind": "بار",
+"phone": "",
+"lat": 35.77778,
+"lon": -5.80983
+},
+{
+"name": "Hole in the wall",
+"alt": "",
+"addr": "",
+"kind": "بار",
+"phone": "",
+"lat": 35.78002,
+"lon": -5.81252
+}
+],
+"labs": [
+{
+"name": "ZaidiLab مختبر زايدي لاب",
+"alt": "ZaidiLab",
+"addr": "Avenue Moulay Ali Cherif",
+"kind": "",
+"phone": "+212 539 35 60 54",
+"lat": 35.75415,
+"lon": -5.81761
+},
+{
+"name": "Laboratoire d'Analyses Médicales",
+"alt": "",
+"addr": "malabata mall",
+"kind": "",
+"phone": "+212 5 39 30 46 16",
+"lat": 35.77257,
+"lon": -5.77008
+}
 ]
 },
 "tetouan": {
@@ -602,7 +700,8 @@
 "kind": "",
 "phone": "",
 "lat": 35.57106,
-"lon": -5.36647
+"lon": -5.36647,
+"img": "https://commons.wikimedia.org/wiki/Special:FilePath/Tetuan_vista_desde_un_tejado.JPG?width=480"
 },
 {
 "name": "مركز تطوان للفن الحديث",
@@ -740,6 +839,37 @@
 "phone": "",
 "lat": 35.58897,
 "lon": -5.33496
+}
+],
+"labs": [
+{
+"name": "Laboratoire",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 35.56924,
+"lon": -5.3736
+},
+{
+"name": "El Razi",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 35.56958,
+"lon": -5.37624
+}
+],
+"nightlife": [
+{
+"name": "Al Ghersa",
+"alt": "",
+"addr": "",
+"kind": "حانة",
+"phone": "",
+"lat": 35.57157,
+"lon": -5.36735
 }
 ]
 },
@@ -1113,6 +1243,26 @@
 "lat": 35.17913,
 "lon": -5.27953
 }
+],
+"nightlife": [
+{
+"name": "Restaurant Oum Rabie",
+"alt": "",
+"addr": "",
+"kind": "بار",
+"phone": "+212 6 61 20 48 65",
+"lat": 35.16725,
+"lon": -5.26435
+},
+{
+"name": "Hôtel Parador",
+"alt": "",
+"addr": "",
+"kind": "بار",
+"phone": "+212 5 39 98 63 24",
+"lat": 35.16883,
+"lon": -5.26057
+}
 ]
 },
 "alhoceima": {
@@ -1404,6 +1554,17 @@
 "lat": 35.23382,
 "lon": -3.92558
 }
+],
+"nightlife": [
+{
+"name": "Cafe Villa Florido",
+"alt": "",
+"addr": "",
+"kind": "حانة",
+"phone": "",
+"lat": 35.24108,
+"lon": -3.92836
+}
 ]
 },
 "asilah": {
@@ -1415,7 +1576,8 @@
 "kind": "",
 "phone": "",
 "lat": 35.46625,
-"lon": -6.03779
+"lon": -6.03779,
+"img": "https://commons.wikimedia.org/wiki/Special:FilePath/Assilah_Tower.jpg?width=480"
 },
 {
 "name": "Borj Sidi Al Assili",
@@ -1722,6 +1884,17 @@
 "lat": 35.46477,
 "lon": -6.02694
 }
+],
+"nightlife": [
+{
+"name": "Juice store",
+"alt": "",
+"addr": "",
+"kind": "بار",
+"phone": "",
+"lat": 35.46283,
+"lon": -6.03582
+}
 ]
 },
 "fes": {
@@ -1742,7 +1915,8 @@
 "kind": "",
 "phone": "",
 "lat": 34.06225,
-"lon": -4.98269
+"lon": -4.98269,
+"img": "https://commons.wikimedia.org/wiki/Special:FilePath/Bou_Inania_Madrasa_2011.jpg?width=480"
 },
 {
 "name": "باب السمارين",
@@ -1751,7 +1925,8 @@
 "kind": "معلمة",
 "phone": "",
 "lat": 34.05426,
-"lon": -4.98998
+"lon": -4.98998,
+"img": "https://commons.wikimedia.org/wiki/Special:FilePath/Bab_Semmarine_Fez.jpg?width=480"
 },
 {
 "name": "القصر الملكي",
@@ -1769,7 +1944,8 @@
 "kind": "معلمة",
 "phone": "",
 "lat": 34.05695,
-"lon": -4.9941
+"lon": -4.9941,
+"img": "https://commons.wikimedia.org/wiki/Special:FilePath/Mouley_Abdallah.png?width=480"
 },
 {
 "name": "باب_بوجلود",
@@ -1787,7 +1963,8 @@
 "kind": "باب تاريخي",
 "phone": "",
 "lat": 34.06249,
-"lon": -4.98609
+"lon": -4.98609,
+"img": "https://commons.wikimedia.org/wiki/Special:FilePath/Bab_mahrouk.jpg?width=480"
 },
 {
 "name": "دار لكلاوي",
@@ -1796,7 +1973,8 @@
 "kind": "قصبة/قلعة",
 "phone": "",
 "lat": 34.05905,
-"lon": -4.97708
+"lon": -4.97708,
+"img": "https://commons.wikimedia.org/wiki/Special:FilePath/Medersa_-_Medersa%2C_le_patio_-_F%C3%A8s_-_M%C3%A9diath%C3%A8que_de_l%27architecture_et_du_patrimoine_-_AP62T060674.jpg?width=480"
 }
 ],
 "hotels": [
@@ -1807,7 +1985,8 @@
 "kind": "فندق",
 "phone": "+212 662 096433",
 "lat": 34.06509,
-"lon": -4.98128
+"lon": -4.98128,
+"img": "https://commons.wikimedia.org/wiki/Special:FilePath/Riad_Layalina_Fes_Patio_and_Pool_02.jpg?width=480"
 },
 {
 "name": "Riad TOYOUR",
@@ -2094,6 +2273,154 @@
 "lat": 34.04257,
 "lon": -4.98477
 }
+],
+"labs": [
+{
+"name": "Laboratoire El Farabi",
+"alt": "",
+"addr": "Avenue Youssef Ben Tachfine شارع الجيش ا",
+"kind": "",
+"phone": "+212 5 35 64 05 74",
+"lat": 34.03507,
+"lon": -4.9995
+},
+{
+"name": "Laboratoire Biologie Médicale",
+"alt": "",
+"addr": "Avenue Mohamed es Saoui",
+"kind": "",
+"phone": "+212 5 35 62 40 44",
+"lat": 34.03755,
+"lon": -4.9997
+},
+{
+"name": "Laboratoire d'analyse médical",
+"alt": "",
+"addr": "Avenue Mohamed es Saoui",
+"kind": "",
+"phone": "+212 335651849",
+"lat": 34.03786,
+"lon": -4.99642
+},
+{
+"name": "Centre Biologie Maroc",
+"alt": "",
+"addr": "rue Lalla Asmaa",
+"kind": "",
+"phone": "+212 5 35 94 14 14",
+"lat": 34.04361,
+"lon": -5.00377
+},
+{
+"name": "Laboratoires Abouzid D'analyses Medicales",
+"alt": "",
+"addr": "Route du parc Fes-Shore",
+"kind": "",
+"phone": "+212 5 35 61 50 12",
+"lat": 34.00688,
+"lon": -4.96641
+},
+{
+"name": "Laboratoire de prothèse dentaire",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "053594917",
+"lat": 34.03695,
+"lon": -4.9984
+},
+{
+"name": "Laboratoire Filali d'analyses",
+"alt": "",
+"addr": "Avenue Mohamed es Slaoui àcoté du cinéma",
+"kind": "",
+"phone": "",
+"lat": 34.03747,
+"lon": -5.00028
+},
+{
+"name": "Laboratoire Rihab fes",
+"alt": "",
+"addr": "Avenue Allal Ben Abdallah",
+"kind": "",
+"phone": "",
+"lat": 34.03583,
+"lon": -5.00452
+}
+],
+"nightlife": [
+{
+"name": "Sky Bar (Hôtel Sahrai)",
+"alt": "",
+"addr": "",
+"kind": "بار",
+"phone": "+212 5 35 94 03 02",
+"lat": 34.04351,
+"lon": -4.99232
+},
+{
+"name": "pub café BAR Progres",
+"alt": "",
+"addr": "Avenue Mohamed es Saoui",
+"kind": "بار",
+"phone": "",
+"lat": 34.03722,
+"lon": -4.99925
+},
+{
+"name": "Bar Astour",
+"alt": "",
+"addr": "Avenue Mohamed es Saoui",
+"kind": "بار",
+"phone": "",
+"lat": 34.03748,
+"lon": -5.00013
+},
+{
+"name": "Bar La Noblesse",
+"alt": "",
+"addr": "Rue du 16 Novembre",
+"kind": "بار",
+"phone": "",
+"lat": 34.03986,
+"lon": -4.99742
+},
+{
+"name": "Bar Isla Blanca",
+"alt": "",
+"addr": "Avenue Hassan II",
+"kind": "بار",
+"phone": "",
+"lat": 34.04178,
+"lon": -4.99965
+},
+{
+"name": "Bar À R C Chic",
+"alt": "",
+"addr": "Avenue Hassan II",
+"kind": "بار",
+"phone": "",
+"lat": 34.04444,
+"lon": -4.99758
+},
+{
+"name": "Artistico Bar",
+"alt": "Artistico",
+"addr": "Boulevard Abu Houriya",
+"kind": "بار",
+"phone": "",
+"lat": 34.01709,
+"lon": -4.98968
+},
+{
+"name": "British Saloon",
+"alt": "",
+"addr": "Avenue Batha",
+"kind": "بار",
+"phone": "",
+"lat": 34.06025,
+"lon": -4.98216
+}
 ]
 },
 "meknes": {
@@ -2179,7 +2506,8 @@
 "kind": "متحف",
 "phone": "",
 "lat": 33.89106,
-"lon": -5.56271
+"lon": -5.56271,
+"img": "https://commons.wikimedia.org/wiki/Special:FilePath/Ismail_Ibn_Sharif.jpg?width=480"
 },
 {
 "name": "باب المنصور لعلج",
@@ -2188,7 +2516,8 @@
 "kind": "باب تاريخي",
 "phone": "",
 "lat": 33.89258,
-"lon": -5.56464
+"lon": -5.56464,
+"img": "https://commons.wikimedia.org/wiki/Special:FilePath/Bab_Mansour_gate.jpg?width=480"
 },
 {
 "name": "Dar El-Makhzen",
@@ -2466,6 +2795,26 @@
 "lat": 33.89328,
 "lon": -5.57792
 }
+],
+"nightlife": [
+{
+"name": "Montana",
+"alt": "",
+"addr": "Avenue Mohammed V شارع محمد الخامس",
+"kind": "حانة",
+"phone": "",
+"lat": 33.89875,
+"lon": -5.54578
+},
+{
+"name": "O'Night",
+"alt": "",
+"addr": "",
+"kind": "بار",
+"phone": "",
+"lat": 33.90358,
+"lon": -5.56158
+}
 ]
 },
 "rabat": {
@@ -2486,7 +2835,8 @@
 "kind": "فندق",
 "phone": "+212 5 37 70 79 67",
 "lat": 34.01821,
-"lon": -6.83524
+"lon": -6.83524,
+"img": "https://commons.wikimedia.org/wiki/Special:FilePath/Hotel_Balima.JPG?width=480"
 },
 {
 "name": "Le Pietri",
@@ -2522,7 +2872,8 @@
 "kind": "فندق",
 "phone": "+2125377223022",
 "lat": 34.021,
-"lon": -6.8378
+"lon": -6.8378,
+"img": "https://commons.wikimedia.org/wiki/Special:FilePath/Gaulish_hotel.jpg?width=480"
 },
 {
 "name": "Riad L'Alcazar",
@@ -2699,7 +3050,8 @@
 "kind": "متحف",
 "phone": "",
 "lat": 34.01523,
-"lon": -6.83288
+"lon": -6.83288,
+"img": "https://commons.wikimedia.org/wiki/Special:FilePath/MMVI.JPG?width=480"
 },
 {
 "name": "برج الدموع",
@@ -2708,7 +3060,8 @@
 "kind": "حصن",
 "phone": "",
 "lat": 34.04244,
-"lon": -6.83242
+"lon": -6.83242,
+"img": "https://commons.wikimedia.org/wiki/Special:FilePath/Borj_adoumoue_sal%C3%A9.jpg?width=480"
 },
 {
 "name": "باب الحد",
@@ -2717,7 +3070,8 @@
 "kind": "باب تاريخي",
 "phone": "",
 "lat": 34.02194,
-"lon": -6.84039
+"lon": -6.84039,
+"img": "https://commons.wikimedia.org/wiki/Special:FilePath/Bab_El_Hadd_2.jpg?width=480"
 },
 {
 "name": "Bab Rouah",
@@ -2726,7 +3080,8 @@
 "kind": "",
 "phone": "",
 "lat": 34.01281,
-"lon": -6.83757
+"lon": -6.83757,
+"img": "https://commons.wikimedia.org/wiki/Special:FilePath/%D8%A8%D8%A7%D8%A8_%D8%A7%D9%84%D8%B1%D9%88%D8%A7%D8%AD.jpg?width=480"
 },
 {
 "name": "Musée national de la photographie",
@@ -2744,7 +3099,8 @@
 "kind": "",
 "phone": "",
 "lat": 34.01328,
-"lon": -6.83522
+"lon": -6.83522,
+"img": "https://commons.wikimedia.org/wiki/Special:FilePath/Bab_al_Soufara%2C_Remparts_of_Almohad%2C_Rabat_%28%D8%A8%D8%A7%D8%A8_%D8%A7%D9%84%D8%B3%D9%81%D8%B1%D8%A7%D8%A1%D8%8C_%D8%A8%D8%A7%D8%A8_%D8%A7%D9%84%D8%B3%D9%81%D8%A7%D8%B1%D8%A9_-_%D8%A7%D9%84%D8%B1%D8%A8%D8%A7%D8%B7%29.jpg?width=480"
 },
 {
 "name": "متحف الأوداية",
@@ -2753,7 +3109,8 @@
 "kind": "متحف",
 "phone": "",
 "lat": 34.03049,
-"lon": -6.8357
+"lon": -6.8357,
+"img": "https://commons.wikimedia.org/wiki/Special:FilePath/Mus%C3%A9e_des_Oudayas_interior_courtyard.jpg?width=480"
 },
 {
 "name": "صومعة حسان",
@@ -2762,7 +3119,8 @@
 "kind": "",
 "phone": "",
 "lat": 34.02414,
-"lon": -6.82279
+"lon": -6.82279,
+"img": "https://commons.wikimedia.org/wiki/Special:FilePath/Hassan_Tower%2C_Rabat%2C_Marocco_%28%D8%B5%D9%88%D9%85%D8%B9%D8%A9_%D8%AD%D8%B3%D8%A7%D9%86_%29.jpg?width=480"
 }
 ],
 "health": [
@@ -2838,6 +3196,154 @@
 "lat": 34.01517,
 "lon": -6.8239
 }
+],
+"nightlife": [
+{
+"name": "Brasserie Terminus",
+"alt": "",
+"addr": "Avenue Mohammed V",
+"kind": "بار",
+"phone": "+212 5 37 70 52 10",
+"lat": 34.01598,
+"lon": -6.83527
+},
+{
+"name": "Bar salmane",
+"alt": "",
+"addr": "Rue Pavnonia",
+"kind": "بار",
+"phone": "+212 6 62 85 46 73",
+"lat": 33.95961,
+"lon": -6.85022
+},
+{
+"name": "La table du réservoir",
+"alt": "La table du Reservoir",
+"addr": "",
+"kind": "ملهى ليلي",
+"phone": "+212 5 37 65 68 11",
+"lat": 33.97342,
+"lon": -6.83052
+},
+{
+"name": "El Palatino",
+"alt": "",
+"addr": "Avenue Mohamed V",
+"kind": "حانة",
+"phone": "",
+"lat": 34.01615,
+"lon": -6.83467
+},
+{
+"name": "Las Tapas",
+"alt": "",
+"addr": "Avenue Fal Ould Oumeir شارع فال ولد عمير",
+"kind": "حانة",
+"phone": "",
+"lat": 33.99378,
+"lon": -6.84692
+},
+{
+"name": "Yamas Bistro",
+"alt": "",
+"addr": "",
+"kind": "بار",
+"phone": "",
+"lat": 34.02205,
+"lon": -6.83621
+},
+{
+"name": "Amnesia",
+"alt": "",
+"addr": "",
+"kind": "ملهى ليلي",
+"phone": "",
+"lat": 34.0219,
+"lon": -6.83616
+},
+{
+"name": "33 Export",
+"alt": "",
+"addr": "",
+"kind": "بار",
+"phone": "",
+"lat": 34.02119,
+"lon": -6.83547
+}
+],
+"labs": [
+{
+"name": "Laboratoire Bioclinic d'Analyse Médicales",
+"alt": "",
+"addr": "Avenue Omar Ibn Khattab",
+"kind": "",
+"phone": "+212 5 37 68 25 25",
+"lat": 33.99751,
+"lon": -6.84353
+},
+{
+"name": "Centre De Biologie Agdal (CBA)",
+"alt": "",
+"addr": "Avenue de France شارع فرنسا",
+"kind": "",
+"phone": "+212 537777010",
+"lat": 33.9969,
+"lon": -6.85109
+},
+{
+"name": "Unibio - Laboratoire D'annalyses Medicales",
+"alt": "",
+"addr": "Rue d'Annaba",
+"kind": "",
+"phone": "",
+"lat": 34.01701,
+"lon": -6.82835
+},
+{
+"name": "Laboratoire Hassouni D'Analyses Medicales",
+"alt": "",
+"addr": "Avenue Sidi Mohammed Ben Abdellah",
+"kind": "",
+"phone": "",
+"lat": 34.01184,
+"lon": -6.86099
+},
+{
+"name": "Laboriad",
+"alt": "",
+"addr": "Rue Maziata",
+"kind": "",
+"phone": "",
+"lat": 33.96934,
+"lon": -6.86434
+},
+{
+"name": "Laboratoire Rhazali",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 34.03344,
+"lon": -6.82349
+},
+{
+"name": "Laboratoire Immcell",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 33.99123,
+"lon": -6.85125
+},
+{
+"name": "Laboratoire Kettani",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 33.98832,
+"lon": -6.84983
+}
 ]
 },
 "casablanca": {
@@ -2849,7 +3355,8 @@
 "kind": "",
 "phone": "+212 522 27 42 07",
 "lat": 33.605,
-"lon": -7.62041
+"lon": -7.62041,
+"img": "https://commons.wikimedia.org/wiki/Special:FilePath/Rickscafe_casablanca.jpg?width=480"
 },
 {
 "name": "Restaurant Etoile Centrale",
@@ -2997,7 +3504,8 @@
 "kind": "متحف",
 "phone": "+212 5 22 99 49 40",
 "lat": 33.55226,
-"lon": -7.63898
+"lon": -7.63898,
+"img": "https://commons.wikimedia.org/wiki/Special:FilePath/Jewish_Museum_of_Casablanca_Morocco.jpg?width=480"
 },
 {
 "name": "ساحة الأمم المتحدة",
@@ -3006,7 +3514,8 @@
 "kind": "",
 "phone": "",
 "lat": 33.595,
-"lon": -7.61866
+"lon": -7.61866,
+"img": "https://commons.wikimedia.org/wiki/Special:FilePath/%D8%B3%D8%A7%D8%AD%D8%A9_%D9%81%D8%B1%D9%86%D8%B3%D8%A7_%D8%A7%D9%84%D8%AF%D8%A7%D8%B1_%D8%A7%D9%84%D8%A8%D9%8A%D8%B6%D8%A7%D8%A1_1917.jpg?width=480"
 },
 {
 "name": "Twin Center",
@@ -3024,7 +3533,8 @@
 "kind": "",
 "phone": "",
 "lat": 33.60823,
-"lon": -7.6324
+"lon": -7.6324,
+"img": "https://commons.wikimedia.org/wiki/Special:FilePath/Sunshine_on_mosque_Hassan_II_in_Casablanca%2C_Morocco_-_Flickr_-_Milamber%27s_portfolio.jpg?width=480"
 },
 {
 "name": "Gare CTM Casablanca - principale",
@@ -3209,6 +3719,154 @@
 "phone": "",
 "lat": 33.57881,
 "lon": -7.6472
+}
+],
+"nightlife": [
+{
+"name": "Rick's Cafe",
+"alt": "",
+"addr": "Boulevard Sour Jdid شارع السور الجديد",
+"kind": "بار",
+"phone": "+212 5 22 27 42 07",
+"lat": 33.60497,
+"lon": -7.62036
+},
+{
+"name": "Bistro Titan",
+"alt": "",
+"addr": "Boulevard Hassan Seghir",
+"kind": "بار",
+"phone": "",
+"lat": 33.59483,
+"lon": -7.61035
+},
+{
+"name": "Brasserie Alsace Lorraine",
+"alt": "",
+"addr": "Boulevard Rahal El Meskini",
+"kind": "بار",
+"phone": "",
+"lat": 33.58815,
+"lon": -7.6126
+},
+{
+"name": "Angad Restaurant & Bar",
+"alt": "",
+"addr": "Boulevard du 11 Janvier شارع 11 يناير",
+"kind": "بار",
+"phone": "",
+"lat": 33.58886,
+"lon": -7.6132
+},
+{
+"name": "Marcel Cerdan",
+"alt": "",
+"addr": "Boulevard Rahal El Meskini",
+"kind": "بار",
+"phone": "",
+"lat": 33.58806,
+"lon": -7.61314
+},
+{
+"name": "La Ferme Blanche",
+"alt": "",
+"addr": "Rue Nouakchout",
+"kind": "بار",
+"phone": "",
+"lat": 33.58597,
+"lon": -7.61338
+},
+{
+"name": "Brasserie St-Georges",
+"alt": "",
+"addr": "Rue Hadj Omar Riffi",
+"kind": "بار",
+"phone": "",
+"lat": 33.58602,
+"lon": -7.61436
+},
+{
+"name": "Nightclub",
+"alt": "",
+"addr": "Boulevard du 11 Janvier",
+"kind": "ملهى ليلي",
+"phone": "",
+"lat": 33.59148,
+"lon": -7.61538
+}
+],
+"labs": [
+{
+"name": "Laboratoire Roma d'Analyses Médicales",
+"alt": "Laboratoire Rome d'Analyses Médicales",
+"addr": "Angle Bd 2 Mars et Rue de Rome",
+"kind": "",
+"phone": "+212 5 22 28 51 60",
+"lat": 33.57115,
+"lon": -7.61295
+},
+{
+"name": "Laboratoire Émile Zola",
+"alt": "",
+"addr": "Boulevard Émile Zola",
+"kind": "",
+"phone": "",
+"lat": 33.59364,
+"lon": -7.59706
+},
+{
+"name": "Laboratoire Cirab",
+"alt": "",
+"addr": "Avenue 2 Mars",
+"kind": "",
+"phone": "",
+"lat": 33.57688,
+"lon": -7.61553
+},
+{
+"name": "Laboratoire Bouchentouf",
+"alt": "",
+"addr": "40 Zanqat",
+"kind": "",
+"phone": "",
+"lat": 33.56976,
+"lon": -7.60423
+},
+{
+"name": "D'analyses Medicales Atlas",
+"alt": "",
+"addr": "Boulevard Abdelmoumen",
+"kind": "",
+"phone": "",
+"lat": 33.57908,
+"lon": -7.62543
+},
+{
+"name": "Laboratoire Anoual",
+"alt": "",
+"addr": "Boulevard d'Anoual",
+"kind": "",
+"phone": "",
+"lat": 33.56918,
+"lon": -7.61474
+},
+{
+"name": "Centre de Biologie Médicale",
+"alt": "",
+"addr": "Boulevard d'Anoual",
+"kind": "",
+"phone": "",
+"lat": 33.56947,
+"lon": -7.61985
+},
+{
+"name": "Radiologie Scanner IRM Imagierie Dentaire",
+"alt": "",
+"addr": "Boulevard d'Anoual",
+"kind": "",
+"phone": "",
+"lat": 33.56933,
+"lon": -7.62516
 }
 ]
 },
@@ -3581,6 +4239,53 @@
 "phone": "",
 "lat": 33.23997,
 "lon": -8.49772
+}
+],
+"nightlife": [
+{
+"name": "Bar Marrakech",
+"alt": "",
+"addr": "",
+"kind": "بار",
+"phone": "",
+"lat": 33.24181,
+"lon": -8.48783
+},
+{
+"name": "Bar El Khaima",
+"alt": "",
+"addr": "",
+"kind": "بار",
+"phone": "",
+"lat": 33.24246,
+"lon": -8.48773
+},
+{
+"name": "Puccini",
+"alt": "",
+"addr": "",
+"kind": "بار",
+"phone": "",
+"lat": 33.25007,
+"lon": -8.49899
+},
+{
+"name": "Les Négociants",
+"alt": "",
+"addr": "",
+"kind": "بار",
+"phone": "",
+"lat": 33.25205,
+"lon": -8.50287
+},
+{
+"name": "Tazota Night Club",
+"alt": "",
+"addr": "",
+"kind": "ملهى ليلي",
+"phone": "",
+"lat": 33.24334,
+"lon": -8.46906
 }
 ]
 },
@@ -4095,7 +4800,8 @@
 "kind": "باب تاريخي",
 "phone": "",
 "lat": 31.51613,
-"lon": -9.76585
+"lon": -9.76585,
+"img": "https://commons.wikimedia.org/wiki/Special:FilePath/Bab_Doukkala.jpg?width=480"
 },
 {
 "name": "Bab El Mechouar",
@@ -4254,6 +4960,80 @@
 "lat": 31.51135,
 "lon": -9.76278
 }
+],
+"nightlife": [
+{
+"name": "Mogador",
+"alt": "",
+"addr": "",
+"kind": "بار",
+"phone": "",
+"lat": 31.50502,
+"lon": -9.76346
+},
+{
+"name": "Beytt",
+"alt": "",
+"addr": "",
+"kind": "بار",
+"phone": "",
+"lat": 31.50397,
+"lon": -9.76322
+},
+{
+"name": "Risto Bar Chrystalis",
+"alt": "",
+"addr": "",
+"kind": "بار",
+"phone": "",
+"lat": 31.5118,
+"lon": -9.76876
+},
+{
+"name": "Risto-Bar Laubus",
+"alt": "",
+"addr": "",
+"kind": "بار",
+"phone": "",
+"lat": 31.51138,
+"lon": -9.76914
+},
+{
+"name": "La Terrasse \"Bar-Celone\"",
+"alt": "",
+"addr": "",
+"kind": "بار",
+"phone": "",
+"lat": 31.51021,
+"lon": -9.76964
+},
+{
+"name": "Le Trou",
+"alt": "",
+"addr": "",
+"kind": "بار",
+"phone": "",
+"lat": 31.51197,
+"lon": -9.7696
+},
+{
+"name": "Mega Loft",
+"alt": "",
+"addr": "",
+"kind": "بار",
+"phone": "",
+"lat": 31.51334,
+"lon": -9.76935
+},
+{
+"name": "Dar Baba",
+"alt": "",
+"addr": "",
+"kind": "بار",
+"phone": "",
+"lat": 31.51316,
+"lon": -9.77077
+}
 ]
 },
 "marrakech": {
@@ -4283,7 +5063,8 @@
 "kind": "دار ضيافة/رياض",
 "phone": "+212 524 384 203",
 "lat": 31.63142,
-"lon": -7.99702
+"lon": -7.99702,
+"img": "https://commons.wikimedia.org/wiki/Special:FilePath/COLLECTIE_TROPENMUSEUM_Vrouwen_in_een_riad_TMnr_20018579.jpg?width=480"
 },
 {
 "name": "Riad Dar al Assad",
@@ -4310,7 +5091,8 @@
 "kind": "دار ضيافة/رياض",
 "phone": "",
 "lat": 31.63129,
-"lon": -7.99695
+"lon": -7.99695,
+"img": "https://commons.wikimedia.org/wiki/Special:FilePath/COLLECTIE_TROPENMUSEUM_Vrouwen_in_een_riad_TMnr_20018579.jpg?width=480"
 },
 {
 "name": "Kasbah Red Castle",
@@ -4339,7 +5121,8 @@
 "kind": "متحف",
 "phone": "+212 7 77 76 77 46",
 "lat": 31.62936,
-"lon": -7.98878
+"lon": -7.98878,
+"img": "https://commons.wikimedia.org/wiki/Special:FilePath/Mouassine_douiria_DSCF8927.jpg?width=480"
 },
 {
 "name": "متحف مراكش",
@@ -4348,7 +5131,8 @@
 "kind": "متحف",
 "phone": "+212 244418",
 "lat": 31.63155,
-"lon": -7.98607
+"lon": -7.98607,
+"img": "https://commons.wikimedia.org/wiki/Special:FilePath/Museo_de_Marrakech_06.JPG?width=480"
 },
 {
 "name": "دار بلارج",
@@ -4357,7 +5141,8 @@
 "kind": "متحف",
 "phone": "",
 "lat": 31.63218,
-"lon": -7.98656
+"lon": -7.98656,
+"img": "https://commons.wikimedia.org/wiki/Special:FilePath/Dar_Bellarj_2016-01-07_11-00-54_ILCE-6000_DSC01735_%2845791545494%29.jpg?width=480"
 },
 {
 "name": "قصر الباهية",
@@ -4375,7 +5160,8 @@
 "kind": "متحف",
 "phone": "+212 5 24 43 34 07",
 "lat": 31.61726,
-"lon": -7.98853
+"lon": -7.98853,
+"img": "https://commons.wikimedia.org/wiki/Special:FilePath/Saadian_Tombs_1044-HDR.jpg?width=480"
 },
 {
 "name": "Medersa Ben Youssef",
@@ -4384,7 +5170,8 @@
 "kind": "",
 "phone": "",
 "lat": 31.63199,
-"lon": -7.98625
+"lon": -7.98625,
+"img": "https://commons.wikimedia.org/wiki/Special:FilePath/Medersa-Ben-Youssef-01.jpg?width=480"
 },
 {
 "name": "دار الباشا",
@@ -4393,7 +5180,8 @@
 "kind": "متحف",
 "phone": "",
 "lat": 31.63139,
-"lon": -7.99235
+"lon": -7.99235,
+"img": "https://commons.wikimedia.org/wiki/Special:FilePath/Dar_El_Bacha.jpg?width=480"
 },
 {
 "name": "قصر البديع",
@@ -4402,7 +5190,8 @@
 "kind": "",
 "phone": "",
 "lat": 31.61818,
-"lon": -7.98537
+"lon": -7.98537,
+"img": "https://commons.wikimedia.org/wiki/Special:FilePath/Badi%2C_pal%C3%A1c%2C_Marr%C3%A1ke%C5%A1%2C_2025_%2810%29.jpg?width=480"
 }
 ],
 "restaurants": [
@@ -4625,6 +5414,109 @@
 "phone": "",
 "lat": 31.61207,
 "lon": -7.96974
+}
+],
+"nightlife": [
+{
+"name": "Pearl Sky Lounge",
+"alt": "",
+"addr": "Rue du Temple",
+"kind": "بار",
+"phone": "+212 5 24 42 42 42",
+"lat": 31.62238,
+"lon": -8.0005
+},
+{
+"name": "African Chic",
+"alt": "",
+"addr": "Rue Oum Errabia",
+"kind": "بار",
+"phone": "+212 5 24 43 14 24",
+"lat": 31.63073,
+"lon": -8.00405
+},
+{
+"name": "Comptoir Darna",
+"alt": "",
+"addr": "Avenue Echouhada",
+"kind": "ملهى ليلي",
+"phone": "+212 5 24 43 77 02",
+"lat": 31.62372,
+"lon": -8.0031
+},
+{
+"name": "TheatrO",
+"alt": "",
+"addr": "Rue Ibrahim El Mazini",
+"kind": "ملهى ليلي",
+"phone": "+212 664 860 339",
+"lat": 31.62162,
+"lon": -8.00487
+},
+{
+"name": "Djellabar",
+"alt": "",
+"addr": "Rue Iman lbn Hanifa",
+"kind": "بار",
+"phone": "+212 524421242",
+"lat": 31.62883,
+"lon": -8.00662
+},
+{
+"name": "Café du Livre",
+"alt": "",
+"addr": "Rue Tarik ibn Ziad",
+"kind": "بار",
+"phone": "+212 5 24 44 69 21",
+"lat": 31.63535,
+"lon": -8.01081
+},
+{
+"name": "Montecristo",
+"alt": "",
+"addr": "Rue Ibn Aicha",
+"kind": "ملهى ليلي",
+"phone": "+212 5 24439031",
+"lat": 31.63868,
+"lon": -8.01641
+},
+{
+"name": "K club Marrakech",
+"alt": "",
+"addr": "Av. Guemassa",
+"kind": "ملهى ليلي",
+"phone": "+212 7 00 10 00 00",
+"lat": 31.60225,
+"lon": -8.01465
+}
+],
+"labs": [
+{
+"name": "Radiologie Bab Doukkala",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 31.63698,
+"lon": -8.00145
+},
+{
+"name": "Laboratoire Bab Doukkala",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 31.6374,
+"lon": -8.00205
+},
+{
+"name": "Laboratoire Yacoub El Mansour",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 31.63867,
+"lon": -8.00535
 }
 ]
 },
@@ -4998,6 +5890,91 @@
 "lat": 30.42167,
 "lon": -9.5854
 }
+],
+"nightlife": [
+{
+"name": "Papagayo",
+"alt": "",
+"addr": "Rue Dunes",
+"kind": "ملهى ليلي",
+"phone": "+212 6 74 03 85 35",
+"lat": 30.40296,
+"lon": -9.59867
+},
+{
+"name": "Zanzibar",
+"alt": "",
+"addr": "Rue Dunes",
+"kind": "بار",
+"phone": "",
+"lat": 30.40249,
+"lon": -9.59871
+},
+{
+"name": "Wine O'Clock",
+"alt": "",
+"addr": "",
+"kind": "بار",
+"phone": "",
+"lat": 30.41757,
+"lon": -9.59791
+},
+{
+"name": "Café Fleurie",
+"alt": "",
+"addr": "",
+"kind": "بار",
+"phone": "",
+"lat": 30.41818,
+"lon": -9.59463
+},
+{
+"name": "English Pub",
+"alt": "",
+"addr": "",
+"kind": "حانة",
+"phone": "",
+"lat": 30.41476,
+"lon": -9.60177
+},
+{
+"name": "La Bodeguita",
+"alt": "",
+"addr": "",
+"kind": "بار",
+"phone": "",
+"lat": 30.41393,
+"lon": -9.60096
+},
+{
+"name": "Bar a Tapas",
+"alt": "",
+"addr": "",
+"kind": "بار",
+"phone": "",
+"lat": 30.41093,
+"lon": -9.59674
+},
+{
+"name": "Agadir Beach Club",
+"alt": "",
+"addr": "",
+"kind": "بار",
+"phone": "",
+"lat": 30.41042,
+"lon": -9.6013
+}
+],
+"labs": [
+{
+"name": "Laboratoire Mahfoud d'Analyses Médicales",
+"alt": "",
+"addr": "Avenue du 29 Février",
+"kind": "",
+"phone": "0528820210",
+"lat": 30.42454,
+"lon": -9.59013
+}
 ]
 },
 "ouarzazate": {
@@ -5157,7 +6134,8 @@
 "kind": "متحف",
 "phone": "",
 "lat": 30.92012,
-"lon": -6.89943
+"lon": -6.89943,
+"img": "https://commons.wikimedia.org/wiki/Special:FilePath/Ksar_of_Taourirt%2C_Ouarzazate%2C_Morocco_%28%D9%82%D8%B5%D8%A8%D8%A9_%D8%AA%D8%A7%D9%88%D8%B1%D9%8A%D8%B1%D8%AA%2C_%E2%B5%9C%E2%B4%B0%E2%B5%A1%E2%B5%94%E2%B5%89%E2%B5%94%E2%B5%9C%29.jpg?width=480"
 },
 {
 "name": "Musée de Cinéma",
@@ -5336,7 +6314,8 @@
 "kind": "",
 "phone": "",
 "lat": 31.13809,
-"lon": -3.97659
+"lon": -3.97659,
+"img": "https://commons.wikimedia.org/wiki/Special:FilePath/Merzouga_Dunes_2011.jpg?width=480"
 },
 {
 "name": "Grand Dune View Point",
@@ -6149,6 +7128,26 @@
 "lat": 34.68435,
 "lon": -1.91237
 }
+],
+"labs": [
+{
+"name": "LABORATOIRE RIAD D'ANALYSES MÉDICALES",
+"alt": "",
+"addr": "Boulevard Allal El Fassi",
+"kind": "",
+"phone": "+212 5 36 74 11 66",
+"lat": 34.679,
+"lon": -1.89621
+},
+{
+"name": "laboratoire mokhtari d'analyses médicale",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 34.68564,
+"lon": -1.91971
+}
 ]
 },
 "nador": {
@@ -6748,6 +7747,62 @@
 "phone": "",
 "lat": 35.08368,
 "lon": -2.1967
+}
+],
+"nightlife": [
+{
+"name": "Eden Club",
+"alt": "",
+"addr": "",
+"kind": "ملهى ليلي",
+"phone": "",
+"lat": 35.08848,
+"lon": -2.23285
+},
+{
+"name": "Kim Club",
+"alt": "",
+"addr": "",
+"kind": "ملهى ليلي",
+"phone": "",
+"lat": 35.08834,
+"lon": -2.23192
+},
+{
+"name": "Small Fish Club",
+"alt": "",
+"addr": "",
+"kind": "ملهى ليلي",
+"phone": "",
+"lat": 35.08772,
+"lon": -2.22922
+},
+{
+"name": "Sunny Playa",
+"alt": "",
+"addr": "",
+"kind": "ملهى ليلي",
+"phone": "",
+"lat": 35.08639,
+"lon": -2.22321
+},
+{
+"name": "L'Amazone",
+"alt": "",
+"addr": "",
+"kind": "ملهى ليلي",
+"phone": "",
+"lat": 35.08411,
+"lon": -2.21836
+},
+{
+"name": "Club Le Patio",
+"alt": "",
+"addr": "",
+"kind": "ملهى ليلي",
+"phone": "",
+"lat": 35.09646,
+"lon": -2.26167
 }
 ]
 },

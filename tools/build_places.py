@@ -10,7 +10,7 @@ places = json.load(open(os.path.join(D, "places.json"), encoding="utf-8"))
 cred = json.load(open(os.path.join(D, "photo-credits.json"), encoding="utf-8"))
 
 CATS = [("sights", "المزارات والمعالم", "fa-landmark"), ("restaurants", "مطاعم", "fa-utensils"), ("hotels", "فنادق ودور ضيافة", "fa-hotel"),
-        ("health", "مستشفيات ومصحات", "fa-hospital"), ("pharmacies", "صيدليات", "fa-prescription-bottle-medical")]
+        ("health", "مستشفيات ومصحات", "fa-hospital"), ("pharmacies", "صيدليات", "fa-prescription-bottle-medical"), ("labs", "مختبرات التحاليل", "fa-flask-vial"), ("nightlife", "ملاهي وسهرات", "fa-champagne-glasses")]
 CSS = """<style>.pl-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}.pl-tabs button{font:inherit;font-weight:700;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 14px;cursor:pointer}.pl-tabs button.on{background:var(--green);color:#fff;border-color:var(--green)}
 .pl-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.pl{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff}.pl i{color:var(--gold);margin-top:5px}.pl b{display:block;line-height:1.5}.pl small{display:block;color:var(--muted)}.pl a{font-weight:700;font-size:.88rem;color:var(--green);text-decoration:none}.pl-g{display:none}.pl-g.on{display:block}.credit{font-size:.75rem;opacity:.8;margin-top:6px}.credit a{color:inherit}</style>"""
 
@@ -27,14 +27,17 @@ def section(cid, ar, city_la):
             sub = " · ".join(E(x) for x in [it.get("alt", ""), it.get("addr", ""), it.get("kind", "")] if x)
             tel = f' · <a href="tel:{E(it["phone"])}" dir="ltr">{E(it["phone"])}</a>' if it.get("phone") else ""
             maps = f'https://www.google.com/maps/search/?api=1&query={it["lat"]},{it["lon"]}'
-            cards.append(f'<div class="pl"><i class="fas {ic}"></i><div><b>{E(it["name"])}</b>{"<small>"+sub+"</small>" if sub else ""}<a href="{maps}" target="_blank" rel="noopener"><i class="fas fa-location-dot" style="color:inherit;margin:0"></i> الخريطة</a>{tel}</div></div>')
+            img = f'<img src="{E(it["img"])}" alt="" loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;margin-bottom:6px">' if it.get("img") else ""
+            colst = ' style="flex-direction:column"' if img else ''
+            hidst = ' style="display:none"' if img else ''
+            cards.append(f'<div class="pl"{colst}>{img}<i class="fas {ic}"{hidst}></i><div><b>{E(it["name"])}</b>{"<small>"+sub+"</small>" if sub else ""}<a href="{maps}" target="_blank" rel="noopener"><i class="fas fa-location-dot" style="color:inherit;margin:0"></i> الخريطة</a>{tel}</div></div>')
         note = '<p class="note">صيدلية الحراسة كتبدل كل نهار: تأكد من اللائحة المحلية أو اتصل بـ 141 فحالة الطوارئ الطبية.</p>' if k == "pharmacies" else ('<p class="note">الطوارئ: 141 (الإسعاف) · 15 (الوقاية المدنية) · 19 (الشرطة).</p>' if k == "health" else "")
         groups.append(f'<div class="pl-g{on}" data-g="{k}"><div class="pl-list">{"".join(cards)}</div>{note}</div>')
     if not tabs: return ""
     return f'''<!--places:start-->{CSS}
-  <div class="card" id="places"><h2>أماكن فـ{E(ar)}: مزارات، ماكلة، مبيت وصحة</h2>
+  <div class="card" id="places"><h2>أماكن فـ{E(ar)}: مزارات، ماكلة، مبيت، صحة وسهرات</h2>
     <div class="pl-tabs">{"".join(tabs)}</div>{"".join(groups)}
-    <p class="note">الأسماء والمواقع من OpenStreetMap (© مساهمو OpenStreetMap، ODbL). تأكد من الأوقات قبل ما تمشي. عندك مشروع ما كاينش هنا؟ <a href="/market/#sell">نشر إعلان بالمجان</a>.</p>
+    <p class="note">الأسماء والمواقع من OpenStreetMap (© مساهمو OpenStreetMap، ODbL)، والصور من Wikimedia Commons. تأكد من الأوقات قبل ما تمشي. عندك مشروع ما كاينش هنا؟ <a href="/market/#sell">نشر إعلان بالمجان</a>.</p>
   </div>
   <script>document.querySelectorAll('#places .pl-tabs button').forEach(b=>b.onclick=()=>{{document.querySelectorAll('#places [data-g]').forEach(x=>x.classList.toggle('on',x.dataset.g===b.dataset.g));}});</script>
 <!--places:end-->'''
