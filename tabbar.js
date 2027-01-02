@@ -64,3 +64,4 @@
     if (logo) logo.innerHTML = '<img src="/icons/icon-192.png" alt="" width="32" height="32"><span>Morocco Everything</span>';
   }
 })();
+if ("serviceWorker" in navigator) window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });
