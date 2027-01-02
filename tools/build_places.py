@@ -34,7 +34,12 @@ def section(cid, ar, city_la):
         note = '<p class="note">صيدلية الحراسة كتبدل كل نهار: تأكد من اللائحة المحلية أو اتصل بـ 141 فحالة الطوارئ الطبية.</p>' if k == "pharmacies" else ('<p class="note">الطوارئ: 141 (الإسعاف) · 15 (الوقاية المدنية) · 19 (الشرطة).</p>' if k == "health" else "")
         groups.append(f'<div class="pl-g{on}" data-g="{k}"><div class="pl-list">{"".join(cards)}</div>{note}</div>')
     if not tabs: return ""
+    m = E(city_la)
+    btns = "".join(f'<a href="/market/?cat={c}&city={m}#sell"><i class="fas {i}"></i> {l}</a>' for c, i, l in [("restaurants","fa-utensils","مطعم"),("hotels","fa-hotel","فندق أو رياض"),("health","fa-hospital","مصحة، صيدلية، مختبر"),("nightlife","fa-champagne-glasses","سهرات"),("tourism","fa-mountain-sun","جولة أو مزار"),("services","fa-handshake","خدمة")])
+    biz = f'''<div class="card" id="biz" style="border:2px solid #d9a441"><h2><i class="fas fa-store" style="color:#c1272d"></i> سجل محلك فـ{E(ar)} مجاناً</h2><p style="margin:0 0 10px">عندك مطعم، فندق، صيدلية، مختبر ولا خدمة؟ زيد الصور والهاتف والعنوان، ومن بعد المراجعة كيبان هنا للزوار.</p><div class="acts">{btns}</div><div class="pl-list biz-list" style="display:none;margin-top:14px"></div></div>
+  <script src="/config.js"></script><script src="/cityads.js" defer></script>'''
     return f'''<!--places:start-->{CSS}
+  {biz}
   <div class="card" id="places"><h2>أماكن فـ{E(ar)}: مزارات، ماكلة، مبيت، صحة وسهرات</h2>
     <div class="pl-tabs">{"".join(tabs)}</div>{"".join(groups)}
     <p class="note">الأسماء والمواقع من OpenStreetMap (© مساهمو OpenStreetMap، ODbL)، والصور من Wikimedia Commons. تأكد من الأوقات قبل ما تمشي. عندك مشروع ما كاينش هنا؟ <a href="/market/#sell">نشر إعلان بالمجان</a>.</p>
