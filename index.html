@@ -153,6 +153,14 @@
     .tl{background:var(--g);border-radius:18px;padding:18px 8px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;border:1px solid rgba(255,255,255,.18);box-shadow:0 12px 26px -14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.25);transition:.2s}
     .tl:hover{transform:translateY(-3px)} .tl i{font-size:2.2rem;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))} .tl b{font-size:.95rem}
     @media(max-width:520px){.gsel{grid-template-columns:1fr 1fr}.tl i{font-size:1.9rem}.hbtns a{min-width:0;width:100%}}
+
+    .acts3{display:grid!important;grid-template-columns:repeat(3,1fr);gap:12px;padding:0!important;background:none!important;border:0!important;grid-column:1/-1}
+    .ac3{display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);text-align:start}
+    .ac3 i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#0a7a45,#006233);font-size:1.1rem}
+    .ac3:nth-child(2) i{background:linear-gradient(135deg,#e0443d,#c1272d)} .ac3:nth-child(3) i{background:linear-gradient(135deg,#e8b24c,#c08a2c)}
+    .ac3 small{color:var(--muted)} @media(max-width:720px){.acts3{grid-template-columns:1fr}}
+    .hb-ai{display:inline-flex;gap:8px;align-items:center;margin:0 auto 18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:9px 18px;font:inherit;font-weight:800;cursor:pointer}
+    .hb-ai i{color:#f0c978} .hb-ai span{background:#c1272d;border-radius:6px;padding:0 6px;font-size:.75rem}
   </style>
   <link rel="stylesheet" href="/theme.css">
 </head>
@@ -178,6 +186,7 @@
       <p>بيع واشري أي حاجة فالمغرب، مباشرة وبلا وسيط.</p>
       <span class="badge">منصة ذكية • مباشر • بلا وسيط</span>
       <div class="hbtns"><a class="hb-sell" href="/market/#sell"><i class="fas fa-plus"></i> بيع منتوج</a><a class="hb-buy" href="/market/#buy"><i class="fas fa-hand-holding-heart"></i> قول شنو بغيتي تشري</a></div>
+      <button type="button" class="hb-ai" data-assist><i class="fas fa-robot"></i> سول المساعد الذكي <span>AI</span></button>
       <form class="gpanel" role="search" action="/market/" method="get">
         <label class="gq"><i class="fas fa-wand-magic-sparkles"></i><input name="q" type="search" placeholder="قلب على أي منتوج، خدمة أو سيارة..." aria-label="قلّب"></label>
         <div class="gsel"><label><i class="fas fa-table-cells-large"></i><select name="cat" aria-label="كل الفئات"><option value="">كل الفئات</option><option value="realestate">عقارات</option><option value="cars">سيارات</option><option value="bikes">دراجات ومواتر</option><option value="restaurants">مطاعم</option><option value="hotels">فنادق وإقامات</option><option value="tourism">مزارات وسياحة</option><option value="nightlife">ملاهي وسهرات</option><option value="crafts">صناعة تقليدية</option><option value="phones">هواتف</option><option value="electronics">إلكترونيات وحواسيب</option><option value="appliances">أجهزة منزلية</option><option value="home">أثاث وديكور</option><option value="fashion">ملابس وأحذية</option><option value="beauty">تجميل وعناية</option><option value="kids">أطفال ورضع</option><option value="sports">رياضة وترفيه</option><option value="food">منتوجات محلية</option><option value="agri">فلاحة</option><option value="animals">حيوانات</option><option value="tools">معدات وأدوات</option><option value="books">كتب وتعليم</option><option value="health">صحة: مصحات، صيدليات ومختبرات</option><option value="services">خدمات</option><option value="jobs">وظائف</option><option value="other">أخرى</option></select></label>
@@ -193,7 +202,7 @@
   <section class="s">
     <div class="wrap">
       <div class="sh"><h2>آخر الإعلانات</h2><a href="/market/">شوف الكل <i class="fas fa-arrow-right"></i></a></div>
-      <div class="ads" id="ads"><div class="empty"><i class="fas fa-store"></i><h3>كن أول من ينشر</h3><p>السوق جديد، ونشر إعلانك دابا باش يبان هنا قدام الزوار.</p><a class="btn btn-gold" href="/market/#sell"><i class="fas fa-plus"></i> نشر إعلان</a></div></div>
+      <div class="ads" id="ads"><div class="empty acts3"><a class="ac3" href="/market/#sell"><i class="fas fa-camera"></i><b>بيع بالصورة فثانيتين</b><small>صوّر المنتوج والذكاء الاصطناعي يعمر الإعلان.</small></a><a class="ac3" href="/market/#buy"><i class="fas fa-hand-holding-heart"></i><b>قول شنو بغيتي تشري</b><small>نشر طلبك والبائعين يصيفطو ليك عروضهم.</small></a><a class="ac3" href="/discover/"><i class="fas fa-store"></i><b>سجل محلك مجاناً</b><small>مطعم، فندق، صيدلية أو خدمة فمدينتك.</small></a></div></div>
     </div>
   </section>
 
@@ -263,9 +272,9 @@
   <div class="wrap">
     <div class="foot">
       <div><h5>Morocco Everything</h5><p style="margin:0;opacity:.8">منصة مغربية كتجمع السوق، دليل المدن والمساعد القانوني فبلاصة وحدة.</p></div>
-      <div><h5>المنصة</h5><a href="/market/">السوق</a><a href="/discover/">اكتشف المغرب</a><a href="/ROADMAP.md">خارطة الطريق</a><a href="/PITCH.md">عن المشروع</a></div>
+      <div><h5>المنصة</h5><a href="/market/">السوق</a><a href="/discover/">اكتشف المغرب</a><a href="/about/">من نحن</a><a href="/legal/">القانون</a></div>
       <div><h5>قانوني</h5><a href="/legal/">الأدوات القانونية</a><a href="/legal/terms/">الشروط والخصوصية</a><a href="/legal/faq/">أسئلة قانونية</a></div>
-      <div><h5>تواصل</h5><a href="#" data-wa="Morocco Everything"><i class="fab fa-whatsapp"></i> WhatsApp</a><a href="/">العربية</a><a href="/fr/">Français</a><a href="/en/">English</a></div>
+      <div><h5>تواصل</h5><a href="#" data-wa="Morocco Everything"><i class="fab fa-whatsapp"></i> WhatsApp</a><a href="mailto:mohammedaminelahbich7@gmail.com"><i class="fas fa-envelope"></i> Email</a><a href="/about/">من نحن</a><a href="/">العربية</a><a href="/fr/">Français</a><a href="/en/">English</a></div>
     </div>
     <div class="copy">© <span id="year">2027</span> Morocco Everything · جميع الحقوق محفوظة</div>
   </div>
