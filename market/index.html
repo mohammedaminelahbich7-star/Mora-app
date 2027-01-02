@@ -222,6 +222,7 @@ const CATS = [
   ["animals","fa-paw","حيوانات","Animaux","Animals"],
   ["tools","fa-screwdriver-wrench","معدات وأدوات","Matériel et outils","Tools & equipment"],
   ["books","fa-book","كتب وتعليم","Livres et cours","Books & learning"],
+  ["health","fa-hospital","صحة: مصحات، صيدليات ومختبرات","Santé : cliniques, pharmacies, labos","Health: clinics, pharmacies, labs"],
   ["services","fa-handshake","خدمات","Services","Services"],
   ["jobs","fa-briefcase","وظائف","Emplois","Jobs"],
   ["other","fa-box-open","أخرى","Autres","Other"]
@@ -249,6 +250,7 @@ const SUBS = {
   animals:[["sheep","أغنام وماعز","Moutons et chèvres","Sheep & goats"],["horses","خيول","Chevaux","Horses"],["birds","طيور","Oiseaux","Birds"],["pets","حيوانات أليفة","Animaux de compagnie","Pets"],["supplies","أكل ولوازم","Nourriture et accessoires","Food & supplies"]],
   tools:[["construction","مواد البناء","Matériaux de construction","Building materials"],["power","أدوات كهربائية","Outillage électrique","Power tools"],["industrial","معدات صناعية","Équipement industriel","Industrial equipment"],["pro","معدات المهنيين","Matériel professionnel","Professional equipment"]],
   books:[["school","كتب مدرسية وجامعية","Manuels scolaires","Textbooks"],["law","كتب القانون","Livres de droit","Law books"],["religion","كتب دينية","Livres religieux","Religious books"],["courses","دروس خصوصية","Cours particuliers","Private lessons"],["languages","تعلم اللغات","Langues","Languages"]],
+  health:[["clinic","مصحات ومستشفيات خاصة","Cliniques","Clinics"],["pharmacy","صيدليات","Pharmacies","Pharmacies"],["lab","مختبرات التحاليل","Laboratoires","Labs"],["doctor","أطباء","Médecins","Doctors"],["dentist","أطباء الأسنان","Dentistes","Dentists"],["optic","نظاراتي","Opticiens","Opticians"]],
   services:[["repair","إصلاح وصيانة","Réparation","Repairs"],["cleaning","تنظيف","Ménage","Cleaning"],["moving","نقل وترحيل","Déménagement","Moving"],["transport","نقل الأشخاص","Transport","Transport"],["events","حفلات وأعراس","Mariages et fêtes","Weddings & events"],["design","تصميم وبرمجة","Design et développement","Design & development"],["legal","خدمات قانونية","Services juridiques","Legal services"],["health","صحة","Santé","Health"]],
   jobs:[["offers","عروض شغل","Offres d'emploi","Job offers"],["seekers","طلبات شغل","Demandes d'emploi","Job seekers"],["freelance","عمل حر","Freelance","Freelance"],["internships","تداريب","Stages","Internships"]],
   other:[]
@@ -302,7 +304,7 @@ function fillSub(){
   const subs = SUBS[$("aCat").value] || [];
   $("aSubWrap").style.display = subs.length ? "" : "none";
   opts($("aSub"), null, subs.map(x => [x[0], x[LI()]]));
-  $("condWrap").style.display = mode === "sell" && !["restaurants","hotels","tourism","nightlife","services","jobs"].includes($("aCat").value) ? "" : "none";
+  $("condWrap").style.display = mode === "sell" && !["restaurants","hotels","tourism","nightlife","health","services","jobs"].includes($("aCat").value) ? "" : "none";
 }
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
@@ -387,9 +389,12 @@ function render(){
 
 function openDlg(m){
   mode = m;
+  const _u = new URLSearchParams(location.search), _c = _u.get("cat"), _v = _u.get("city");
+  if (_c && [...$("aCat").options].some(o => o.value === _c)) { $("aCat").value = _c; $("aCat").dispatchEvent(new Event("change")); }
+  if (_v && [...$("aCity").options].some(o => o.value === _v)) $("aCity").value = _v;
   $("dlgTitle").textContent = m === "sell" ? t("sellT") : t("buyT");
   $("priceLbl").textContent = m === "sell" ? t("priceS") : t("priceB");
-  $("condWrap").style.display = m === "sell" && !["restaurants","hotels","tourism","nightlife","services","jobs"].includes($("aCat").value) ? "" : "none";
+  $("condWrap").style.display = m === "sell" && !["restaurants","hotels","tourism","nightlife","health","services","jobs"].includes($("aCat").value) ? "" : "none";
   $("photoNote").style.display = m === "sell" && !DB ? "" : "none";
   $("photoWrap").style.display = m === "sell" && DB ? "" : "none";
   $("submitTxt").textContent = DB ? (m === "sell" ? t("submit") : t("submitB")) : t("send");
