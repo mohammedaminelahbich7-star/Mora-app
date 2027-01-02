@@ -62,7 +62,8 @@ module.exports = async (req, res) => {
   let last = null;
   for (const model of models) {
     try {
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 9000);
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { signal: ctl.signal,
         method: "POST",
         headers: { "Content-Type": "application/json", "x-goog-api-key": key },
         body: JSON.stringify({
@@ -71,7 +72,7 @@ module.exports = async (req, res) => {
           generationConfig: { temperature: 0.4, maxOutputTokens: 1024, thinkingConfig: { thinkingBudget: 0 } }
         })
       });
-      const j = await r.json().catch(() => ({}));
+      const j = await r.json().catch(() => ({})); clearTimeout(tm);
       const text = j && j.candidates && j.candidates[0] && j.candidates[0].content && (j.candidates[0].content.parts || []).map(p => p.text || "").join("").trim();
       if (r.ok && text) { res.status(200).json({ reply: text, model, agent, agentName: agent === "general" ? "" : AGENTS[agent].name }); return; }
       last = { model, status: r.status, error: (j && j.error && j.error.message || "").slice(0, 200) };
