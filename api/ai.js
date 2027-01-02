@@ -1,8 +1,9 @@
 // ذكاء اصطناعي للسوق: POST /api/ai {mode:"parse", q} -> فلاتر | {mode:"price", title, category, city, condition} -> تقدير الثمن
 const CATS = "realestate,cars,bikes,restaurants,hotels,tourism,nightlife,crafts,phones,electronics,appliances,home,fashion,beauty,kids,sports,food,agri,animals,tools,books,health,services,jobs,other";
 const CITIES = "Casablanca,Rabat,Marrakech,Fès,Tanger,Agadir,Meknès,Oujda,Kénitra,Tétouan,Chefchaouen,Al Hoceima,Asilah,Larache,Safi,El Jadida,Essaouira,Ouarzazate,Merzouga,Errachidia,Ifrane,Béni Mellal,Nador,Saïdia,Taroudant,Tiznit,Laâyoune,Dakhla";
+let LAST = null;
 async function gemini(key, prompt) {
-  for (const model of [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-2.5-flash", "gemini-2.0-flash"].filter(Boolean)) {
+  for (const model of [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-3.8-flash", "gemini-flash-lite-latest", "gemini-2.5-flash"].filter(Boolean)) {
     try {
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
         method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": key },
@@ -11,7 +12,8 @@ async function gemini(key, prompt) {
       const j = await r.json().catch(() => ({}));
       const t = j.candidates && j.candidates[0] && j.candidates[0].content && (j.candidates[0].content.parts || []).map(p => p.text || "").join("");
       if (r.ok && t) return JSON.parse(t);
-      if ([400, 401, 403].includes(r.status)) break;
+      LAST = { model, status: r.status, err: (j.error && j.error.message || "").slice(0, 120) };
+      if ([401, 403].includes(r.status)) break;
     } catch (_) {}
   }
   return null;
@@ -27,7 +29,7 @@ module.exports = async (req, res) => {
     const out = await gemini(key, `Extract marketplace search filters from this Moroccan user query (Darija, Arabic, French or English). Query: "${clip(b.q, 200)}"
 Return JSON: {"cat": one of [${CATS}] or "", "city": one of [${CITIES}] or "", "type": "sell" if they want to buy existing offers (default) or "", "min": number MAD or null, "max": number MAD or null, "keywords": "1-3 short words for the item itself, same language as query, no city/price words"}.
 Money: "مليون" in Moroccan speech = 10,000 MAD (e.g. 8 مليون = 80000), "ألف/الف" = 1000 MAD unless clearly dirham, "k" = 1000.`);
-    if (!out) { res.status(502).json({ fallback: true }); return; }
+    if (!out) { res.status(502).json({ fallback: true, detail: LAST }); return; }
     res.status(200).json(out); return;
   }
   if (b.mode === "price") {
