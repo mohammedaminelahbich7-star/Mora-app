@@ -4,19 +4,22 @@ const CITIES = "Casablanca,Rabat,Marrakech,Fès,Tanger,Agadir,Meknès,Oujda,Kén
 let LAST = [];
 async function gemini(key, prompt) {
   LAST = [];
-  for (const model of ["gemini-flash-lite-latest", process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-3.5-flash"].filter(Boolean)) {
-    try {
-      const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 9000);
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { signal: ctl.signal,
-        method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-        body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { temperature: 0.1, maxOutputTokens: 400, responseMimeType: "application/json", thinkingConfig: { thinkingBudget: 0 } } })
-      });
-      const j = await r.json().catch(() => ({})); clearTimeout(tm);
-      const t = j.candidates && j.candidates[0] && j.candidates[0].content && (j.candidates[0].content.parts || []).map(p => p.text || "").join("");
-      if (r.ok && t) return JSON.parse(t);
-      LAST.push({ model, status: r.status, err: (j.error && j.error.message || "").slice(0, 160) });
-      if ([401, 403].includes(r.status)) break;
-    } catch (_) {}
+  const cfgs = [{ temperature: 0.1, maxOutputTokens: 400, responseMimeType: "application/json", thinkingConfig: { thinkingBudget: 0 } }, { temperature: 0.1, maxOutputTokens: 600 }];
+  for (const model of ["gemini-flash-lite-latest", process.env.GEMINI_MODEL, "gemini-flash-latest"].filter(Boolean)) {
+    for (const generationConfig of cfgs) {
+      try {
+        const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 9000);
+        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { signal: ctl.signal,
+          method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+          body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt + "\nReply with the JSON only." }] }], generationConfig })
+        });
+        const j = await r.json().catch(() => ({})); clearTimeout(tm);
+        const t = j.candidates && j.candidates[0] && j.candidates[0].content && (j.candidates[0].content.parts || []).map(p => p.text || "").join("");
+        if (r.ok && t) { const m = t.match(/\{[\s\S]*\}/); if (m) return JSON.parse(m[0]); }
+        LAST.push({ model, status: r.status, err: (j.error && j.error.message || "").slice(0, 160) });
+        if (r.status !== 400) break;
+      } catch (e) { LAST.push({ model, err: String(e && e.name || e) }); break; }
+    }
   }
   return null;
 }
