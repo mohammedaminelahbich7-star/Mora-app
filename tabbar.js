@@ -22,8 +22,8 @@
   css.textContent =
     ".mtab{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid #ece6dc;padding:6px 6px calc(6px + env(safe-area-inset-bottom));font-family:'Cairo',system-ui,sans-serif}" +
     ".mtab a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;color:#6b7280;text-decoration:none;font-size:.7rem;font-weight:700;padding:4px 0}" +
-    ".mtab a i{font-size:1.15rem}.mtab a.on{color:#1e6b5c}" +
-    ".mtab a.post i{width:46px;height:46px;margin-top:-22px;border-radius:50%;display:grid;place-items:center;background:#d9a441;color:#2a2110;box-shadow:0 8px 20px -8px rgba(160,110,20,.6);border:4px solid #fff}" +
+    ".mtab a i{font-size:1.15rem}.mtab a.on{color:#006233}" +
+    ".mtab a.post i{width:46px;height:46px;margin-top:-22px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ff5a52,#c1272d 70%);color:#fff;box-shadow:0 10px 24px -6px rgba(193,39,45,.7),0 0 0 3px #d9a441;border:4px solid #fff;width:58px;height:58px;margin-top:-30px;font-size:1.4rem}" +
     "@media(max-width:820px){.mtab{display:flex}body{padding-bottom:74px}.mora-ai-btn{display:none!important}}";
   document.head.appendChild(css);
   var nav = document.createElement("nav");
