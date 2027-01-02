@@ -1,0 +1,7000 @@
+{
+"tanger": {
+"sights": [
+{
+"name": "Tangier American Legation Institute",
+"alt": "",
+"addr": "Rue Amerique",
+"kind": "متحف",
+"phone": "+212 539 93 53 17",
+"lat": 35.78386,
+"lon": -5.81088
+},
+{
+"name": "Musée des cultures méditerranéennes",
+"alt": "",
+"addr": "",
+"kind": "متحف",
+"phone": "+212 539 334481",
+"lat": 35.78833,
+"lon": -5.81254
+},
+{
+"name": "Bab Al Bahr",
+"alt": "",
+"addr": "Rue Riad Sultan",
+"kind": "باب تاريخي",
+"phone": "",
+"lat": 35.78892,
+"lon": -5.81203
+},
+{
+"name": "Musée des artistes voyageurs",
+"alt": "",
+"addr": "Rue Siaghine",
+"kind": "متحف",
+"phone": "+212 530 676081",
+"lat": 35.78528,
+"lon": -5.81115
+},
+{
+"name": "Musée de La Fondation Lorin",
+"alt": "",
+"addr": "Rue Touahine Ben Hachemi",
+"kind": "متحف",
+"phone": "",
+"lat": 35.78447,
+"lon": -5.8117
+},
+{
+"name": "باب العصا",
+"alt": "Bab El Aassa",
+"addr": "Rue Riad Sultan",
+"kind": "باب تاريخي",
+"phone": "",
+"lat": 35.78809,
+"lon": -5.81196
+},
+{
+"name": "قصر مندوب",
+"alt": "Palais du Mendoub",
+"addr": "Avenue Hadj Mohamed Tazi",
+"kind": "قصبة/قلعة",
+"phone": "",
+"lat": 35.79142,
+"lon": -5.82478
+},
+{
+"name": "M'Nar Park",
+"alt": "",
+"addr": "route de K’sar Séghir",
+"kind": "",
+"phone": "",
+"lat": 35.80818,
+"lon": -5.7422
+}
+],
+"hotels": [
+{
+"name": "Hotel Continental",
+"alt": "",
+"addr": "Rue Dar Baroud",
+"kind": "فندق",
+"phone": "",
+"lat": 35.78751,
+"lon": -5.80951
+},
+{
+"name": "Hilton Garden Inn Tanger City Center",
+"alt": "",
+"addr": "Place du Maghreb Arabe",
+"kind": "فندق 4★",
+"phone": "+212 5 39 30 95 00",
+"lat": 35.77373,
+"lon": -5.78707
+},
+{
+"name": "Hilton Tangier City Center",
+"alt": "",
+"addr": "Rond point de la gare ferroviaire",
+"kind": "فندق 5★",
+"phone": "+212 5 39 30 97 00",
+"lat": 35.77292,
+"lon": -5.78615
+},
+{
+"name": "Marina Bay",
+"alt": "",
+"addr": "Avenue Mohammed VI شارع محمد السادس",
+"kind": "فندق 2★",
+"phone": "+212 539941124",
+"lat": 35.781,
+"lon": -5.80634
+},
+{
+"name": "El Toro Hôtel by Expert Book",
+"alt": "",
+"addr": "N°800, LOT LA BELLE VUE, Rte de Tetouan,",
+"kind": "فندق",
+"phone": "+212 6 68 73 78 87",
+"lat": 35.76273,
+"lon": -5.79646
+},
+{
+"name": "Hotel Rembrandt",
+"alt": "",
+"addr": "Rue Jabha al Wataniya",
+"kind": "فندق",
+"phone": "+212 539 33 33 15",
+"lat": 35.77991,
+"lon": -5.80845
+},
+{
+"name": "Dar Jameel",
+"alt": "",
+"addr": "Rue Mohamed Bergach",
+"kind": "دار ضيافة/رياض",
+"phone": "+212 5 39 33 46 80",
+"lat": 35.78735,
+"lon": -5.8101
+},
+{
+"name": "Hotel Nord-Pinus Tanger",
+"alt": "",
+"addr": "Rue Riad Sultan",
+"kind": "فندق",
+"phone": "+212 661 22 81 40",
+"lat": 35.78898,
+"lon": -5.81348
+}
+],
+"pharmacies": [
+{
+"name": "صيدلية محج محمد السادس",
+"alt": "Pharmacie Boulevard Mohamed VI",
+"addr": "Avenue Mohammed VI شارع محمد السادس",
+"kind": "",
+"phone": "+212 5 39 94 21 81",
+"lat": 35.77422,
+"lon": -5.78419
+},
+{
+"name": "صيدلية أنفاس",
+"alt": "",
+"addr": "hôtel ibis, Route malabata. El Afif Towe",
+"kind": "",
+"phone": "+212 5 39 30 11 85",
+"lat": 35.77303,
+"lon": -5.78137
+},
+{
+"name": "Pharmacie Sidi Bouwafi صيدلية سيدي بوافي",
+"alt": "Pharmacie Sidi Bouwafi",
+"addr": "Avenue Abou El Kacem Chrif Sebti",
+"kind": "",
+"phone": "+212 5 39 34 22 34",
+"lat": 35.76501,
+"lon": -5.82352
+},
+{
+"name": "صيدلية البحر الابيض المتوسط",
+"alt": "Pharmacie Méditerranée",
+"addr": "Rue Plage Oualidia",
+"kind": "",
+"phone": "+212 5 39 94 50 46",
+"lat": 35.76915,
+"lon": -5.76741
+},
+{
+"name": "صيدلية الشجيرات",
+"alt": "",
+"addr": "Tanja Balia",
+"kind": "",
+"phone": "+212 6 25 38 94 86",
+"lat": 35.76558,
+"lon": -5.74914
+},
+{
+"name": "صيدلية الرحموني",
+"alt": "Pharmacie Rahmouni",
+"addr": "",
+"kind": "",
+"phone": "+212 5 39 94 57 88",
+"lat": 35.77285,
+"lon": -5.79251
+},
+{
+"name": "صيدلية البراق",
+"alt": "Pharmacie Al Boraq",
+"addr": "",
+"kind": "",
+"phone": "+212 6 66 96 46 91",
+"lat": 35.76662,
+"lon": -5.78654
+},
+{
+"name": "صيدلية مسجد الفتح",
+"alt": "Pharmacie Masjid El Fath",
+"addr": "",
+"kind": "",
+"phone": "+212 5 39 35 31 98",
+"lat": 35.76448,
+"lon": -5.78323
+}
+],
+"restaurants": [
+{
+"name": "طوم يام",
+"alt": "Tom Yam",
+"addr": "Rue Youssoufiya",
+"kind": "",
+"phone": "+212 5 39 32 08 97",
+"lat": 35.77696,
+"lon": -5.80534
+},
+{
+"name": "Mr. Tacos",
+"alt": "",
+"addr": "Avenue de Fès",
+"kind": "",
+"phone": "+212 6 39 44 36 67",
+"lat": 35.7732,
+"lon": -5.81404
+},
+{
+"name": "AFTER NIGHT",
+"alt": "",
+"addr": "Avenue Mohammed VI شارع محمد السادس",
+"kind": "",
+"phone": "+212 6 99 11 02 01",
+"lat": 35.77462,
+"lon": -5.78557
+},
+{
+"name": "DONNA Restaurant & Lounge",
+"alt": "",
+"addr": "Route de Malabata",
+"kind": "",
+"phone": "+212 6 91 93 25 44",
+"lat": 35.77435,
+"lon": -5.78331
+},
+{
+"name": "panoramic view restaurant",
+"alt": "",
+"addr": "28 bab el assa tanger Morocco",
+"kind": "",
+"phone": "+212 6 14 37 49 95",
+"lat": 35.78656,
+"lon": -5.81295
+},
+{
+"name": "دار ناجي",
+"alt": "Dar Naji",
+"addr": "",
+"kind": "",
+"phone": "+212 5 39 94 63 40",
+"lat": 35.77172,
+"lon": -5.80545
+},
+{
+"name": "The 56 Restaurant",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "+212 6 62 23 93 89",
+"lat": 35.77292,
+"lon": -5.78616
+},
+{
+"name": "Diala Food",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "+212 5 39 93 01 00",
+"lat": 35.77605,
+"lon": -5.82008
+}
+],
+"health": [
+{
+"name": "Clinique Riad Marshan",
+"alt": "",
+"addr": "Rue Hasnouna",
+"kind": "مستشفى",
+"phone": "+212 6 61 40 56 04",
+"lat": 35.78694,
+"lon": -5.82016
+},
+{
+"name": "المركز الصحي سعيد النصيري",
+"alt": "Centre de Santé Said Noussairi",
+"addr": "Rue de Fès",
+"kind": "مستشفى",
+"phone": "+212 6 63 61 32 42",
+"lat": 35.7706,
+"lon": -5.81461
+},
+{
+"name": "Clinique Tingis",
+"alt": "",
+"addr": "Rue Aboubakr Razi",
+"kind": "مستشفى",
+"phone": "",
+"lat": 35.77089,
+"lon": -5.80724
+},
+{
+"name": "APEX Dental Clinic",
+"alt": "",
+"addr": "Place des Nations ساحة الأمم",
+"kind": "مستشفى",
+"phone": "",
+"lat": 35.77573,
+"lon": -5.80462
+},
+{
+"name": "International Clinic of Tangier",
+"alt": "",
+"addr": "Route de Malabata",
+"kind": "مستشفى",
+"phone": "",
+"lat": 35.77159,
+"lon": -5.78533
+},
+{
+"name": "Croissant Rouge",
+"alt": "",
+"addr": "Rue Allal Ben Abdallah",
+"kind": "مستشفى",
+"phone": "",
+"lat": 35.77772,
+"lon": -5.81003
+},
+{
+"name": "Hôpital Espagnol",
+"alt": "",
+"addr": "Rue Mahatma Gandi",
+"kind": "مستشفى",
+"phone": "",
+"lat": 35.77821,
+"lon": -5.8225
+},
+{
+"name": "Hopital Italien المستشفى الإيطالي",
+"alt": "Hopital Italien",
+"addr": "Rue Sidi Bourqia",
+"kind": "مستشفى",
+"phone": "",
+"lat": 35.78453,
+"lon": -5.82124
+}
+]
+},
+"tetouan": {
+"hotels": [
+{
+"name": "Dar Targha",
+"alt": "",
+"addr": "Rue Msalla Lakdima",
+"kind": "دار ضيافة/رياض",
+"phone": "+212 661225273",
+"lat": 35.56795,
+"lon": -5.36635
+},
+{
+"name": "Riad las Mil y Una Noches",
+"alt": "",
+"addr": "",
+"kind": "فندق",
+"phone": "",
+"lat": 35.57166,
+"lon": -5.36966
+},
+{
+"name": "Blanco Riad Hotel&Restaurante",
+"alt": "",
+"addr": "zawiya Kadiria",
+"kind": "دار ضيافة/رياض",
+"phone": "",
+"lat": 35.57075,
+"lon": -5.37013
+},
+{
+"name": "Hotel Prestige",
+"alt": "",
+"addr": "Avenue 9 Avril",
+"kind": "فندق",
+"phone": "",
+"lat": 35.56599,
+"lon": -5.38227
+},
+{
+"name": "Hotel Chams",
+"alt": "",
+"addr": "Avenue Abdel Khalek Torres",
+"kind": "فندق",
+"phone": "",
+"lat": 35.58114,
+"lon": -5.33648
+},
+{
+"name": "Hotel Dream",
+"alt": "",
+"addr": "Avenue Abdel Khalek Torres",
+"kind": "فندق",
+"phone": "",
+"lat": 35.58202,
+"lon": -5.33522
+},
+{
+"name": "Dar Rehla",
+"alt": "",
+"addr": "",
+"kind": "دار ضيافة/رياض",
+"phone": "",
+"lat": 35.57278,
+"lon": -5.37094
+},
+{
+"name": "Dar Hanae",
+"alt": "",
+"addr": "",
+"kind": "دار ضيافة/رياض",
+"phone": "",
+"lat": 35.57183,
+"lon": -5.36626
+}
+],
+"health": [
+{
+"name": "Centre de Sante Touila",
+"alt": "",
+"addr": "Av. Cheikh Ben Laarbi Alaoui",
+"kind": "مستشفى",
+"phone": "",
+"lat": 35.58097,
+"lon": -5.36244
+},
+{
+"name": "Hôpital Sanyat Rmel",
+"alt": "",
+"addr": "Av. Abdelkhalek Torres",
+"kind": "مستشفى",
+"phone": "",
+"lat": 35.57329,
+"lon": -5.3557
+},
+{
+"name": "Clinique an-Nakhil",
+"alt": "",
+"addr": "Av. Hassan II",
+"kind": "مستشفى",
+"phone": "",
+"lat": 35.569,
+"lon": -5.3822
+},
+{
+"name": "Clinique Tétouan",
+"alt": "",
+"addr": "Av. Mohamed V",
+"kind": "مستشفى",
+"phone": "",
+"lat": 35.57074,
+"lon": -5.38547
+},
+{
+"name": "Hôpital Espagnol",
+"alt": "",
+"addr": "Av. Moussa Ibn Noussair",
+"kind": "مستشفى",
+"phone": "",
+"lat": 35.57235,
+"lon": -5.38775
+},
+{
+"name": "Clinique croissant Rouge",
+"alt": "",
+"addr": "HJC6+MX5",
+"kind": "مستشفى",
+"phone": "",
+"lat": 35.57151,
+"lon": -5.38747
+},
+{
+"name": "Centre Médical Boujarrah",
+"alt": "",
+"addr": "Avenue Jbel Boukhafer",
+"kind": "مستشفى",
+"phone": "",
+"lat": 35.5901,
+"lon": -5.35171
+},
+{
+"name": "Centre de dialyse Arrayane",
+"alt": "",
+"addr": "Avenue Beyrout",
+"kind": "مستشفى",
+"phone": "",
+"lat": 35.5845,
+"lon": -5.34678
+}
+],
+"pharmacies": [
+{
+"name": "Pharmacie Touelah صيدلية طويلع",
+"alt": "",
+"addr": "Rue Khouloud",
+"kind": "",
+"phone": "",
+"lat": 35.58071,
+"lon": -5.36344
+},
+{
+"name": "Pharmacie Ziana صيدلية زيانة",
+"alt": "Pharmacie Ziana",
+"addr": "Avenue Mohamed Ameziane",
+"kind": "",
+"phone": "",
+"lat": 35.57541,
+"lon": -5.36339
+},
+{
+"name": "Pharmacie Al Abawaine صيدلية الأبوين",
+"alt": "Pharmacie Al Abawaine",
+"addr": "Boulevard Ceikh Belabri Alaoui",
+"kind": "",
+"phone": "",
+"lat": 35.58376,
+"lon": -5.36305
+},
+{
+"name": "Pharmacie Omar Ibn Abdelaziz صيدلية عمر بن عبد العزيز",
+"alt": "Pharmacie Omar Ibn Abdelaziz",
+"addr": "Boulevard Haj Mohamed Bennouna",
+"kind": "",
+"phone": "",
+"lat": 35.58112,
+"lon": -5.36038
+},
+{
+"name": "Pharmacie Jamaa Afailal صيدلية جامع أفيلال",
+"alt": "Pharmacie Jamaa Afailal",
+"addr": "Avenue Sidi Mohamed El Kharraz",
+"kind": "",
+"phone": "",
+"lat": 35.57911,
+"lon": -5.35979
+},
+{
+"name": "Pharmacie Abou Bakr Essedik صيدلية أبو بكر الصديق",
+"alt": "Pharmacie Abou Bakr Essedik",
+"addr": "Avenue Abou Bakr Seddik",
+"kind": "",
+"phone": "",
+"lat": 35.57566,
+"lon": -5.37672
+},
+{
+"name": "Pharmacie Dersa Principale صيدلية ضرسة الرئيسية",
+"alt": "Pharmacie Dersa Principale",
+"addr": "Avenue Othman Ibn Affane",
+"kind": "",
+"phone": "",
+"lat": 35.57833,
+"lon": -5.37763
+},
+{
+"name": "Pharmacie Bab Tout صيدلية باب التوت",
+"alt": "Pharmacie Bab Tout",
+"addr": "Rue du Prince Heritier",
+"kind": "",
+"phone": "",
+"lat": 35.57077,
+"lon": -5.37146
+}
+],
+"sights": [
+{
+"name": "المدينة العتيقة",
+"alt": "Médina",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 35.57106,
+"lon": -5.36647
+},
+{
+"name": "مركز تطوان للفن الحديث",
+"alt": "Centre d'Art Moderne de Tetouan",
+"addr": "Avenue Al Massira Al Khadra",
+"kind": "متحف",
+"phone": "",
+"lat": 35.56634,
+"lon": -5.36695
+},
+{
+"name": "Kasbah",
+"alt": "",
+"addr": "",
+"kind": "قصبة/قلعة",
+"phone": "",
+"lat": 35.57434,
+"lon": -5.37199
+},
+{
+"name": "Bab Jiaf",
+"alt": "",
+"addr": "",
+"kind": "باب تاريخي",
+"phone": "",
+"lat": 35.57382,
+"lon": -5.36525
+},
+{
+"name": "El-Fasi Zaouia",
+"alt": "",
+"addr": "",
+"kind": "موقع أثري",
+"phone": "",
+"lat": 35.57203,
+"lon": -5.36964
+},
+{
+"name": "Bab Saida",
+"alt": "",
+"addr": "",
+"kind": "باب تاريخي",
+"phone": "",
+"lat": 35.57325,
+"lon": -5.36334
+},
+{
+"name": "Royal Palace - القصر الملكي",
+"alt": "Royal Palace",
+"addr": "",
+"kind": "قصبة/قلعة",
+"phone": "",
+"lat": 35.57094,
+"lon": -5.36822
+},
+{
+"name": "Bab Nouaber Bastion",
+"alt": "",
+"addr": "",
+"kind": "موقع أثري",
+"phone": "",
+"lat": 35.57308,
+"lon": -5.37522
+}
+],
+"restaurants": [
+{
+"name": "La Paloma",
+"alt": "",
+"addr": "Avenue 9 Avril",
+"kind": "",
+"phone": "",
+"lat": 35.56502,
+"lon": -5.41201
+},
+{
+"name": "Food bye Lwalida",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "+212 6 01 04 81 89",
+"lat": 35.57246,
+"lon": -5.36833
+},
+{
+"name": "El Reducto",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 35.57097,
+"lon": -5.36996
+},
+{
+"name": "Le Rital Tétouan",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 35.5625,
+"lon": -5.37328
+},
+{
+"name": "Magna Plaza",
+"alt": "",
+"addr": "Avenue Allal Al Fassi",
+"kind": "",
+"phone": "",
+"lat": 35.58965,
+"lon": -5.34465
+},
+{
+"name": "El Mejor Gusto",
+"alt": "",
+"addr": "Avenue Allal Al Fassi",
+"kind": "",
+"phone": "",
+"lat": 35.58888,
+"lon": -5.34047
+},
+{
+"name": "La Muralla",
+"alt": "",
+"addr": "Avenue Allal Al Fassi",
+"kind": "",
+"phone": "",
+"lat": 35.58894,
+"lon": -5.34002
+},
+{
+"name": "Dorada",
+"alt": "",
+"addr": "avenue du 9 avril",
+"kind": "",
+"phone": "",
+"lat": 35.58897,
+"lon": -5.33496
+}
+]
+},
+"chefchaouen": {
+"sights": [
+{
+"name": "Al-Haouta Oven",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 35.16883,
+"lon": -5.26355
+},
+{
+"name": "Escaleras de colores",
+"alt": "",
+"addr": "",
+"kind": "معلمة",
+"phone": "",
+"lat": 35.16979,
+"lon": -5.26373
+},
+{
+"name": "Place Outa El Hamam",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 35.16889,
+"lon": -5.26214
+},
+{
+"name": "Dar El Ouahabi",
+"alt": "El Ouahabi House",
+"addr": "",
+"kind": "منظر بانورامي",
+"phone": "",
+"lat": 35.16933,
+"lon": -5.26494
+},
+{
+"name": "Bab El Mellah",
+"alt": "",
+"addr": "",
+"kind": "باب تاريخي",
+"phone": "",
+"lat": 35.168,
+"lon": -5.26216
+},
+{
+"name": "Calle Sidi Buchuka",
+"alt": "Photospot with round pillars with mosaic",
+"addr": "",
+"kind": "منظر بانورامي",
+"phone": "",
+"lat": 35.17015,
+"lon": -5.2629
+},
+{
+"name": "Kasbah",
+"alt": "",
+"addr": "",
+"kind": "متحف",
+"phone": "",
+"lat": 35.16862,
+"lon": -5.26177
+},
+{
+"name": "The Rif Andalus Oven",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 35.1699,
+"lon": -5.26174
+}
+],
+"hotels": [
+{
+"name": "Riad Chengli",
+"alt": "",
+"addr": "Derb Ben Yaacoub درب بن يعقوب",
+"kind": "دار ضيافة/رياض",
+"phone": "+212 6 93 31 18 08",
+"lat": 35.16876,
+"lon": -5.26389
+},
+{
+"name": "Hotel Zenika",
+"alt": "",
+"addr": "Rue Akbat Znika زنقة عقبة الزنيقة",
+"kind": "فندق",
+"phone": "+212 6 21 01 09 61",
+"lat": 35.16945,
+"lon": -5.26239
+},
+{
+"name": "Dar Antonio",
+"alt": "",
+"addr": "calle Garmata Chefchaouen",
+"kind": "دار ضيافة/رياض",
+"phone": "+212 5 39 98 99 97",
+"lat": 35.1694,
+"lon": -5.26164
+},
+{
+"name": "Auberge Nautilus",
+"alt": "",
+"addr": "Av Msalla",
+"kind": "دار ضيافة/رياض",
+"phone": "+212 716013821",
+"lat": 35.17023,
+"lon": -5.2651
+},
+{
+"name": "Chez Aziz",
+"alt": "",
+"addr": "Rue Maarakat Anoual زنقة معركة الحمراء",
+"kind": "فندق",
+"phone": "+212 5 39 88 21 58",
+"lat": 35.16701,
+"lon": -5.26787
+},
+{
+"name": "دار سبيلة",
+"alt": "Casa Sabila",
+"addr": "Rue Ibn Askar",
+"kind": "دار ضيافة/رياض",
+"phone": "+212 5 39 98 99 28",
+"lat": 35.17011,
+"lon": -5.25875
+},
+{
+"name": "Dar Yakout",
+"alt": "",
+"addr": "Al hassan",
+"kind": "فندق",
+"phone": "+212 5 39 88 30 68",
+"lat": 35.17026,
+"lon": -5.25823
+},
+{
+"name": "Hotel Chams",
+"alt": "",
+"addr": "",
+"kind": "فندق",
+"phone": "+212 5 39 98 77 84",
+"lat": 35.16837,
+"lon": -5.26356
+}
+],
+"restaurants": [
+{
+"name": "Restaurant Chourafa",
+"alt": "",
+"addr": "Rue Assaida Alhorra",
+"kind": "",
+"phone": "+212 6 60 26 11 26",
+"lat": 35.16822,
+"lon": -5.26436
+},
+{
+"name": "مقهى الساعة",
+"alt": "Café Clock Chaouen",
+"addr": "Rue Etijani زنقة التجاني",
+"kind": "",
+"phone": "+212 539988788",
+"lat": 35.16967,
+"lon": -5.26309
+},
+{
+"name": "el cielo",
+"alt": "",
+"addr": "Rue Raouachid شارع الرواشد",
+"kind": "",
+"phone": "+212 5 39 98 92 45",
+"lat": 35.16935,
+"lon": -5.25846
+},
+{
+"name": "Restaurant Morisco",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "+212 5 39 88 23 23",
+"lat": 35.16892,
+"lon": -5.26241
+},
+{
+"name": "Restaurant Casa Aladin",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "+212 5 39 98 90 71",
+"lat": 35.16923,
+"lon": -5.26188
+},
+{
+"name": "Restaurant Tissemlal",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "+212 5 39 98 61 53",
+"lat": 35.16951,
+"lon": -5.26189
+},
+{
+"name": "Mandala",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "+212 5 39 88 28 08",
+"lat": 35.16805,
+"lon": -5.26133
+},
+{
+"name": "La Alhambra Kitchen",
+"alt": "",
+"addr": "Rue El Kharazine",
+"kind": "",
+"phone": "",
+"lat": 35.16838,
+"lon": -5.26391
+}
+],
+"pharmacies": [
+{
+"name": "Pharmacie El Machichi صيدلية المشيشي",
+"alt": "Pharmacie El Machichi",
+"addr": "Avenue Machichi شارع المشيشي",
+"kind": "",
+"phone": "+212 5 39 98 71 49",
+"lat": 35.17053,
+"lon": -5.26861
+},
+{
+"name": "Pharmacie Ibn Sina صيدلية ابن سينا",
+"alt": "Pharmacie Ibn Sina",
+"addr": "Avenue Jamal Edin Elaafghani شارع جمال ا",
+"kind": "",
+"phone": "+212 5 39 98 61 58",
+"lat": 35.16921,
+"lon": -5.26992
+},
+{
+"name": "Pharmacie la Province صيدلية العمالة",
+"alt": "Pharmacie la Province",
+"addr": "Avenue Massira Khadra شارع المسيرة الخضر",
+"kind": "",
+"phone": "+212 5 39 88 38 55",
+"lat": 35.17055,
+"lon": -5.2731
+},
+{
+"name": "Pharmacie Assalam صيدلية السلام",
+"alt": "Pharmacie Assalam",
+"addr": "Boulevard Essaida El Houra شارع السيدة ا",
+"kind": "",
+"phone": "",
+"lat": 35.16863,
+"lon": -5.26329
+},
+{
+"name": "Pharmacie Al Hamra صيدلية الحمرة",
+"alt": "Pharmacie Al Hamra",
+"addr": "Avenue Moulay Ali Ben Rachid شارع مولاي ",
+"kind": "",
+"phone": "",
+"lat": 35.16949,
+"lon": -5.26558
+},
+{
+"name": "Pharmacie El Moustapha صيدلية المصطفى",
+"alt": "Pharmacie El Moustapha",
+"addr": "Boulevard Hassan II شارع الحسن الثاني",
+"kind": "",
+"phone": "",
+"lat": 35.16787,
+"lon": -5.2617
+},
+{
+"name": "Pharmacie Utaa Hammam صيدلية وطاء الحمام",
+"alt": "Pharmacie Utaa Hammam",
+"addr": "Place Outa Hamam ساحة اوطا حمام",
+"kind": "",
+"phone": "",
+"lat": 35.16896,
+"lon": -5.26118
+},
+{
+"name": "Pharmacie Chefchaouen صيدلية شفشاون",
+"alt": "Pharmacie Chefchaouen",
+"addr": "Avenue Moulay Driss شارع مولاي ادريس",
+"kind": "",
+"phone": "",
+"lat": 35.16765,
+"lon": -5.26605
+}
+],
+"health": [
+{
+"name": "Centre provincial spécialisé de psychiatrie",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "+212 6 61 11 36 74",
+"lat": 35.16899,
+"lon": -5.26341
+},
+{
+"name": "Hôpital Mohammed V",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "+212 5 39 98 62 28",
+"lat": 35.16905,
+"lon": -5.27032
+},
+{
+"name": "Hôpital Mohamed V",
+"alt": "",
+"addr": "AV Jamaleddine Al Afghani",
+"kind": "مستشفى",
+"phone": "",
+"lat": 35.16865,
+"lon": -5.2709
+},
+{
+"name": "Hopital Mohamed V",
+"alt": "",
+"addr": "AV Jamaleddine Al Afghani",
+"kind": "مستشفى",
+"phone": "",
+"lat": 35.16849,
+"lon": -5.27123
+},
+{
+"name": "Hôpital psychiatrique",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 35.17508,
+"lon": -5.28555
+},
+{
+"name": "Centre de santé Bab El Ain",
+"alt": "",
+"addr": "5P8M+XQP",
+"kind": "مصحة",
+"phone": "+212 6 18 71 80 38",
+"lat": 35.16747,
+"lon": -5.26546
+},
+{
+"name": "Croissant Rouge الهلال الأحمر",
+"alt": "Croissant Rouge",
+"addr": "Av. Moulay Abdelsalam",
+"kind": "مصحة",
+"phone": "",
+"lat": 35.16882,
+"lon": -5.27175
+},
+{
+"name": "Centre de santé Ain el Haouzi",
+"alt": "",
+"addr": "Av. Dakhla",
+"kind": "مصحة",
+"phone": "",
+"lat": 35.17913,
+"lon": -5.27953
+}
+]
+},
+"alhoceima": {
+"sights": [
+{
+"name": "annar n imjahden",
+"alt": "Mohammed V Square",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 35.24518,
+"lon": -3.92968
+},
+{
+"name": "I love el houssima",
+"alt": "",
+"addr": "",
+"kind": "منظر بانورامي",
+"phone": "",
+"lat": 35.24501,
+"lon": -3.92893
+},
+{
+"name": "فضاء ميرامار",
+"alt": "Espace Miramar",
+"addr": "",
+"kind": "منظر بانورامي",
+"phone": "",
+"lat": 35.24242,
+"lon": -3.92874
+},
+{
+"name": "Place Rif",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 35.24108,
+"lon": -3.92833
+},
+{
+"name": "كورنيش مورو ڤييخو",
+"alt": "Corniche Morro Viejo",
+"addr": "",
+"kind": "منظر بانورامي",
+"phone": "",
+"lat": 35.24121,
+"lon": -3.92211
+},
+{
+"name": "مورو ڤييخو",
+"alt": "Moro viejo",
+"addr": "",
+"kind": "منظر بانورامي",
+"phone": "",
+"lat": 35.24103,
+"lon": -3.92052
+},
+{
+"name": "شاطيء المطاديرو",
+"alt": "Plage Matadero",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 35.23673,
+"lon": -3.92338
+},
+{
+"name": "الرهبان",
+"alt": "Los Frailes",
+"addr": "",
+"kind": "منظر بانورامي",
+"phone": "",
+"lat": 35.26156,
+"lon": -3.92954
+}
+],
+"restaurants": [
+{
+"name": "La Vogue",
+"alt": "",
+"addr": "Madinat Bades",
+"kind": "",
+"phone": "",
+"lat": 35.2455,
+"lon": -3.95966
+},
+{
+"name": "Palm's",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "+212 5 39 84 12 82",
+"lat": 35.2337,
+"lon": -3.9234
+},
+{
+"name": "Break",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 35.24103,
+"lon": -3.93084
+},
+{
+"name": "Miramar",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 35.24216,
+"lon": -3.92863
+},
+{
+"name": "Club nautique",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 35.24766,
+"lon": -3.92436
+},
+{
+"name": "Cafe Cala Iris Plaza",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 35.24978,
+"lon": -3.92431
+},
+{
+"name": "Aiman Jet Park",
+"alt": "Aman Jet Park",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 35.2482,
+"lon": -3.95801
+}
+],
+"pharmacies": [
+{
+"name": "Pharmacie et Laboratoire Al Andalous صيدلية و مختبر الأندلس",
+"alt": "Pharmacie et Laboratoire Al Andalous",
+"addr": "Rue Hajarat Nekour",
+"kind": "",
+"phone": "+212 5 39 98 28 99",
+"lat": 35.24517,
+"lon": -3.93093
+},
+{
+"name": "Pharmacie Al Manzah صيدلية المنزه",
+"alt": "Pharmacie Al Manzah",
+"addr": "Rue Hassan El Ouzzani",
+"kind": "",
+"phone": "",
+"lat": 35.24484,
+"lon": -3.93372
+},
+{
+"name": "Pharmacie Abdelkarim El Khattabi صيدلية عبد الكريم الخطابي",
+"alt": "Pharmacie Abdelkarim El Khattabi",
+"addr": "Avenue Bir Anzaren",
+"kind": "",
+"phone": "",
+"lat": 35.2443,
+"lon": -3.93539
+},
+{
+"name": "Pharmacie Avicena صيدلية ابن سينا",
+"alt": "Pharmacie Avicena",
+"addr": "Avenue Tarik Ibn Ziyad",
+"kind": "",
+"phone": "",
+"lat": 35.24783,
+"lon": -3.93282
+},
+{
+"name": "Pharmacie Khalid Ibn Al Walid صيدلية خالد بن الوليد",
+"alt": "Pharmacie Khalid Ibn Al Walid",
+"addr": "Rue Khalid Ibn Walid",
+"kind": "",
+"phone": "",
+"lat": 35.24403,
+"lon": -3.93632
+},
+{
+"name": "Pharmacie Centrale du Rif صيدلية الريف المركزية",
+"alt": "Pharmacie Centrale du Rif",
+"addr": "Avenue Hassan 2 شارع الحسن الثاني",
+"kind": "",
+"phone": "",
+"lat": 35.24102,
+"lon": -3.93073
+},
+{
+"name": "Pharmacie Al Wafa صيدلية الوفاء",
+"alt": "Pharmacie Al Wafa",
+"addr": "Avenue Hassan 2 شارع الحسن الثاني",
+"kind": "",
+"phone": "",
+"lat": 35.24049,
+"lon": -3.93358
+},
+{
+"name": "Pharmacie Granada صيدلية غرناطة",
+"alt": "Pharmacie Granada",
+"addr": "Rue du Madagascar",
+"kind": "",
+"phone": "",
+"lat": 35.24851,
+"lon": -3.93473
+}
+],
+"hotels": [
+{
+"name": "La Perla Bleue",
+"alt": "",
+"addr": "",
+"kind": "فندق 3★",
+"phone": "",
+"lat": 35.23352,
+"lon": -3.92732
+},
+{
+"name": "Mira Palace",
+"alt": "",
+"addr": "",
+"kind": "فندق 4★",
+"phone": "",
+"lat": 35.24929,
+"lon": -3.94556
+},
+{
+"name": "Hôtel Basilic",
+"alt": "",
+"addr": "",
+"kind": "فندق",
+"phone": "",
+"lat": 35.24503,
+"lon": -3.93062
+},
+{
+"name": "ميركيور",
+"alt": "Mercure",
+"addr": "",
+"kind": "فندق",
+"phone": "",
+"lat": 35.24473,
+"lon": -3.92661
+},
+{
+"name": "Hôtel la marina",
+"alt": "",
+"addr": "",
+"kind": "فندق",
+"phone": "",
+"lat": 35.23353,
+"lon": -3.92786
+}
+],
+"health": [
+{
+"name": "C. d'oncologie d'Al Hoceima",
+"alt": "",
+"addr": "Rue l'Egypte",
+"kind": "مستشفى",
+"phone": "",
+"lat": 35.23734,
+"lon": -3.92831
+},
+{
+"name": "مستشفى محمد الخامس",
+"alt": "Hôpital Mohamed V",
+"addr": "Rue Irak",
+"kind": "مستشفى",
+"phone": "",
+"lat": 35.23885,
+"lon": -3.93904
+},
+{
+"name": "Clinique Bades",
+"alt": "",
+"addr": "Avenue Mohammed 5 شارع محمد الخامس",
+"kind": "مستشفى",
+"phone": "",
+"lat": 35.23382,
+"lon": -3.92558
+}
+]
+},
+"asilah": {
+"sights": [
+{
+"name": "برج القمرة",
+"alt": "Tour Al Qamra",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 35.46625,
+"lon": -6.03779
+},
+{
+"name": "Borj Sidi Al Assili",
+"alt": "",
+"addr": "",
+"kind": "حصن",
+"phone": "",
+"lat": 35.46634,
+"lon": -6.03621
+},
+{
+"name": "Bab Al Kasbah",
+"alt": "",
+"addr": "",
+"kind": "منظر بانورامي",
+"phone": "",
+"lat": 35.46667,
+"lon": -6.03655
+},
+{
+"name": "Borj Al Kasabah",
+"alt": "",
+"addr": "",
+"kind": "حصن",
+"phone": "",
+"lat": 35.46691,
+"lon": -6.03652
+},
+{
+"name": "Bab Al Homar",
+"alt": "",
+"addr": "",
+"kind": "باب تاريخي",
+"phone": "",
+"lat": 35.46507,
+"lon": -6.038
+},
+{
+"name": "باب البحر",
+"alt": "Bab el Bahr",
+"addr": "",
+"kind": "باب تاريخي",
+"phone": "",
+"lat": 35.46633,
+"lon": -6.03786
+},
+{
+"name": "Médina",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 35.46553,
+"lon": -6.03817
+},
+{
+"name": "Fort Antonio da Fonseca",
+"alt": "",
+"addr": "",
+"kind": "قصبة/قلعة",
+"phone": "",
+"lat": 35.46448,
+"lon": -6.03893
+}
+],
+"restaurants": [
+{
+"name": "Casa Garcia",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "+212 5 39 41 74 65",
+"lat": 35.46822,
+"lon": -6.03307
+},
+{
+"name": "Casa la Place",
+"alt": "",
+"addr": "Avenue Moulay El Hassan Ben Medhi",
+"kind": "",
+"phone": "+212 5 39 41 73 26",
+"lat": 35.46706,
+"lon": -6.03587
+},
+{
+"name": "Restaurante Asilah Cultural Andalousie",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 35.4657,
+"lon": -6.03408
+},
+{
+"name": "Árabe Elegante Chez Ba Driss",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 35.46601,
+"lon": -6.03399
+},
+{
+"name": "Dar Al Maghrebia",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 35.46609,
+"lon": -6.03406
+},
+{
+"name": "Restaurant Farah",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 35.46582,
+"lon": -6.03568
+},
+{
+"name": "Casa Pepe El Oceano",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 35.46658,
+"lon": -6.03583
+},
+{
+"name": "Tipico locale fish S/N",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 35.46622,
+"lon": -6.03196
+}
+],
+"hotels": [
+{
+"name": "Al Andalus Apartments",
+"alt": "",
+"addr": "",
+"kind": "فندق",
+"phone": "+212 6 43 40 73 27",
+"lat": 35.46264,
+"lon": -6.03856
+},
+{
+"name": "Al Khaima",
+"alt": "",
+"addr": "",
+"kind": "فندق",
+"phone": "+212 5 39 41 74 28",
+"lat": 35.47494,
+"lon": -6.02564
+},
+{
+"name": "Hotel Sahara",
+"alt": "",
+"addr": "rue de Tarfaya",
+"kind": "دار ضيافة/رياض",
+"phone": "",
+"lat": 35.46743,
+"lon": -6.03159
+},
+{
+"name": "Riad Asilah",
+"alt": "",
+"addr": "Rue Bab R'mel Antigua",
+"kind": "دار ضيافة/رياض",
+"phone": "",
+"lat": 35.46504,
+"lon": -6.03823
+},
+{
+"name": "Riad Aicha",
+"alt": "",
+"addr": "Rue M'Jimaa",
+"kind": "فندق",
+"phone": "",
+"lat": 35.46458,
+"lon": -6.03941
+},
+{
+"name": "Hotel Al Alba",
+"alt": "",
+"addr": "Lot. Nakhil",
+"kind": "فندق",
+"phone": "",
+"lat": 35.47097,
+"lon": -6.02836
+},
+{
+"name": "Dar al Andalous",
+"alt": "",
+"addr": "",
+"kind": "فندق",
+"phone": "",
+"lat": 35.46594,
+"lon": -6.03516
+},
+{
+"name": "Patio de la Luna",
+"alt": "",
+"addr": "",
+"kind": "فندق",
+"phone": "",
+"lat": 35.46648,
+"lon": -6.03564
+}
+],
+"pharmacies": [
+{
+"name": "Pharmacie L'Océan صيدلية المحيط",
+"alt": "Pharmacie L'océan",
+"addr": "Avenue Iman Al-Assili",
+"kind": "",
+"phone": "",
+"lat": 35.46653,
+"lon": -6.03575
+},
+{
+"name": "Pharmacie Ibn Toumert صيدلية ابن تومرت",
+"alt": "Pharmacie Ibn Toumert",
+"addr": "Avenue Mehdi Ben Toumart",
+"kind": "",
+"phone": "",
+"lat": 35.46306,
+"lon": -6.03336
+},
+{
+"name": "Pharmacie Bab Al Homar",
+"alt": "",
+"addr": "Avenue Hassan II شارع الحسن الثاني",
+"kind": "",
+"phone": "",
+"lat": 35.46472,
+"lon": -6.03777
+},
+{
+"name": "Pharmacie L'Hopital صيدلية المستشفى",
+"alt": "Pharmacie L'hopital",
+"addr": "Rue El Hansali",
+"kind": "",
+"phone": "",
+"lat": 35.46637,
+"lon": -6.02951
+},
+{
+"name": "Pharmacie Ain Al Hamra صيدلية عين الحمراء",
+"alt": "Pharmacie Ain Al Hamra",
+"addr": "Avenue Hassan II شارع الحسن الثاني",
+"kind": "",
+"phone": "",
+"lat": 35.4596,
+"lon": -6.03591
+},
+{
+"name": "Pharmacie Imam Malek صيدلية الإمام مالك",
+"alt": "Pharmacie Imam Malek",
+"addr": "Avenue Errachidia",
+"kind": "",
+"phone": "",
+"lat": 35.4579,
+"lon": -6.03639
+},
+{
+"name": "Loukili",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 35.46723,
+"lon": -6.03214
+},
+{
+"name": "Pharmacie Ibn Sina صيدلية ابن سينا",
+"alt": "Pharmacie Ibn Sina",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 35.46853,
+"lon": -6.03227
+}
+],
+"health": [
+{
+"name": "Hôpital Le Croissant Rouge d'Asilah",
+"alt": "",
+"addr": "Avenue Ibn Rochd شارع ابن رشد",
+"kind": "مستشفى",
+"phone": "",
+"lat": 35.46771,
+"lon": -6.03441
+},
+{
+"name": "Hôpital",
+"alt": "",
+"addr": "Avenue du 2 Mars",
+"kind": "مستشفى",
+"phone": "",
+"lat": 35.46477,
+"lon": -6.02694
+}
+]
+},
+"fes": {
+"sights": [
+{
+"name": "Musée Batha",
+"alt": "Batha Museum",
+"addr": "",
+"kind": "متحف",
+"phone": "",
+"lat": 34.06045,
+"lon": -4.98274
+},
+{
+"name": "المدرسة البوعنانية",
+"alt": "Médersa Bou Inania",
+"addr": "Rue Talâa Saghira",
+"kind": "",
+"phone": "",
+"lat": 34.06225,
+"lon": -4.98269
+},
+{
+"name": "باب السمارين",
+"alt": "Bab Semmarine",
+"addr": "",
+"kind": "معلمة",
+"phone": "",
+"lat": 34.05426,
+"lon": -4.98998
+},
+{
+"name": "القصر الملكي",
+"alt": "Palais Royal",
+"addr": "",
+"kind": "قصبة/قلعة",
+"phone": "",
+"lat": 34.05527,
+"lon": -4.99373
+},
+{
+"name": "زاوية مولاي عبد الله",
+"alt": "Moulay Abdallah Mausoleum",
+"addr": "",
+"kind": "معلمة",
+"phone": "",
+"lat": 34.05695,
+"lon": -4.9941
+},
+{
+"name": "باب_بوجلود",
+"alt": "Bab Boujloud",
+"addr": "",
+"kind": "باب تاريخي",
+"phone": "",
+"lat": 34.0617,
+"lon": -4.98402
+},
+{
+"name": "باب المحروق",
+"alt": "Bab Mahrouk",
+"addr": "",
+"kind": "باب تاريخي",
+"phone": "",
+"lat": 34.06249,
+"lon": -4.98609
+},
+{
+"name": "دار لكلاوي",
+"alt": "Palais el Glaoui",
+"addr": "",
+"kind": "قصبة/قلعة",
+"phone": "",
+"lat": 34.05905,
+"lon": -4.97708
+}
+],
+"hotels": [
+{
+"name": "Riad Layalina Fès",
+"alt": "",
+"addr": "Derb El Miter",
+"kind": "فندق",
+"phone": "+212 662 096433",
+"lat": 34.06509,
+"lon": -4.98128
+},
+{
+"name": "Riad TOYOUR",
+"alt": "riad TOYOUR",
+"addr": "Derb El Miter",
+"kind": "دار ضيافة/رياض 4★",
+"phone": "+212 5 35 63 86 17",
+"lat": 34.06495,
+"lon": -4.98171
+},
+{
+"name": "Les Merinides",
+"alt": "",
+"addr": "",
+"kind": "فندق 5★",
+"phone": "+212 5 35 64 52 26",
+"lat": 34.06959,
+"lon": -4.98158
+},
+{
+"name": "Hôtel Mounia",
+"alt": "",
+"addr": "Bd Zerktouni",
+"kind": "فندق",
+"phone": "212(0) 55.62.48.38",
+"lat": 34.03631,
+"lon": -4.99678
+},
+{
+"name": "Menzeh Zalagh",
+"alt": "",
+"addr": "Rue Mohammed Diouri, , Maroc",
+"kind": "فندق 3★",
+"phone": "+212 5 35 93 22 34",
+"lat": 34.04171,
+"lon": -4.99468
+},
+{
+"name": "Hôtel Fès Inn & SPA",
+"alt": "",
+"addr": "Rue Boujdour",
+"kind": "فندق",
+"phone": "+212 5 35 64 00 89",
+"lat": 34.02754,
+"lon": -4.98918
+},
+{
+"name": "Riad Fes Ziyat",
+"alt": "",
+"addr": "derb sornas",
+"kind": "فندق",
+"phone": "+212 6 44 33 57 94",
+"lat": 34.058,
+"lon": -4.97824
+},
+{
+"name": "Riad Dar Cordoba",
+"alt": "",
+"addr": "Derb El Guebbas",
+"kind": "فندق",
+"phone": "+2120808503624",
+"lat": 34.05984,
+"lon": -4.98004
+}
+],
+"restaurants": [
+{
+"name": "Restaurant Los Pescadores",
+"alt": "",
+"addr": "Avenue Saint Louis",
+"kind": "",
+"phone": "+212 5 35 64 23 55",
+"lat": 34.03076,
+"lon": -4.99887
+},
+{
+"name": "MB Restaurant Lounge",
+"alt": "",
+"addr": "Rue Ahmed Chaouki",
+"kind": "",
+"phone": "+212 5 35 62 27 27",
+"lat": 34.03204,
+"lon": -5.00443
+},
+{
+"name": "Cinema cafe",
+"alt": "",
+"addr": "Rue Sidi El Khiyat",
+"kind": "",
+"phone": "+212 5 35 63 83 95",
+"lat": 34.06011,
+"lon": -4.98131
+},
+{
+"name": "Riad Les Oudayas",
+"alt": "",
+"addr": "Rue el-Hamia",
+"kind": "",
+"phone": "+212 535636303",
+"lat": 34.05984,
+"lon": -4.97818
+},
+{
+"name": "Café Clock",
+"alt": "",
+"addr": "Derb Magana",
+"kind": "",
+"phone": "+212 5 35 63 78 55",
+"lat": 34.06234,
+"lon": -4.98331
+},
+{
+"name": "Le Peroke Cafe Restaurant",
+"alt": "Le Peroke Cafe",
+"addr": "derb Agoual sefli Rue Talâa Saghira",
+"kind": "",
+"phone": "+212 6 49 27 73 63",
+"lat": 34.06173,
+"lon": -4.98104
+},
+{
+"name": "Sweet Time",
+"alt": "",
+"addr": "Route Aïn Chkef طريق عين شقف",
+"kind": "",
+"phone": "+212 6 93 54 45 56",
+"lat": 34.00169,
+"lon": -5.01273
+},
+{
+"name": "The Ruined Garden",
+"alt": "",
+"addr": "Derb Idrissi",
+"kind": "",
+"phone": "+212 6 49 19 14 10",
+"lat": 34.0621,
+"lon": -4.97746
+}
+],
+"pharmacies": [
+{
+"name": "Pharmacie Sebti صيدلية السبتي",
+"alt": "",
+"addr": "rue Benzakour Pres Clinique ryad",
+"kind": "",
+"phone": "+212 5 35 64 06 66",
+"lat": 34.03237,
+"lon": -5.0004
+},
+{
+"name": "Pharmacie Ville Nouvelle صيدلية المدينة الجديدة",
+"alt": "",
+"addr": "Avenue des Forces Armées Royales شارع ال",
+"kind": "",
+"phone": "+212 5 35 64 19 66",
+"lat": 34.03431,
+"lon": -4.998
+},
+{
+"name": "Pharmacie Saiss صيدلية سايس",
+"alt": "",
+"addr": "14 RUE 1 BLOC PAM BENSOUDA",
+"kind": "",
+"phone": "+212 5 35 65 52 13",
+"lat": 34.03268,
+"lon": -4.997
+},
+{
+"name": "Pharmacie Mekouar صيدلية مكوار",
+"alt": "",
+"addr": "Avenue Roi Houssaine Route d ' Immouzzer",
+"kind": "",
+"phone": "+212 5 35 64 01 72",
+"lat": 34.03096,
+"lon": -4.99815
+},
+{
+"name": "Pharmacie Moulay Slimane صيدلية مولاي سليمان",
+"alt": "",
+"addr": "RUE SAIN LOUIS RTE AIN CHKAEF",
+"kind": "",
+"phone": "+212 5 35 65 76 08",
+"lat": 34.02939,
+"lon": -5.00057
+},
+{
+"name": "Pharmacie Centrale الصيدلية المركزية",
+"alt": "",
+"addr": "Boulevard Mohamed V",
+"kind": "",
+"phone": "+212 5 35 62 25 04",
+"lat": 34.03676,
+"lon": -4.99785
+},
+{
+"name": "Pharmacie El Fath صيدلية الفتح",
+"alt": "",
+"addr": "Avenue Mohamed Es Slaoui",
+"kind": "",
+"phone": "+212 5 35 62 30 89",
+"lat": 34.03744,
+"lon": -5.00038
+},
+{
+"name": "Pharmacie Jnane Fès صيدلية جنان فاس",
+"alt": "",
+"addr": "rue Akhtal ibn battouta",
+"kind": "",
+"phone": "+212 5 35 65 39 50",
+"lat": 34.03048,
+"lon": -5.00513
+}
+],
+"health": [
+{
+"name": "Clinique RAIS",
+"alt": "",
+"addr": "Avenue Allal Ben Abdallah",
+"kind": "مستشفى",
+"phone": "+212 5 35 62 11 08",
+"lat": 34.03352,
+"lon": -5.00621
+},
+{
+"name": "Cabinet de Rheumatologie",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "+212 5 35 62 50 99",
+"lat": 34.03699,
+"lon": -5.00193
+},
+{
+"name": "Croissant rouge marocain",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "+212 5 35 62 40 42",
+"lat": 34.03822,
+"lon": -5.00061
+},
+{
+"name": "Centre de radiologie Benchekroun CRDIB",
+"alt": "",
+"addr": "Rue Al Hoceima زنقة الحسيمة",
+"kind": "مستشفى",
+"phone": "",
+"lat": 34.02719,
+"lon": -4.99442
+},
+{
+"name": "Centre de Radiologie Benchekroun - CRDIB",
+"alt": "",
+"addr": "Rue Al Hoceima زنقة الحسيمة",
+"kind": "مستشفى",
+"phone": "",
+"lat": 34.02719,
+"lon": -4.99435
+},
+{
+"name": "مستشفى الغساني",
+"alt": "Ghassani Hospital",
+"addr": "طريق مستشفى الغساني",
+"kind": "مستشفى",
+"phone": "",
+"lat": 34.04467,
+"lon": -4.98503
+},
+{
+"name": "Hôpital Omar Drissi",
+"alt": "Omar Drissi Hospital",
+"addr": "Av Allal El Fassi Avenue de La Liberte, ",
+"kind": "مستشفى",
+"phone": "",
+"lat": 34.05738,
+"lon": -4.98142
+},
+{
+"name": "مستشفى ابن البتطار",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 34.04257,
+"lon": -4.98477
+}
+]
+},
+"meknes": {
+"restaurants": [
+{
+"name": "Cornette Palace",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "+212 535526015",
+"lat": 33.90527,
+"lon": -5.55218
+},
+{
+"name": "L'as d Lys",
+"alt": "",
+"addr": "Rue de Ghana",
+"kind": "",
+"phone": "+212 535401064",
+"lat": 33.89919,
+"lon": -5.55023
+},
+{
+"name": "Traiteur and Restaurant Milano",
+"alt": "",
+"addr": "Avenue Hassan II شارع الحسن الثاني",
+"kind": "",
+"phone": "+212 6 61 16 56 55",
+"lat": 33.8993,
+"lon": -5.55132
+},
+{
+"name": "مشواة دادة",
+"alt": "DADA MICHWAT",
+"addr": "Avenue Mohammed V شارع محمد الخامس",
+"kind": "",
+"phone": "+212 6 11 06 26 07",
+"lat": 33.90026,
+"lon": -5.54676
+},
+{
+"name": "Dar Nia",
+"alt": "Oumnia",
+"addr": "derb Aïn-el-Fouki, 8",
+"kind": "",
+"phone": "+212 5 35 53 39 38",
+"lat": 33.89368,
+"lon": -5.55925
+},
+{
+"name": "Le Riad",
+"alt": "",
+"addr": "Ksar Chaacha",
+"kind": "",
+"phone": "+212 5 35 53 05 42",
+"lat": 33.89296,
+"lon": -5.56017
+},
+{
+"name": "Restaurant Baraka",
+"alt": "",
+"addr": "rue My Abdellah ben Ahmed",
+"kind": "",
+"phone": "+212 6 62 18 74 41",
+"lat": 33.89599,
+"lon": -5.56521
+},
+{
+"name": "Restaurant Aisha",
+"alt": "",
+"addr": "Derb Lachkar Kbabine",
+"kind": "",
+"phone": "+212 535530925",
+"lat": 33.89658,
+"lon": -5.56571
+}
+],
+"sights": [
+{
+"name": "ضريح مولاي إسماعيل",
+"alt": "Mausolée de Moulay Ismaïl",
+"addr": "",
+"kind": "متحف",
+"phone": "",
+"lat": 33.89106,
+"lon": -5.56271
+},
+{
+"name": "باب المنصور لعلج",
+"alt": "Bab Mansour",
+"addr": "",
+"kind": "باب تاريخي",
+"phone": "",
+"lat": 33.89258,
+"lon": -5.56464
+},
+{
+"name": "Dar El-Makhzen",
+"alt": "",
+"addr": "",
+"kind": "معلمة",
+"phone": "",
+"lat": 33.8873,
+"lon": -5.55401
+},
+{
+"name": "باب سراغ",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 33.88644,
+"lon": -5.55326
+},
+{
+"name": "Bab Bouamair باب بوعمير",
+"alt": "",
+"addr": "",
+"kind": "باب تاريخي",
+"phone": "",
+"lat": 33.89416,
+"lon": -5.55771
+},
+{
+"name": "باب بوعمير",
+"alt": "Bab bouamair",
+"addr": "",
+"kind": "معلمة",
+"phone": "",
+"lat": 33.89415,
+"lon": -5.55772
+},
+{
+"name": "Palais Royal القصر الملكي",
+"alt": "",
+"addr": "",
+"kind": "قصبة/قلعة",
+"phone": "",
+"lat": 33.88665,
+"lon": -5.55454
+},
+{
+"name": "Bab Saragh",
+"alt": "",
+"addr": "",
+"kind": "باب تاريخي",
+"phone": "",
+"lat": 33.88604,
+"lon": -5.55366
+}
+],
+"hotels": [
+{
+"name": "Belle Vue",
+"alt": "",
+"addr": "Boulevard des F.A.R شارع الجيش الملكي",
+"kind": "فندق 3★",
+"phone": "+212 5 35 51 26 95",
+"lat": 33.89515,
+"lon": -5.54883
+},
+{
+"name": "Hotel Rif",
+"alt": "",
+"addr": "Zenkat Accra",
+"kind": "فندق",
+"phone": "+212 (0)35 52 25 91/94",
+"lat": 33.89837,
+"lon": -5.55074
+},
+{
+"name": "Riad Amazigh",
+"alt": "",
+"addr": "",
+"kind": "دار ضيافة/رياض",
+"phone": "+212 6 14 20 38 91",
+"lat": 33.89623,
+"lon": -5.56582
+},
+{
+"name": "Riad Bahia",
+"alt": "Ryad Bahia",
+"addr": "",
+"kind": "دار ضيافة/رياض",
+"phone": "+212 535554541",
+"lat": 33.8943,
+"lon": -5.56623
+},
+{
+"name": "Malta",
+"alt": "",
+"addr": "Rue Cherif Al Idrissi",
+"kind": "فندق",
+"phone": "+212 55515020",
+"lat": 33.90048,
+"lon": -5.5501
+},
+{
+"name": "Riad Imperial Atlas",
+"alt": "",
+"addr": "Derb Deqqaqi Rouamzine Lahboul",
+"kind": "دار ضيافة/رياض",
+"phone": "+44 7767007429",
+"lat": 33.89462,
+"lon": -5.55919
+},
+{
+"name": "Riad Benchekroun",
+"alt": "",
+"addr": "Derb Makka, Tiberbarin",
+"kind": "دار ضيافة/رياض",
+"phone": "+212 5355 35406",
+"lat": 33.89455,
+"lon": -5.56624
+},
+{
+"name": "Hotel Swani",
+"alt": "",
+"addr": "Rue 1",
+"kind": "فندق",
+"phone": "",
+"lat": 33.90486,
+"lon": -5.53178
+}
+],
+"pharmacies": [
+{
+"name": "Pharmacie Bounoua صيدلية بونوا",
+"alt": "",
+"addr": "Avenue Bir Anzarene شارع بئر أنزران",
+"kind": "",
+"phone": "+212 5 35 60 47 74",
+"lat": 33.89232,
+"lon": -5.54777
+},
+{
+"name": "Pharmacie de la Santé صيدلية الصحة",
+"alt": "",
+"addr": "Avenue Allal Ben Abdellah شارع علال بن ع",
+"kind": "",
+"phone": "+212 5 35 65 67 23",
+"lat": 33.89669,
+"lon": -5.54567
+},
+{
+"name": "Pharmacie de l'Université صيدلية الجامعة",
+"alt": "",
+"addr": "79 BIS HAY CHOUHADAE SIDI BRAHIM",
+"kind": "",
+"phone": "+212 5 35 73 25 59",
+"lat": 33.86877,
+"lon": -5.54903
+},
+{
+"name": "صيدلية رابحة",
+"alt": "Pharmacie Rabha",
+"addr": "",
+"kind": "",
+"phone": "+212 5 35 46 77 98",
+"lat": 33.85928,
+"lon": -5.55203
+},
+{
+"name": "Pharmacie Al Anouar صيدلية الأنوار",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "+212 5 35 64 90 77",
+"lat": 33.86051,
+"lon": -5.53467
+},
+{
+"name": "Pharmacie Mabrouka صيدلية مبروكة",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "+212 5 35 70 03 77",
+"lat": 33.85466,
+"lon": -5.54221
+},
+{
+"name": "Pharmacie Avenue des FAR صيدلية شارع الجيش الملكي",
+"alt": "",
+"addr": "Boulevard des F.A.R شارع الجيش الملكي",
+"kind": "",
+"phone": "",
+"lat": 33.89467,
+"lon": -5.54998
+},
+{
+"name": "Pharmacie la Rosée صيدلية الندى",
+"alt": "",
+"addr": "Zenkat Abou Ali Ben Rahhal",
+"kind": "",
+"phone": "",
+"lat": 33.89486,
+"lon": -5.54359
+}
+],
+"health": [
+{
+"name": "طبيب النساء و التوليد",
+"alt": "Gynécologue Obstétricien",
+"addr": "Riad Azzaytoune B",
+"kind": "مستشفى",
+"phone": "+212 5 35 46 82 82",
+"lat": 33.85894,
+"lon": -5.57175
+},
+{
+"name": "Hospital moulay Ismail",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 33.89377,
+"lon": -5.54634
+},
+{
+"name": "Clinic El Menzah",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 33.90032,
+"lon": -5.55434
+},
+{
+"name": "Mohammed V",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 33.90386,
+"lon": -5.54037
+},
+{
+"name": "مستشفى رياض القسطاني",
+"alt": "Riyadh Al Qastani Hospital",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 33.89744,
+"lon": -5.56409
+},
+{
+"name": "Hôpital Militaire Moulay Ismail",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 33.88884,
+"lon": -5.52324
+},
+{
+"name": "مركز طب الادمان Centre d'Addictologie, Meknès",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 33.89436,
+"lon": -5.57665
+},
+{
+"name": "مستشفى سيدي سعيد",
+"alt": "hôpital Sidi Said",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 33.89328,
+"lon": -5.57792
+}
+]
+},
+"rabat": {
+"hotels": [
+{
+"name": "ONOMO Hôtel Rabat Médina",
+"alt": "",
+"addr": "Rue Gandhi زنقة غاندي",
+"kind": "فندق",
+"phone": "+212 5 37 70 30 74",
+"lat": 34.02005,
+"lon": -6.83471
+},
+{
+"name": "Hôtel Balima",
+"alt": "",
+"addr": "Avenue Mohamed V",
+"kind": "فندق",
+"phone": "+212 5 37 70 79 67",
+"lat": 34.01821,
+"lon": -6.83524
+},
+{
+"name": "Le Pietri",
+"alt": "",
+"addr": "Rue Tobrouk زنقة طبرق",
+"kind": "فندق",
+"phone": "+212 537 707820",
+"lat": 34.01624,
+"lon": -6.83221
+},
+{
+"name": "Hôtel Rihab",
+"alt": "",
+"addr": "Avenue Moulay Ismail شارع مولاي اسماعيل",
+"kind": "فندق",
+"phone": "+212 5 37 70 62 70",
+"lat": 34.02069,
+"lon": -6.82719
+},
+{
+"name": "Riad Kalaa",
+"alt": "",
+"addr": "",
+"kind": "فندق",
+"phone": "+212 6 61 15 56 58",
+"lat": 34.0279,
+"lon": -6.83747
+},
+{
+"name": "Hôtel Gaulois",
+"alt": "",
+"addr": "",
+"kind": "فندق",
+"phone": "+2125377223022",
+"lat": 34.021,
+"lon": -6.8378
+},
+{
+"name": "Riad L'Alcazar",
+"alt": "",
+"addr": "Impasse Benabdellah",
+"kind": "فندق 5★",
+"phone": "+212 6 61 58 27 57",
+"lat": 34.02715,
+"lon": -6.84048
+},
+{
+"name": "Riad Dar Dar",
+"alt": "",
+"addr": "Rue Sidi Kacem",
+"kind": "دار ضيافة/رياض",
+"phone": "",
+"lat": 34.02631,
+"lon": -6.83675
+}
+],
+"pharmacies": [
+{
+"name": "Pharmacie Ibn El Haytam صيدلية ابن الهيثم",
+"alt": "Pharmacie Ibn El Haytam",
+"addr": "Avenue Al Mouqaouama شارع المقاومة",
+"kind": "",
+"phone": "+212 5 37 73 46 03",
+"lat": 34.017,
+"lon": -6.85319
+},
+{
+"name": "Pharmacie des Cliniques صيدلية المصحات",
+"alt": "",
+"addr": "Rue Ouazzane زنقة وزان",
+"kind": "",
+"phone": "+212 537 20 33 64",
+"lat": 34.02103,
+"lon": -6.8214
+},
+{
+"name": "Pharmacie 16 Novembre",
+"alt": "",
+"addr": "rue du 16 novembre",
+"kind": "",
+"phone": "+212 5 37 67 56 69",
+"lat": 33.99115,
+"lon": -6.84898
+},
+{
+"name": "Pharmacie El Irfane صيدلية العرفان",
+"alt": "",
+"addr": "شارع علال الفاسي",
+"kind": "",
+"phone": "+212 537686317",
+"lat": 33.98177,
+"lon": -6.86452
+},
+{
+"name": "Pharmacie de Rabat",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "+212 5 37 70 74 68",
+"lat": 34.01843,
+"lon": -6.84578
+},
+{
+"name": "La grande Pharmacie de Salé",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "+212 5 37 78 00 12",
+"lat": 34.03565,
+"lon": -6.8239
+},
+{
+"name": "Pharmacie Ryad Sale",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "+212 5 37 87 97 65",
+"lat": 34.03578,
+"lon": -6.82092
+},
+{
+"name": "Pharmacie Fennich",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "+212 5 37 88 39 32",
+"lat": 34.04125,
+"lon": -6.82832
+}
+],
+"restaurants": [
+{
+"name": "Ty Potes",
+"alt": "",
+"addr": "Rue Ghafsa",
+"kind": "",
+"phone": "+212 5 37 70 79 65",
+"lat": 34.0172,
+"lon": -6.83188
+},
+{
+"name": "mitsuki sushi",
+"alt": "",
+"addr": "Avenue Omar Ibn Al Khattab",
+"kind": "",
+"phone": "+212 6 62 16 21 07",
+"lat": 34.00319,
+"lon": -6.84531
+},
+{
+"name": "la rambla",
+"alt": "",
+"addr": "Avenue Mohammed VI شارع محمد السادس",
+"kind": "",
+"phone": "+212 6 00 12 39 65",
+"lat": 33.98409,
+"lon": -6.82856
+},
+{
+"name": "MAYA-Restaurant lounge",
+"alt": "",
+"addr": "Avenue Mohammed VI شارع محمد السادس",
+"kind": "",
+"phone": "+212 6 68 06 41 10",
+"lat": 33.98335,
+"lon": -6.82874
+},
+{
+"name": "Hoya Bella Café",
+"alt": "",
+"addr": "Avenue Mustapha Assayeh شارع مصطفى الساي",
+"kind": "",
+"phone": "+212 6 63 28 34 00",
+"lat": 33.99518,
+"lon": -6.8796
+},
+{
+"name": "La Ola",
+"alt": "",
+"addr": "Rue du Rif",
+"kind": "",
+"phone": "+212 6 37 37 25 75",
+"lat": 33.97467,
+"lon": -6.82936
+},
+{
+"name": "MOOJOOD (موجود)",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "+212 5 37 29 79 40",
+"lat": 34.00082,
+"lon": -6.85646
+},
+{
+"name": "Clay Oven",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "+212 8 08 51 38 67",
+"lat": 33.96172,
+"lon": -6.86471
+}
+],
+"sights": [
+{
+"name": "متحف محمد السادس للفن الحديث والمعاصر",
+"alt": "Musée Mohammed VI d'art moderne et conte",
+"addr": "Avenue Moulay Al Hassan شارع مولاي الحسن",
+"kind": "متحف",
+"phone": "",
+"lat": 34.01523,
+"lon": -6.83288
+},
+{
+"name": "برج الدموع",
+"alt": "Bastion des Larmes",
+"addr": "Avenue Abdelkader Al Harrati",
+"kind": "حصن",
+"phone": "",
+"lat": 34.04244,
+"lon": -6.83242
+},
+{
+"name": "باب الحد",
+"alt": "Bab El Had",
+"addr": "",
+"kind": "باب تاريخي",
+"phone": "",
+"lat": 34.02194,
+"lon": -6.84039
+},
+{
+"name": "Bab Rouah",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 34.01281,
+"lon": -6.83757
+},
+{
+"name": "Musée national de la photographie",
+"alt": "",
+"addr": "",
+"kind": "متحف",
+"phone": "",
+"lat": 34.02494,
+"lon": -6.85103
+},
+{
+"name": "Bab Soufara",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 34.01328,
+"lon": -6.83522
+},
+{
+"name": "متحف الأوداية",
+"alt": "Musée des Oudayas",
+"addr": "",
+"kind": "متحف",
+"phone": "",
+"lat": 34.03049,
+"lon": -6.8357
+},
+{
+"name": "صومعة حسان",
+"alt": "Tour Hassan",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 34.02414,
+"lon": -6.82279
+}
+],
+"health": [
+{
+"name": "Hopital Ibn Sina /CHU Ibn SIna",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 33.9827,
+"lon": -6.8522
+},
+{
+"name": "مستشفي الشيخ زايد بالرباط",
+"alt": "Hôpital Cheikh Zaid",
+"addr": "Avenue Allal Fassi شارع علال الفاسي",
+"kind": "مستشفى",
+"phone": "+212 5 37 68 38 48",
+"lat": 33.97748,
+"lon": -6.8697
+},
+{
+"name": "Clinique Agdal",
+"alt": "",
+"addr": "Avenue Ibn Sina",
+"kind": "مستشفى",
+"phone": "",
+"lat": 33.99565,
+"lon": -6.85101
+},
+{
+"name": "Cabinet Docteur Amar - Généraliste",
+"alt": "",
+"addr": "Avenue Al Salwa",
+"kind": "مستشفى",
+"phone": "",
+"lat": 34.04598,
+"lon": -6.79982
+},
+{
+"name": "المعهد الوطني للانكلوجيا سيدي محمد بن عبد الله",
+"alt": "Institut National d'Oncologie Sidi Moham",
+"addr": "شارع علال الفاسي",
+"kind": "مستشفى",
+"phone": "",
+"lat": 33.97233,
+"lon": -6.87318
+},
+{
+"name": "Clinique Belvedere Centre De Cardiologie",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 34.01074,
+"lon": -6.84161
+},
+{
+"name": "La Capitale",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 34.01678,
+"lon": -6.82822
+},
+{
+"name": "Clinique Benjelloum",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 34.01517,
+"lon": -6.8239
+}
+]
+},
+"casablanca": {
+"restaurants": [
+{
+"name": "Rick's Cafe",
+"alt": "",
+"addr": "Boulevard Sour Jdid",
+"kind": "",
+"phone": "+212 522 27 42 07",
+"lat": 33.605,
+"lon": -7.62041
+},
+{
+"name": "Restaurant Etoile Centrale",
+"alt": "",
+"addr": "Rue Allal Ben Abdellah",
+"kind": "",
+"phone": "+212 5 27 01 86 25",
+"lat": 33.59533,
+"lon": -7.61211
+},
+{
+"name": "Meson Asador",
+"alt": "",
+"addr": "Rue Al Woroud",
+"kind": "",
+"phone": "+212 5 22 26 18 18",
+"lat": 33.58475,
+"lon": -7.62102
+},
+{
+"name": "Fayrouz",
+"alt": "",
+"addr": "Boulevard Ziraoui",
+"kind": "",
+"phone": "+212 5 22 20 03 29",
+"lat": 33.59429,
+"lon": -7.63408
+},
+{
+"name": "CTR CHICKEN",
+"alt": "",
+"addr": "Boulevard d'Anfa",
+"kind": "",
+"phone": "0665620779",
+"lat": 33.59186,
+"lon": -7.63452
+},
+{
+"name": "Happy Rolls",
+"alt": "",
+"addr": "Boulevard Ziraoui",
+"kind": "",
+"phone": "+212 6 93 73 18 66",
+"lat": 33.59389,
+"lon": -7.63485
+},
+{
+"name": "La Grande Brasserie",
+"alt": "",
+"addr": "Rue Normandie زنقة نورماندي",
+"kind": "",
+"phone": "+212 5 22 39 72 27",
+"lat": 33.58717,
+"lon": -7.63954
+},
+{
+"name": "Luigi",
+"alt": "",
+"addr": "Rue Ibnou Yaala Al Ifrani زنقة ابن يعلى ",
+"kind": "",
+"phone": "+212 5 22 39 02 71",
+"lat": 33.58824,
+"lon": -7.63985
+}
+],
+"hotels": [
+{
+"name": "Hyatt Regency Casablanca",
+"alt": "",
+"addr": "Place des Nations Unies ساحة الأمم المتح",
+"kind": "فندق 5★",
+"phone": "+212 522431234",
+"lat": 33.59609,
+"lon": -7.61883
+},
+{
+"name": "DoubleTree by Hilton Casablanca City Centre",
+"alt": "",
+"addr": "Avenue Pasteur شارع باستور",
+"kind": "فندق 5★",
+"phone": "+212 5 22 41 72 72",
+"lat": 33.59572,
+"lon": -7.60014
+},
+{
+"name": "ديوان الدار البيضاء",
+"alt": "Diwan Casablanca",
+"addr": "Boulevard Hassan Seghir شارع حسن الصغير",
+"kind": "فندق 4★",
+"phone": "+212 5 22 44 65 14",
+"lat": 33.59603,
+"lon": -7.60963
+},
+{
+"name": "Radisson Hotel Casablanca Gauthier La Citadelle",
+"alt": "",
+"addr": "Angle Boulevard Brahim Roudani & Rue Abo",
+"kind": "فندق 4★",
+"phone": "+212 5 20 78 10 00",
+"lat": 33.58794,
+"lon": -7.62777
+},
+{
+"name": "Le Casablanca",
+"alt": "",
+"addr": "Avenue Moulay Rachid شارع مولاي رشيد",
+"kind": "فندق 5★",
+"phone": "+212 5 22 64 97 97",
+"lat": 33.58866,
+"lon": -7.64777
+},
+{
+"name": "Pestana",
+"alt": "",
+"addr": "Boulevard de la Corniche شارع الكورنيش",
+"kind": "فندق 4★",
+"phone": "+212 5 22 79 57 00",
+"lat": 33.59779,
+"lon": -7.66664
+},
+{
+"name": "Marly Boutique Hotel",
+"alt": "",
+"addr": "",
+"kind": "فندق 5★",
+"phone": "+212 5 22 04 21 21",
+"lat": 33.58739,
+"lon": -7.6405
+},
+{
+"name": "Gray Boutique Hotel Casablanca",
+"alt": "",
+"addr": "",
+"kind": "فندق 5★",
+"phone": "+212 5 22 42 78 00",
+"lat": 33.5932,
+"lon": -7.641
+}
+],
+"sights": [
+{
+"name": "متحف التراث اليهودي المغربي",
+"alt": "Musée du Judaïsme marocain",
+"addr": "Rue du Chasseur Jules Gros",
+"kind": "متحف",
+"phone": "+212 5 22 99 49 40",
+"lat": 33.55226,
+"lon": -7.63898
+},
+{
+"name": "ساحة الأمم المتحدة",
+"alt": "Place des Nations Unies",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 33.595,
+"lon": -7.61866
+},
+{
+"name": "Twin Center",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 33.58658,
+"lon": -7.63229
+},
+{
+"name": "مسجد الحسن الثاني",
+"alt": "Mosquée Hassan II",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 33.60823,
+"lon": -7.6324
+},
+{
+"name": "Gare CTM Casablanca - principale",
+"alt": "Casablanca FAR",
+"addr": "Rue Leon l'Africain",
+"kind": "",
+"phone": "+212 80 0090030",
+"lat": 33.59625,
+"lon": -7.61118
+},
+{
+"name": "Kissariat Casa 1",
+"alt": "",
+"addr": "Boulevard de la Résistance",
+"kind": "",
+"phone": "",
+"lat": 33.58556,
+"lon": -7.6069
+},
+{
+"name": "سوق بنجدية",
+"alt": "",
+"addr": "Boulevard d'Alsace",
+"kind": "",
+"phone": "",
+"lat": 33.58568,
+"lon": -7.61072
+},
+{
+"name": "Caesarea 15 Ramadan",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 33.58769,
+"lon": -7.60919
+}
+],
+"pharmacies": [
+{
+"name": "صيدلية لاجيروند",
+"alt": "Pharmacie de la Gironde",
+"addr": "rond point boulevard la gironde et rue i",
+"kind": "",
+"phone": "+212 5 22 30 06 19",
+"lat": 33.58384,
+"lon": -7.59954
+},
+{
+"name": "Para & Pharmacie Merieux صيدلية ميريو",
+"alt": "Para & Pharmacie Merieux",
+"addr": "Boulevard Abdelmoumen شارع عبد المومن",
+"kind": "",
+"phone": "+212 5 22 86 05 70",
+"lat": 33.56731,
+"lon": -7.62601
+},
+{
+"name": "Pharmacie Hyper",
+"alt": "",
+"addr": "Rue Ali Abderrazzak زنقة علي عبد الرزاق",
+"kind": "",
+"phone": "+212 5 22 23 24 02",
+"lat": 33.58588,
+"lon": -7.64544
+},
+{
+"name": "صيدلية حي النصر 2",
+"alt": "pharmacie hay ennacer 2",
+"addr": "9",
+"kind": "",
+"phone": "+212 5 22 38 97 30",
+"lat": 33.53411,
+"lon": -7.55707
+},
+{
+"name": "Pharmacie du Soleil",
+"alt": "",
+"addr": "Rue Magellan",
+"kind": "",
+"phone": "",
+"lat": 33.59037,
+"lon": -7.60407
+},
+{
+"name": "Grand Pharmacie Du Maroc",
+"alt": "",
+"addr": "Rue Ahmed Faris",
+"kind": "",
+"phone": "",
+"lat": 33.59283,
+"lon": -7.60704
+},
+{
+"name": "Pharmacie du Mechouar",
+"alt": "",
+"addr": "Rue d'Arcachon",
+"kind": "",
+"phone": "",
+"lat": 33.58584,
+"lon": -7.6043
+},
+{
+"name": "Pharmacie du Centre",
+"alt": "",
+"addr": "Boulevard Mohamed V",
+"kind": "",
+"phone": "",
+"lat": 33.59344,
+"lon": -7.60038
+}
+],
+"health": [
+{
+"name": "Groupe Akdital",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "05 22 23 14 14",
+"lat": 33.56068,
+"lon": -7.62933
+},
+{
+"name": "ATLANTIC CLINIC CASABLANCA",
+"alt": "",
+"addr": "Boulevard Bahmad",
+"kind": "مستشفى",
+"phone": "",
+"lat": 33.59129,
+"lon": -7.59035
+},
+{
+"name": "Kiné oum & co",
+"alt": "",
+"addr": "Rue 18 زنقة",
+"kind": "مستشفى",
+"phone": "+212 6 73 24 03 66",
+"lat": 33.54031,
+"lon": -7.55099
+},
+{
+"name": "المركز الإستشفائي الجامعي إبن رشد",
+"alt": "Centre Hospitalier Universitaire Ibn Roc",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 33.57891,
+"lon": -7.62155
+},
+{
+"name": "Polyclinique CNSS Ziraoui",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "+212 5 22 20 38 61",
+"lat": 33.59435,
+"lon": -7.63563
+},
+{
+"name": "مصحة الأمراء",
+"alt": "Clinique les princes",
+"addr": "Rue Allal Al Fassi",
+"kind": "مستشفى",
+"phone": "",
+"lat": 33.58786,
+"lon": -7.61957
+},
+{
+"name": "مستشفى مولاي يوسف",
+"alt": "Hôpital Moulay Youssef",
+"addr": "Boulevard Moulay Youssef شارع مولاي يوسف",
+"kind": "مستشفى",
+"phone": "",
+"lat": 33.60269,
+"lon": -7.63233
+},
+{
+"name": "Clinique Socrate",
+"alt": "",
+"addr": "Rue Ibnou Majat",
+"kind": "مستشفى",
+"phone": "",
+"lat": 33.57881,
+"lon": -7.6472
+}
+]
+},
+"eljadida": {
+"hotels": [
+{
+"name": "Burn out",
+"alt": "",
+"addr": "Rue De Sousse",
+"kind": "دار ضيافة/رياض",
+"phone": "+212 5 23 34 22 46",
+"lat": 33.2539,
+"lon": -8.51275
+},
+{
+"name": "Dar Ettaki Workation Riad Cité Portugaise Mazagan",
+"alt": "",
+"addr": "Rue Abraham Znaty",
+"kind": "دار ضيافة/رياض",
+"phone": "",
+"lat": 33.25707,
+"lon": -8.50206
+},
+{
+"name": "Hôtel La Place",
+"alt": "",
+"addr": "Avenue Ibn Khaldoun",
+"kind": "فندق",
+"phone": "",
+"lat": 33.25134,
+"lon": -8.50354
+},
+{
+"name": "Maison D'Hôtes Cité Portugaise",
+"alt": "",
+"addr": "Rue 8",
+"kind": "فندق",
+"phone": "",
+"lat": 33.25613,
+"lon": -8.50201
+},
+{
+"name": "Golden House",
+"alt": "",
+"addr": "Derb Lhajjar",
+"kind": "فندق",
+"phone": "",
+"lat": 33.25625,
+"lon": -8.50464
+},
+{
+"name": "Riad Soleil D'Orient",
+"alt": "",
+"addr": "Derb Al Hajjar",
+"kind": "دار ضيافة/رياض",
+"phone": "",
+"lat": 33.25676,
+"lon": -8.50928
+},
+{
+"name": "Villa Amira",
+"alt": "",
+"addr": "",
+"kind": "فندق",
+"phone": "",
+"lat": 33.23331,
+"lon": -8.50003
+},
+{
+"name": "Hotel Yahya",
+"alt": "",
+"addr": "",
+"kind": "فندق",
+"phone": "",
+"lat": 33.24253,
+"lon": -8.49649
+}
+],
+"restaurants": [
+{
+"name": "Le Figuig",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "+212 8 08 57 72 91",
+"lat": 33.24843,
+"lon": -8.50045
+},
+{
+"name": "Cafe Pizzeria Cavalca",
+"alt": "",
+"addr": "Avenue Mohammed VI",
+"kind": "",
+"phone": "",
+"lat": 33.24489,
+"lon": -8.49525
+},
+{
+"name": "Espace Palmiers",
+"alt": "",
+"addr": "Avenue Mohammed V",
+"kind": "",
+"phone": "",
+"lat": 33.24827,
+"lon": -8.50081
+},
+{
+"name": "Wharsapp Pool",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 33.22829,
+"lon": -8.50541
+},
+{
+"name": "MM Factory",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 33.22546,
+"lon": -8.50145
+},
+{
+"name": "Resto House",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 33.22478,
+"lon": -8.50193
+},
+{
+"name": "Maison Z",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 33.22472,
+"lon": -8.4985
+},
+{
+"name": "Samurai",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 33.23776,
+"lon": -8.49541
+}
+],
+"sights": [
+{
+"name": "Palais du Gouverneur",
+"alt": "",
+"addr": "",
+"kind": "قصبة/قلعة",
+"phone": "",
+"lat": 33.24791,
+"lon": -8.50482
+},
+{
+"name": "Musée de la Résistance",
+"alt": "",
+"addr": "",
+"kind": "متحف",
+"phone": "",
+"lat": 33.25158,
+"lon": -8.50102
+},
+{
+"name": "Nes Qaws",
+"alt": "",
+"addr": "",
+"kind": "باب تاريخي",
+"phone": "",
+"lat": 33.25401,
+"lon": -8.50436
+},
+{
+"name": "Dar Edaw Lakdim",
+"alt": "",
+"addr": "",
+"kind": "قصبة/قلعة",
+"phone": "",
+"lat": 33.25399,
+"lon": -8.50652
+},
+{
+"name": "Jawad",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 33.25265,
+"lon": -8.51254
+},
+{
+"name": "Tayana",
+"alt": "",
+"addr": "",
+"kind": "منظر بانورامي",
+"phone": "",
+"lat": 33.25433,
+"lon": -8.5075
+},
+{
+"name": "Bastion de l'Anges",
+"alt": "",
+"addr": "",
+"kind": "منظر بانورامي",
+"phone": "",
+"lat": 33.25591,
+"lon": -8.5004
+},
+{
+"name": "Bab Saint-Esprit",
+"alt": "",
+"addr": "",
+"kind": "باب تاريخي",
+"phone": "",
+"lat": 33.25583,
+"lon": -8.50337
+}
+],
+"pharmacies": [
+{
+"name": "Pharmacie Timouyasse صيدلية تيموياس",
+"alt": "",
+"addr": "Avenue Bir Anzaren",
+"kind": "",
+"phone": "",
+"lat": 33.23598,
+"lon": -8.49436
+},
+{
+"name": "Pharmacie Attissir صيدلية التيسير",
+"alt": "",
+"addr": "Avenue Bir Anzaren",
+"kind": "",
+"phone": "",
+"lat": 33.23875,
+"lon": -8.49677
+},
+{
+"name": "Pharmacie Shahme صيدلية شهم",
+"alt": "",
+"addr": "Avenue Khalil Jabrane",
+"kind": "",
+"phone": "",
+"lat": 33.22615,
+"lon": -8.51036
+},
+{
+"name": "Pharmacie Al Firdaous صيدلية الفردوس",
+"alt": "",
+"addr": "Avenue Khalil Jabrane",
+"kind": "",
+"phone": "",
+"lat": 33.22662,
+"lon": -8.49063
+},
+{
+"name": "Pharmacie Bouaddi صيدلية بوعدي",
+"alt": "",
+"addr": "Avenue Ben Badis",
+"kind": "",
+"phone": "",
+"lat": 33.2395,
+"lon": -8.50858
+},
+{
+"name": "Pharmacie La Faculté صيدلية الكلية",
+"alt": "",
+"addr": "Avenue Khalil Jabrane",
+"kind": "",
+"phone": "",
+"lat": 33.22965,
+"lon": -8.48856
+},
+{
+"name": "Pharmacie Espace Al Massira صيدلية فضاء المسيرة",
+"alt": "",
+"addr": "Avenue Massira Al Khadra",
+"kind": "",
+"phone": "",
+"lat": 33.23985,
+"lon": -8.49269
+},
+{
+"name": "Pharamcie El Mohit صيدلية المحيط",
+"alt": "",
+"addr": "Avenue Mohammed VI",
+"kind": "",
+"phone": "",
+"lat": 33.2461,
+"lon": -8.49638
+}
+],
+"health": [
+{
+"name": "Croissant Rouge Marocain",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 33.24594,
+"lon": -8.51195
+},
+{
+"name": "Hopital Provincial Mohammed V",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 33.23545,
+"lon": -8.47936
+},
+{
+"name": "Clinique Doukkala",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 33.24918,
+"lon": -8.50801
+},
+{
+"name": "Hôpital Mohamed V",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 33.25086,
+"lon": -8.50924
+},
+{
+"name": "Polyclinique CNSS",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 33.24657,
+"lon": -8.51956
+},
+{
+"name": "Clinique Mazagan",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 33.23688,
+"lon": -8.53091
+},
+{
+"name": "Hôpital Essaada",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 33.24312,
+"lon": -8.53058
+},
+{
+"name": "Sidi Yahia",
+"alt": "",
+"addr": "",
+"kind": "مصحة",
+"phone": "",
+"lat": 33.23997,
+"lon": -8.49772
+}
+]
+},
+"safi": {
+"pharmacies": [
+{
+"name": "Pharmacie Ejjennane صيدلية إجنان",
+"alt": "",
+"addr": "Rue Doukkala",
+"kind": "",
+"phone": "",
+"lat": 32.30747,
+"lon": -9.23766
+},
+{
+"name": "Pharmacie Plateau صيدلية بلاطو",
+"alt": "",
+"addr": "Avenue Moulay Ismail",
+"kind": "",
+"phone": "",
+"lat": 32.29385,
+"lon": -9.2294
+},
+{
+"name": "Pharmacie de l'Hôpital صيدلية المستشفى",
+"alt": "",
+"addr": "Avenue John Kennedy",
+"kind": "",
+"phone": "",
+"lat": 32.28924,
+"lon": -9.23744
+},
+{
+"name": "Pharmacie Avicenne صيدلية ابن سينا",
+"alt": "",
+"addr": "Avenue Sidi Ouassel",
+"kind": "",
+"phone": "",
+"lat": 32.2895,
+"lon": -9.24258
+},
+{
+"name": "Pharmacie Al Farabi صيدلية الفرابي",
+"alt": "",
+"addr": "Avenue John Kennedy",
+"kind": "",
+"phone": "",
+"lat": 32.28692,
+"lon": -9.23254
+},
+{
+"name": "Pharmacie Farah صيدلية فرح",
+"alt": "",
+"addr": "Avenue Abdessalam Mjid",
+"kind": "",
+"phone": "",
+"lat": 32.28912,
+"lon": -9.21978
+},
+{
+"name": "Pharmacie Lourini صيدلية لوريني",
+"alt": "",
+"addr": "Avenue Lafkih El Haskouri",
+"kind": "",
+"phone": "",
+"lat": 32.31812,
+"lon": -9.22701
+},
+{
+"name": "Pharmacie Ouazzani",
+"alt": "",
+"addr": "Avenue Lafkih El Haskouri",
+"kind": "",
+"phone": "",
+"lat": 32.32216,
+"lon": -9.22584
+}
+],
+"sights": [
+{
+"name": "باب آكرو",
+"alt": "Bab Agrou ( Porte de Agrou)",
+"addr": "",
+"kind": "معلمة",
+"phone": "",
+"lat": 32.29859,
+"lon": -9.23817
+},
+{
+"name": "باب الشعبة",
+"alt": "Bab Shaaba",
+"addr": "",
+"kind": "معلمة",
+"phone": "",
+"lat": 32.29982,
+"lon": -9.23983
+},
+{
+"name": "باب الجديد",
+"alt": "",
+"addr": "",
+"kind": "معلمة",
+"phone": "",
+"lat": 32.29764,
+"lon": -9.24055
+},
+{
+"name": "Cathédrale Portugaise",
+"alt": "",
+"addr": "",
+"kind": "آثار",
+"phone": "",
+"lat": 32.29851,
+"lon": -9.2416
+},
+{
+"name": "باب الخديد",
+"alt": "Bab Alkhadid",
+"addr": "",
+"kind": "معلمة",
+"phone": "",
+"lat": 32.29758,
+"lon": -9.24182
+},
+{
+"name": "Souk Medina",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 32.29865,
+"lon": -9.24266
+},
+{
+"name": "باب المعصرة",
+"alt": "Bab Almaesara",
+"addr": "",
+"kind": "معلمة",
+"phone": "",
+"lat": 32.29882,
+"lon": -9.24307
+},
+{
+"name": "Tajine",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 32.29487,
+"lon": -9.2339
+}
+],
+"hotels": [
+{
+"name": "Golden Tulip Farah Safi",
+"alt": "",
+"addr": "Avenue Zerktouni",
+"kind": "فندق",
+"phone": "",
+"lat": 32.29557,
+"lon": -9.23894
+},
+{
+"name": "Hôtel Atlantide",
+"alt": "",
+"addr": "Rue Ibnou Badis",
+"kind": "فندق",
+"phone": "",
+"lat": 32.29461,
+"lon": -9.23968
+},
+{
+"name": "Hotel Riad Asif",
+"alt": "",
+"addr": "Place de l'Indépendance",
+"kind": "فندق",
+"phone": "",
+"lat": 32.29632,
+"lon": -9.24346
+},
+{
+"name": "Hotel d'Honneur",
+"alt": "",
+"addr": "",
+"kind": "فندق",
+"phone": "",
+"lat": 32.29853,
+"lon": -9.24288
+},
+{
+"name": "Riad Le Cheval Blanc",
+"alt": "",
+"addr": "",
+"kind": "دار ضيافة/رياض",
+"phone": "",
+"lat": 32.29822,
+"lon": -9.2429
+},
+{
+"name": "Hotel de Paris",
+"alt": "",
+"addr": "",
+"kind": "فندق",
+"phone": "",
+"lat": 32.29804,
+"lon": -9.24308
+},
+{
+"name": "فندق الصويرة",
+"alt": "Hotel Essaouira",
+"addr": "",
+"kind": "فندق",
+"phone": "",
+"lat": 32.29815,
+"lon": -9.24312
+},
+{
+"name": "Majestic",
+"alt": "",
+"addr": "",
+"kind": "فندق",
+"phone": "",
+"lat": 32.29767,
+"lon": -9.24317
+}
+],
+"restaurants": [
+{
+"name": "wzanifood",
+"alt": "",
+"addr": "Avenue Ennasr شارع النصر",
+"kind": "",
+"phone": "+212 6 60 87 29 89",
+"lat": 32.31754,
+"lon": -9.22868
+},
+{
+"name": "Café Ocean",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "+212 5 24 66 77 66",
+"lat": 32.32312,
+"lon": -9.25889
+},
+{
+"name": "Calypso Medina",
+"alt": "",
+"addr": "كرنيش آسفي",
+"kind": "",
+"phone": "",
+"lat": 32.29265,
+"lon": -9.24522
+},
+{
+"name": "Restaurent Maistro (Safi )",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 32.29149,
+"lon": -9.23234
+},
+{
+"name": "Mouchoirs fish",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 32.3092,
+"lon": -9.24123
+},
+{
+"name": "Pizzeria street",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 32.28247,
+"lon": -9.23189
+}
+],
+"health": [
+{
+"name": "مستشفى بياضة",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 32.30697,
+"lon": -9.23418
+},
+{
+"name": "abda",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 32.29167,
+"lon": -9.23385
+},
+{
+"name": "Hôpital Okba Ibnou Nafiâ",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 32.29133,
+"lon": -9.2405
+},
+{
+"name": "ocp",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 32.29254,
+"lon": -9.2302
+},
+{
+"name": "مستشفى محمد الخامس",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 32.28788,
+"lon": -9.23749
+},
+{
+"name": "مستشفى سيدي عبد الكريم",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 32.3131,
+"lon": -9.22804
+},
+{
+"name": "Centre De Sante Sfa (Safi)",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 32.2883,
+"lon": -9.21864
+},
+{
+"name": "jrayefate",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 32.28457,
+"lon": -9.22191
+}
+]
+},
+"essaouira": {
+"hotels": [
+{
+"name": "Thalassa sea & spa",
+"alt": "",
+"addr": "Boulevard Mohammed V",
+"kind": "فندق",
+"phone": "+212 5 24 47 94 00",
+"lat": 31.50855,
+"lon": -9.7658
+},
+{
+"name": "Riad Marosko",
+"alt": "",
+"addr": "Impasse rue d’Agadir",
+"kind": "فندق",
+"phone": "+212 5 24 47 35 88",
+"lat": 31.51222,
+"lon": -9.76722
+},
+{
+"name": "Riad Dar Awil",
+"alt": "",
+"addr": "Rue Allal El Waquawi",
+"kind": "فندق",
+"phone": "+212 678 96 19 77",
+"lat": 31.51234,
+"lon": -9.76737
+},
+{
+"name": "Riad Horizon",
+"alt": "",
+"addr": "rue chefchaouen",
+"kind": "فندق",
+"phone": "+336 10 03 07 72",
+"lat": 31.51236,
+"lon": -9.76791
+},
+{
+"name": "Riad Zahra Essaouira",
+"alt": "",
+"addr": "Amira Lalla Meriem",
+"kind": "فندق",
+"phone": "+212 5 24 47 48 22",
+"lat": 31.49915,
+"lon": -9.76172
+},
+{
+"name": "Riad Mumtaz Mahal",
+"alt": "",
+"addr": "Youssef Al Fassi زنقة يوسف الفاسي",
+"kind": "فندق",
+"phone": "212677316653",
+"lat": 31.51146,
+"lon": -9.77068
+},
+{
+"name": "Riad l'Oasis d'Essaouira",
+"alt": "",
+"addr": "Rue Annasser",
+"kind": "دار ضيافة/رياض",
+"phone": "+212 6 69 04 28 23",
+"lat": 31.51537,
+"lon": -9.76807
+},
+{
+"name": "دار المغرب",
+"alt": "Riad Hotel Villa Maroc",
+"addr": "Rue Abdallah Ben Yassin",
+"kind": "فندق",
+"phone": "+212 6 61 20 70 53",
+"lat": 31.51187,
+"lon": -9.77124
+}
+],
+"restaurants": [
+{
+"name": "Keltoum",
+"alt": "",
+"addr": "rue Houmman",
+"kind": "",
+"phone": "+212 5 24 47 31 58",
+"lat": 31.51296,
+"lon": -9.77092
+},
+{
+"name": "café restaurant Teranga",
+"alt": "",
+"addr": "Chrib Atay شريب أتاي",
+"kind": "",
+"phone": "+212 619 598735",
+"lat": 31.51387,
+"lon": -9.77098
+},
+{
+"name": "Restaurant Berbère",
+"alt": "",
+"addr": "Rue Mehdi Ibn Toumert, Essaouira",
+"kind": "",
+"phone": "+212 6 23 34 12 21",
+"lat": 31.5135,
+"lon": -9.77158
+},
+{
+"name": "Le Sirocco",
+"alt": "",
+"addr": "Rue Ibn Choud",
+"kind": "",
+"phone": "+212 6 82 69 08 50",
+"lat": 31.51346,
+"lon": -9.77203
+},
+{
+"name": "Coin Typique",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "+212 625 451931",
+"lat": 31.51262,
+"lon": -9.77217
+},
+{
+"name": "La Coupole",
+"alt": "",
+"addr": "Ave. Mohammd V",
+"kind": "",
+"phone": "",
+"lat": 31.50513,
+"lon": -9.76356
+},
+{
+"name": "Le P'ti Bistrot",
+"alt": "",
+"addr": "lot Azlef",
+"kind": "",
+"phone": "+212 6 30 82 48 48",
+"lat": 31.50458,
+"lon": -9.75512
+},
+{
+"name": "Chez Brixi",
+"alt": "",
+"addr": "صوق جديد",
+"kind": "",
+"phone": "+212 5 24 78 53 71",
+"lat": 31.5145,
+"lon": -9.76761
+}
+],
+"sights": [
+{
+"name": "Porte Bab Doukkala باب دكالة",
+"alt": "",
+"addr": "",
+"kind": "باب تاريخي",
+"phone": "",
+"lat": 31.51613,
+"lon": -9.76585
+},
+{
+"name": "Bab El Mechouar",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 31.51111,
+"lon": -9.77177
+},
+{
+"name": "Kitesensation Essaouira",
+"alt": "",
+"addr": "Rue Lalla Amina",
+"kind": "",
+"phone": "+212 6 22 40 27 55",
+"lat": 31.50561,
+"lon": -9.76286
+},
+{
+"name": "Horse Adventure Essaouira",
+"alt": "",
+"addr": "F6HP+H5 Diabat, Maroc",
+"kind": "",
+"phone": "+212 6 39 33 00 30",
+"lat": 31.47891,
+"lon": -9.76427
+},
+{
+"name": "Ranch de Diabat",
+"alt": "",
+"addr": "Douar Diabat n°6",
+"kind": "",
+"phone": "",
+"lat": 31.48182,
+"lon": -9.7649
+},
+{
+"name": "كاراج",
+"alt": "",
+"addr": "",
+"kind": "متحف",
+"phone": "",
+"lat": 31.5135,
+"lon": -9.76285
+},
+{
+"name": "باب مراكش",
+"alt": "Bab Marrakech",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 31.51192,
+"lon": -9.76592
+},
+{
+"name": "Bab Sbaa",
+"alt": "",
+"addr": "",
+"kind": "باب تاريخي",
+"phone": "",
+"lat": 31.51135,
+"lon": -9.76982
+}
+],
+"pharmacies": [
+{
+"name": "Pharmacie Bouhaira صيدلية البحيرة",
+"alt": "",
+"addr": "Avenue Allal El Fassi شارع علال الفاسي",
+"kind": "",
+"phone": "+212 5 24 47 25 68",
+"lat": 31.51611,
+"lon": -9.75693
+},
+{
+"name": "Pharmacie Bab Marrakech",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "+21224472307",
+"lat": 31.5125,
+"lon": -9.76648
+},
+{
+"name": "Pharmacie Les Dunes صيدلية التلال",
+"alt": "",
+"addr": "Avenue El Aqaba",
+"kind": "",
+"phone": "",
+"lat": 31.51412,
+"lon": -9.75864
+},
+{
+"name": "Pharmacie Sidi Magdoul صيدلية سيدي مكدول",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 31.50896,
+"lon": -9.75782
+},
+{
+"name": "Pharmacie Populaire الصيدلية الشعبية",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 31.50749,
+"lon": -9.76098
+},
+{
+"name": "Pharmacie Al Afaq صيدلية الأفاق",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 31.50865,
+"lon": -9.7571
+},
+{
+"name": "Pharmacie Najib صيدلية نجيب",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 31.51133,
+"lon": -9.75993
+},
+{
+"name": "Pharmacie Azlef صيدلية أزلف",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 31.50574,
+"lon": -9.75831
+}
+],
+"health": [
+{
+"name": "Clinicque International de Mogador",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 31.50664,
+"lon": -9.76353
+},
+{
+"name": "Sidi Mohamed Ben Abdellah",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 31.51135,
+"lon": -9.76278
+}
+]
+},
+"marrakech": {
+"hotels": [
+{
+"name": "Hotel Riu Tikida Garden",
+"alt": "",
+"addr": "Route des Jardins de la Palmeraie",
+"kind": "فندق 4★",
+"phone": "+21 2524329595",
+"lat": 31.65109,
+"lon": -7.97915
+},
+{
+"name": "Park Hyatt Marrakech",
+"alt": "",
+"addr": "Al Maaden",
+"kind": "فندق 5★",
+"phone": "+212 524441234",
+"lat": 31.59129,
+"lon": -7.93615
+},
+{
+"name": "Riad Bab Tilila",
+"alt": "",
+"addr": "Derb Zaouia",
+"kind": "دار ضيافة/رياض",
+"phone": "+212 524 384 203",
+"lat": 31.63142,
+"lon": -7.99702
+},
+{
+"name": "Riad Dar al Assad",
+"alt": "",
+"addr": "Derb El Hajra",
+"kind": "فندق 5★",
+"phone": "+212 7 06 09 95 81",
+"lat": 31.62673,
+"lon": -7.98435
+},
+{
+"name": "Les Jardins de la Koutoubia",
+"alt": "",
+"addr": "Rue Koutoubia",
+"kind": "فندق 5★",
+"phone": "+212 5 24 38 88 00",
+"lat": 31.62603,
+"lon": -7.99176
+},
+{
+"name": "Riad For S",
+"alt": "",
+"addr": "Derb Zaouia",
+"kind": "دار ضيافة/رياض",
+"phone": "",
+"lat": 31.63129,
+"lon": -7.99695
+},
+{
+"name": "Kasbah Red Castle",
+"alt": "",
+"addr": "Derb Riad",
+"kind": "فندق",
+"phone": "",
+"lat": 31.61573,
+"lon": -7.98662
+},
+{
+"name": "Riad des Lys",
+"alt": "",
+"addr": "Derb Rahala",
+"kind": "فندق 3★",
+"phone": "+212 8 08 62 10 78",
+"lat": 31.61702,
+"lon": -7.99003
+}
+],
+"sights": [
+{
+"name": "متحف المواسين",
+"alt": "Museum of Music",
+"addr": "Derb Hammam",
+"kind": "متحف",
+"phone": "+212 7 77 76 77 46",
+"lat": 31.62936,
+"lon": -7.98878
+},
+{
+"name": "متحف مراكش",
+"alt": "Musée de Marrakech",
+"addr": "",
+"kind": "متحف",
+"phone": "+212 244418",
+"lat": 31.63155,
+"lon": -7.98607
+},
+{
+"name": "دار بلارج",
+"alt": "Dar Bellarj دار بلارج",
+"addr": "Derb Zaouia Lahdar",
+"kind": "متحف",
+"phone": "",
+"lat": 31.63218,
+"lon": -7.98656
+},
+{
+"name": "قصر الباهية",
+"alt": "Palais Bahia",
+"addr": "Rue Riad Zitoun El Jedid",
+"kind": "قصبة/قلعة",
+"phone": "",
+"lat": 31.62164,
+"lon": -7.98203
+},
+{
+"name": "ضريح السعديين",
+"alt": "Tombeaux Saadiens",
+"addr": "Rue de la Kasbah",
+"kind": "متحف",
+"phone": "+212 5 24 43 34 07",
+"lat": 31.61726,
+"lon": -7.98853
+},
+{
+"name": "Medersa Ben Youssef",
+"alt": "Médersa Ben Youssef",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 31.63199,
+"lon": -7.98625
+},
+{
+"name": "دار الباشا",
+"alt": "Musée Dar El Bacha",
+"addr": "",
+"kind": "متحف",
+"phone": "",
+"lat": 31.63139,
+"lon": -7.99235
+},
+{
+"name": "قصر البديع",
+"alt": "Palais El Badi",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 31.61818,
+"lon": -7.98537
+}
+],
+"restaurants": [
+{
+"name": "Dar Tazi",
+"alt": "",
+"addr": "Rue de Fassis",
+"kind": "",
+"phone": "+212 5 24 37 83 82",
+"lat": 31.63207,
+"lon": -7.98418
+},
+{
+"name": "Le Foundouk",
+"alt": "",
+"addr": "Rue Souk El Fassi",
+"kind": "",
+"phone": "+212 5 24 37 81 76",
+"lat": 31.63192,
+"lon": -7.9849
+},
+{
+"name": "Pepe Nero",
+"alt": "",
+"addr": "Derb Cherkaoui",
+"kind": "",
+"phone": "+212 5 24 38 90 67",
+"lat": 31.62527,
+"lon": -7.98391
+},
+{
+"name": "Nomad",
+"alt": "",
+"addr": "Derb Aarjane",
+"kind": "",
+"phone": "+212 5 24 38 16 09",
+"lat": 31.62868,
+"lon": -7.98744
+},
+{
+"name": "La Farmacie",
+"alt": "",
+"addr": "Rue des Banques",
+"kind": "",
+"phone": "+212 254 443377",
+"lat": 31.62651,
+"lon": -7.98721
+},
+{
+"name": "Naranj Libanese",
+"alt": "",
+"addr": "Rue Riad Zitoun El Jedid",
+"kind": "",
+"phone": "+212 524 386 805",
+"lat": 31.62454,
+"lon": -7.98521
+},
+{
+"name": "Un Déjeuner à Marrakech",
+"alt": "",
+"addr": "Douar Graoua",
+"kind": "",
+"phone": "+212 5 24 37 83 87",
+"lat": 31.62401,
+"lon": -7.98495
+},
+{
+"name": "La Terrasse Des Epices",
+"alt": "",
+"addr": "Souk Cherifia",
+"kind": "",
+"phone": "+212 524 375 904",
+"lat": 31.63107,
+"lon": -7.98888
+}
+],
+"pharmacies": [
+{
+"name": "Herboristerie Bendriss",
+"alt": "",
+"addr": "Qaâat Bennahid",
+"kind": "",
+"phone": "+212 5 24 44 23 99",
+"lat": 31.63066,
+"lon": -7.986
+},
+{
+"name": "Pharmacie L'Orchidée صيدلية الأوركيد",
+"alt": "",
+"addr": "Rue Abou Bakr Seddik",
+"kind": "",
+"phone": "",
+"lat": 31.6261,
+"lon": -8.02012
+},
+{
+"name": "Pharmacie Ben Saleh صيدلية بن صالح",
+"alt": "",
+"addr": "Rue Azbezd",
+"kind": "",
+"phone": "",
+"lat": 31.62979,
+"lon": -7.98307
+},
+{
+"name": "Pharmacie El Amal صيدلية الأمل",
+"alt": "",
+"addr": "Derb Sidi Boulabada",
+"kind": "",
+"phone": "",
+"lat": 31.62768,
+"lon": -7.9832
+},
+{
+"name": "Pharmacie Lalla Aouda Saadia صيدلية لالة عودة السعدية",
+"alt": "",
+"addr": "Rue Rachida",
+"kind": "",
+"phone": "",
+"lat": 31.63143,
+"lon": -7.97902
+},
+{
+"name": "Pharmacie Bab Debagh صيدلية باب الدباغ",
+"alt": "",
+"addr": "Rue Houria",
+"kind": "",
+"phone": "",
+"lat": 31.63359,
+"lon": -7.98253
+},
+{
+"name": "Pharmacie Douar Graoua صيدلية دوار كراوة",
+"alt": "",
+"addr": "Trik Tikhizrit",
+"kind": "",
+"phone": "",
+"lat": 31.62547,
+"lon": -7.98291
+},
+{
+"name": "Pharmacie Derb Dabachi صيدلية ررب ضبشي",
+"alt": "",
+"addr": "Rue Biadine",
+"kind": "",
+"phone": "",
+"lat": 31.62711,
+"lon": -7.9856
+}
+],
+"health": [
+{
+"name": "Clinique Internationale de Marrakech",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 31.61279,
+"lon": -7.99675
+},
+{
+"name": "Centre de Santé",
+"alt": "",
+"addr": "Av. Al Madarisse",
+"kind": "مستشفى",
+"phone": "",
+"lat": 31.61833,
+"lon": -7.9719
+},
+{
+"name": "Hopital charifa",
+"alt": "",
+"addr": "Rue Iben El Haitham دربن ابن الهثم",
+"kind": "مستشفى",
+"phone": "",
+"lat": 31.60674,
+"lon": -7.96606
+},
+{
+"name": "مستشفى الأنطاكي",
+"alt": "Hôpital El Antaki",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 31.63666,
+"lon": -7.98475
+},
+{
+"name": "Hôpital Riad Al Mokha",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 31.62283,
+"lon": -7.98802
+},
+{
+"name": "Croissant Rouge Maroccaine",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 31.62053,
+"lon": -7.98489
+},
+{
+"name": "Hospital Ibn Zohr",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 31.61816,
+"lon": -7.99547
+},
+{
+"name": "Clinique Lemsalah",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 31.61207,
+"lon": -7.96974
+}
+]
+},
+"agadir": {
+"restaurants": [
+{
+"name": "Blue Note Agadir",
+"alt": "Mikasushi",
+"addr": "Boulevard du 20 Aout",
+"kind": "",
+"phone": "+212 6 661-436889",
+"lat": 30.4173,
+"lon": -9.60324
+},
+{
+"name": "Buddha Bar Agadir",
+"alt": "",
+"addr": "Boulevard du 20 Aout",
+"kind": "",
+"phone": "+212 6 61 38 02 08",
+"lat": 30.41526,
+"lon": -9.60262
+},
+{
+"name": "Dar Jad",
+"alt": "",
+"addr": "Lot I18 AMO3 Technopole 1 AgadirBay",
+"kind": "",
+"phone": "+212 8 08572324",
+"lat": 30.40167,
+"lon": -9.58494
+},
+{
+"name": "Roastery",
+"alt": "",
+"addr": "N° 10 Immeuble 03 Bloc 03, Khalij Ennakh",
+"kind": "",
+"phone": "+212 5 28 21 54 99",
+"lat": 30.39971,
+"lon": -9.58742
+},
+{
+"name": "116",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "+212 5 28 82 03 12",
+"lat": 30.42265,
+"lon": -9.6001
+},
+{
+"name": "Narjisse",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "+212 5 28 23 30 11",
+"lat": 30.4012,
+"lon": -9.5887
+},
+{
+"name": "Bo Passage",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "+212 8 08 59 27 49",
+"lat": 30.40128,
+"lon": -9.5854
+},
+{
+"name": "Madina Restaurant",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "+212 528-381269",
+"lat": 30.40059,
+"lon": -9.57824
+}
+],
+"hotels": [
+{
+"name": "Hotel Riu Palace Tikida Agadir",
+"alt": "",
+"addr": "Chemin des Dunes",
+"kind": "فندق 5★",
+"phone": "+212 528388484",
+"lat": 30.40796,
+"lon": -9.60039
+},
+{
+"name": "Hotel Riu Tikida Dunas",
+"alt": "",
+"addr": "Chemin des Dunes",
+"kind": "فندق 4★",
+"phone": "+212 528849090",
+"lat": 30.39895,
+"lon": -9.59863
+},
+{
+"name": "Iberostar Waves Founty Beach",
+"alt": "",
+"addr": "Chemin des Dunes",
+"kind": "فندق 4★",
+"phone": "+212 5 28 84 44 44",
+"lat": 30.39673,
+"lon": -9.59723
+},
+{
+"name": "The View Agadir",
+"alt": "",
+"addr": "Boulevard du 20 Août",
+"kind": "فندق 5★",
+"phone": "+212 5 28 29 40 40",
+"lat": 30.41552,
+"lon": -9.60353
+},
+{
+"name": "Labranda Amadil Beach",
+"alt": "",
+"addr": "Chemin De Dûnes 320",
+"kind": "فندق 4★",
+"phone": "+212 5 28 82 93 00",
+"lat": 30.40336,
+"lon": -9.60018
+},
+{
+"name": "Hotel Riu Tikida Beach",
+"alt": "",
+"addr": "Rte de L'Oued Sous",
+"kind": "فندق 4★",
+"phone": "+212 5 28 84 54 00",
+"lat": 30.40249,
+"lon": -9.59943
+},
+{
+"name": "Hotel Sindibad",
+"alt": "",
+"addr": "Place Lahcen Oubrahim, Tamri, Talbojt",
+"kind": "فندق 2★",
+"phone": "",
+"lat": 30.4247,
+"lon": -9.59298
+},
+{
+"name": "Hotel Marhaba",
+"alt": "",
+"addr": "Rue Granada",
+"kind": "فندق 3★",
+"phone": "+212 528 84 0670",
+"lat": 30.42224,
+"lon": -9.60598
+}
+],
+"pharmacies": [
+{
+"name": "Pharmacie Du Soleil صيدلية الشمس",
+"alt": "",
+"addr": "Avenue Président Kennedy",
+"kind": "",
+"phone": "+212 5 28 84 80 04",
+"lat": 30.42136,
+"lon": -9.59276
+},
+{
+"name": "Sonaba",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "+212 5 28 23 03 48",
+"lat": 30.39966,
+"lon": -9.58789
+},
+{
+"name": "Grande Pharmacie d'Agadir الصيدلية الكبرى لأكادير",
+"alt": "",
+"addr": "Avenue Prince Moulay Abdellah",
+"kind": "",
+"phone": "",
+"lat": 30.4206,
+"lon": -9.59716
+},
+{
+"name": "Pharmacie 2000 صيدلية",
+"alt": "",
+"addr": "Avenue Prince Moulay Abdellah",
+"kind": "",
+"phone": "",
+"lat": 30.41807,
+"lon": -9.5939
+},
+{
+"name": "Pharmacie Europa صيدلية أوروبا",
+"alt": "",
+"addr": "Boulevard du 20 Août",
+"kind": "",
+"phone": "",
+"lat": 30.41685,
+"lon": -9.60289
+},
+{
+"name": "Pharmacie Anbary صيدلية عنبري",
+"alt": "",
+"addr": "Avenue Hassan II شارع الحسن الثاني",
+"kind": "",
+"phone": "",
+"lat": 30.42352,
+"lon": -9.60533
+},
+{
+"name": "Pharmacie Inbiaat صيدلية الإنبعاث",
+"alt": "",
+"addr": "Avenue Hassan II شارع الحسن الثاني",
+"kind": "",
+"phone": "",
+"lat": 30.41373,
+"lon": -9.59273
+},
+{
+"name": "Pharmacie du Palais",
+"alt": "",
+"addr": "Avenue Al Mouqwama",
+"kind": "",
+"phone": "",
+"lat": 30.41091,
+"lon": -9.59197
+}
+],
+"sights": [
+{
+"name": "Kasbat souss",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "+212 6 93 37 37 74",
+"lat": 30.38461,
+"lon": -9.57263
+},
+{
+"name": "La Médina d'Agadir",
+"alt": "",
+"addr": "",
+"kind": "متحف",
+"phone": "+212 6 66 33 88 59",
+"lat": 30.37849,
+"lon": -9.57245
+},
+{
+"name": "Musée de Géologie",
+"alt": "",
+"addr": "Anza",
+"kind": "متحف",
+"phone": "",
+"lat": 30.44435,
+"lon": -9.65518
+},
+{
+"name": "Museum of Amazigh Culture",
+"alt": "Musée Municipal Amazigh d'Agadir",
+"addr": "",
+"kind": "متحف",
+"phone": "",
+"lat": 30.41604,
+"lon": -9.59713
+},
+{
+"name": "Souk El Had",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 30.41251,
+"lon": -9.57975
+},
+{
+"name": "Kasbah Agadir Oufellah",
+"alt": "",
+"addr": "",
+"kind": "آثار",
+"phone": "",
+"lat": 30.42974,
+"lon": -9.62476
+},
+{
+"name": "Agadir Oufellah",
+"alt": "",
+"addr": "",
+"kind": "منظر بانورامي",
+"phone": "",
+"lat": 30.42914,
+"lon": -9.62508
+},
+{
+"name": "lieu plongeur",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 30.41763,
+"lon": -9.64135
+}
+],
+"health": [
+{
+"name": "المستشفى الجامعي محمد السادس في أغادير",
+"alt": "Centre Hospitalier Universitaire Mohamme",
+"addr": "BHNS L1",
+"kind": "مستشفى",
+"phone": "+212 5 28 82 00 40",
+"lat": 30.41096,
+"lon": -9.53499
+},
+{
+"name": "Clinique al-Massira",
+"alt": "",
+"addr": "Avenue du 29 Février",
+"kind": "مستشفى",
+"phone": "",
+"lat": 30.42009,
+"lon": -9.5956
+},
+{
+"name": "Cabinet d'Endocrinologie Dr AMGHAR FATIHA",
+"alt": "",
+"addr": "Boulevard Hassan II شارع الحسن الثاني",
+"kind": "مستشفى",
+"phone": "",
+"lat": 30.40996,
+"lon": -9.58958
+},
+{
+"name": "مصحة سوس",
+"alt": "Clinique Souss",
+"addr": "Avenue Abderrahim Bouabid",
+"kind": "مستشفى",
+"phone": "",
+"lat": 30.40974,
+"lon": -9.58333
+},
+{
+"name": "مصحة الهدى",
+"alt": "Clinique Al Houda",
+"addr": "Rue ighrem",
+"kind": "مستشفى",
+"phone": "",
+"lat": 30.39763,
+"lon": -9.53818
+},
+{
+"name": "Poste médical",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 30.41763,
+"lon": -9.60517
+},
+{
+"name": "Polyclinique de la CNSS",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 30.42822,
+"lon": -9.58955
+},
+{
+"name": "المركز الصحي إحشاش",
+"alt": "Centre de Sante Ihchahch",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 30.42167,
+"lon": -9.5854
+}
+]
+},
+"ouarzazate": {
+"restaurants": [
+{
+"name": "La Kasbah des Sables",
+"alt": "",
+"addr": "Hay Aït Kdif",
+"kind": "",
+"phone": "+212 524 88 54 28",
+"lat": 30.92452,
+"lon": -6.87839
+},
+{
+"name": "Palm Grove restaurant",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 30.90412,
+"lon": -6.89801
+},
+{
+"name": "St Exupery",
+"alt": "",
+"addr": "Bvd. Moulay Abdellah",
+"kind": "",
+"phone": "",
+"lat": 30.92692,
+"lon": -6.89065
+},
+{
+"name": "افولكي",
+"alt": "Afoulki",
+"addr": "Avenue Al Maghreb Al Arabi",
+"kind": "",
+"phone": "",
+"lat": 30.92719,
+"lon": -6.90339
+},
+{
+"name": "Chez Dimitri",
+"alt": "",
+"addr": "Av. Mohamed V",
+"kind": "",
+"phone": "",
+"lat": 30.92056,
+"lon": -6.91526
+},
+{
+"name": "La Gironde",
+"alt": "",
+"addr": "Rue des FAR",
+"kind": "",
+"phone": "",
+"lat": 30.92135,
+"lon": -6.91956
+},
+{
+"name": "Snack Abdou Pizzaria",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 30.92054,
+"lon": -6.8981
+},
+{
+"name": "Snack Hassan Pizzeria",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 30.9205,
+"lon": -6.89819
+}
+],
+"health": [
+{
+"name": "Sidi Hssain Bennacer",
+"alt": "",
+"addr": "Avenue Ibn Sina",
+"kind": "مستشفى",
+"phone": "",
+"lat": 30.92511,
+"lon": -6.91751
+},
+{
+"name": "Centre de Formation",
+"alt": "",
+"addr": "Avenue Ibn Sina",
+"kind": "مستشفى",
+"phone": "",
+"lat": 30.92653,
+"lon": -6.91776
+},
+{
+"name": "Al moukawama",
+"alt": "",
+"addr": "Hay Al Mouquama",
+"kind": "مستشفى",
+"phone": "",
+"lat": 30.92656,
+"lon": -6.92274
+},
+{
+"name": "Sidi Daoud",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 30.92299,
+"lon": -6.89397
+},
+{
+"name": "Hopital des spécialités Bougafer",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 30.91893,
+"lon": -6.90447
+},
+{
+"name": "Optical Shop",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 30.9239,
+"lon": -6.92405
+},
+{
+"name": "Dispensary Tassoumaât",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 30.92169,
+"lon": -6.92681
+},
+{
+"name": "Clinique Chifa",
+"alt": "",
+"addr": "",
+"kind": "مصحة",
+"phone": "",
+"lat": 30.92319,
+"lon": -6.91955
+}
+],
+"sights": [
+{
+"name": "Taourirt Kasbah",
+"alt": "",
+"addr": "",
+"kind": "متحف",
+"phone": "",
+"lat": 30.92012,
+"lon": -6.89943
+},
+{
+"name": "Musée de Cinéma",
+"alt": "",
+"addr": "Avenue Mohamed V",
+"kind": "متحف",
+"phone": "",
+"lat": 30.92158,
+"lon": -6.90002
+},
+{
+"name": "HCAR",
+"alt": "",
+"addr": "",
+"kind": "متحف",
+"phone": "",
+"lat": 30.92985,
+"lon": -6.92017
+}
+],
+"hotels": [
+{
+"name": "Marmar",
+"alt": "",
+"addr": "Avenue Moulay Abdellah",
+"kind": "فندق 3★",
+"phone": "+212 5 24 88 88 87",
+"lat": 30.92829,
+"lon": -6.92432
+},
+{
+"name": "Git d'etape nomade",
+"alt": "",
+"addr": "Tarmigte",
+"kind": "دار ضيافة/رياض",
+"phone": "+212 6 26 42 63 07",
+"lat": 30.90212,
+"lon": -6.89608
+},
+{
+"name": "رياض بوشدور",
+"alt": "Riad Bouchedor",
+"addr": "tajda",
+"kind": "فندق",
+"phone": "+212 5 24 85 49 68",
+"lat": 30.89676,
+"lon": -6.89473
+},
+{
+"name": "Dar Bergui",
+"alt": "",
+"addr": "Siddi Hssain;Siddi Hssayne Ben Naser",
+"kind": "فندق",
+"phone": "+212 6 68 67 51 64",
+"lat": 30.92735,
+"lon": -6.91814
+},
+{
+"name": "La Palmeraie – Ecolodge Ouarzazate",
+"alt": "",
+"addr": "",
+"kind": "دار ضيافة/رياض",
+"phone": "+212 6 76 66 60 64",
+"lat": 30.90395,
+"lon": -6.89824
+},
+{
+"name": "Dar Daif",
+"alt": "",
+"addr": "",
+"kind": "فندق",
+"phone": "+212 6 61 57 64 05",
+"lat": 30.90582,
+"lon": -6.8798
+},
+{
+"name": "Dar Bladi",
+"alt": "",
+"addr": "",
+"kind": "فندق",
+"phone": "+212 5 24 85 43 50",
+"lat": 30.90543,
+"lon": -6.88021
+},
+{
+"name": "Hôtel Les Jardins de Ouarzazate",
+"alt": "",
+"addr": "",
+"kind": "فندق 3★",
+"phone": "",
+"lat": 30.90424,
+"lon": -6.91107
+}
+],
+"pharmacies": [
+{
+"name": "El Wahda",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "+212 5 24 88 79 90",
+"lat": 30.92691,
+"lon": -6.90476
+},
+{
+"name": "Pharmacie Sidi Daoud صيدلية سيدي داود",
+"alt": "",
+"addr": "Avenue Mohamed V",
+"kind": "",
+"phone": "",
+"lat": 30.92309,
+"lon": -6.89734
+},
+{
+"name": "Pharmacie Atlas صيدلية أطلس",
+"alt": "",
+"addr": "Avenue Al Maghreb Al Arabi",
+"kind": "",
+"phone": "",
+"lat": 30.92707,
+"lon": -6.89632
+},
+{
+"name": "Pharmacie Al Fadilia صيدلية الفاضلية",
+"alt": "",
+"addr": "Avenue Mohamed V",
+"kind": "",
+"phone": "",
+"lat": 30.92718,
+"lon": -6.8896
+},
+{
+"name": "Pharmacie La Kasbah صيدلية القصبة",
+"alt": "",
+"addr": "Boulevard Mohammed V شارع محمد الخامس",
+"kind": "",
+"phone": "",
+"lat": 30.9192,
+"lon": -6.90548
+},
+{
+"name": "Pharmacie Al Maghreb Al Arabi صيدلية المغرب العربي",
+"alt": "",
+"addr": "Avenue Al Maghreb Al Arabi",
+"kind": "",
+"phone": "",
+"lat": 30.92838,
+"lon": -6.89941
+},
+{
+"name": "Pharmacie Al Wahda صيدلية الوحدة",
+"alt": "",
+"addr": "Avenue Al Maghreb Al Arabi",
+"kind": "",
+"phone": "",
+"lat": 30.92694,
+"lon": -6.90477
+},
+{
+"name": "Pharmacie Ibn Sina صيدلية ابن سينا",
+"alt": "",
+"addr": "Rue Ait Kdif",
+"kind": "",
+"phone": "",
+"lat": 30.92639,
+"lon": -6.87942
+}
+]
+},
+"merzouga": {
+"sights": [
+{
+"name": "عرق الشبي",
+"alt": "Erg Chebbi",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 31.13809,
+"lon": -3.97659
+},
+{
+"name": "Grand Dune View Point",
+"alt": "",
+"addr": "",
+"kind": "منظر بانورامي",
+"phone": "",
+"lat": 31.07908,
+"lon": -3.99132
+},
+{
+"name": "متحف السيارات العتيقة مرزوكة",
+"alt": "Morocco National 4x4 Auto Museum",
+"addr": "",
+"kind": "متحف",
+"phone": "",
+"lat": 31.07202,
+"lon": -4.01212
+},
+{
+"name": "Sand Dunes",
+"alt": "",
+"addr": "",
+"kind": "منظر بانورامي",
+"phone": "",
+"lat": 31.06647,
+"lon": -4.01086
+},
+{
+"name": "Erg Chebbi, Gran Dune",
+"alt": "",
+"addr": "",
+"kind": "منظر بانورامي",
+"phone": "",
+"lat": 31.14662,
+"lon": -4.01014
+},
+{
+"name": "Erg Chebbi, Grand Dune",
+"alt": "",
+"addr": "",
+"kind": "منظر بانورامي",
+"phone": "",
+"lat": 31.14734,
+"lon": -4.00895
+}
+],
+"hotels": [
+{
+"name": "Kasbah Kanz Erremal",
+"alt": "",
+"addr": "Touz Azi el Bide",
+"kind": "فندق 3★",
+"phone": "+212 5 35578482",
+"lat": 31.12903,
+"lon": -4.01438
+},
+{
+"name": "La Maison Rurale",
+"alt": "",
+"addr": "Taouz",
+"kind": "فندق",
+"phone": "+212 6 61 88 85 54",
+"lat": 31.08308,
+"lon": -4.00786
+},
+{
+"name": "Riad Merzouga Dunes",
+"alt": "",
+"addr": "Ksar Tabomiat",
+"kind": "دار ضيافة/رياض",
+"phone": "+212 6 76 59 52 02",
+"lat": 31.05647,
+"lon": -4.01933
+},
+{
+"name": "Auberge l'Oasis",
+"alt": "",
+"addr": "Hassilabiad",
+"kind": "فندق",
+"phone": "+212 6 01 12 42 50",
+"lat": 31.14186,
+"lon": -4.02444
+},
+{
+"name": "Ali el Cojo",
+"alt": "",
+"addr": "Hassi labied",
+"kind": "فندق",
+"phone": "+212 5355 77037",
+"lat": 31.14632,
+"lon": -4.0281
+},
+{
+"name": "Dar Oussidi",
+"alt": "",
+"addr": "",
+"kind": "دار ضيافة/رياض",
+"phone": "+212 6 61 92 00 00",
+"lat": 31.10089,
+"lon": -4.0137
+},
+{
+"name": "قصر بيشا",
+"alt": "Ksar bicha",
+"addr": "",
+"kind": "فندق",
+"phone": "+212 535 57 7113",
+"lat": 31.1071,
+"lon": -4.01024
+},
+{
+"name": "فندق قصر بيشة",
+"alt": "Hôtel Ksar Bicha",
+"addr": "",
+"kind": "فندق",
+"phone": "+212 535577113",
+"lat": 31.10717,
+"lon": -4.01009
+}
+],
+"restaurants": [
+{
+"name": "Jordi i Naima",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "+212 6 61 63 15 91",
+"lat": 31.10509,
+"lon": -4.01972
+},
+{
+"name": "Restaurant Nomad",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "+212 6 61 42 91 49",
+"lat": 31.05783,
+"lon": -4.01567
+},
+{
+"name": "Les Amis",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 31.09715,
+"lon": -4.01396
+},
+{
+"name": "Chez Fatima",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 31.1,
+"lon": -4.01646
+},
+{
+"name": "Transsahara",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 31.09572,
+"lon": -4.01079
+},
+{
+"name": "J&N",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 31.09503,
+"lon": -4.01166
+},
+{
+"name": "Marrakech Chez La Main De Fatima",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 31.10479,
+"lon": -4.01966
+},
+{
+"name": "Hassilabied Snack",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 31.14007,
+"lon": -4.02483
+}
+]
+},
+"ifrane": {
+"restaurants": [
+{
+"name": "Platene",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 33.52589,
+"lon": -5.11615
+},
+{
+"name": "Restaurant Al-Akhawayn",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 33.52566,
+"lon": -5.11588
+},
+{
+"name": "Chicken Restaurant",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 33.52608,
+"lon": -5.11565
+},
+{
+"name": "Restaurant Chez Amal",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 33.52576,
+"lon": -5.11613
+},
+{
+"name": "foodies",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 33.52881,
+"lon": -5.10901
+},
+{
+"name": "Bonsai Sushi Bar",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 33.52892,
+"lon": -5.10981
+},
+{
+"name": "Hani Cook",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 33.52913,
+"lon": -5.10974
+},
+{
+"name": "مقهى مطعم السلام",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 33.52864,
+"lon": -5.10723
+}
+],
+"hotels": [
+{
+"name": "فرح ان افران",
+"alt": "Farah Inn ifrane",
+"addr": "nouvelle station touristique biladi",
+"kind": "فندق",
+"phone": "+212 5 35 56 71 24",
+"lat": 33.51838,
+"lon": -5.13307
+},
+{
+"name": "Grand Hotel",
+"alt": "",
+"addr": "",
+"kind": "فندق",
+"phone": "",
+"lat": 33.5279,
+"lon": -5.10872
+},
+{
+"name": "شاموني",
+"alt": "Chamonix",
+"addr": "",
+"kind": "فندق",
+"phone": "",
+"lat": 33.52853,
+"lon": -5.1067
+},
+{
+"name": "L’Empreinte d’Ifrane",
+"alt": "",
+"addr": "",
+"kind": "فندق",
+"phone": "",
+"lat": 33.52936,
+"lon": -5.10755
+},
+{
+"name": "Hotel Michliffen",
+"alt": "",
+"addr": "",
+"kind": "فندق",
+"phone": "",
+"lat": 33.53454,
+"lon": -5.10774
+},
+{
+"name": "Arz Village Appart Hotel",
+"alt": "",
+"addr": "",
+"kind": "فندق",
+"phone": "",
+"lat": 33.51748,
+"lon": -5.13413
+},
+{
+"name": "Lemsieh Appartements Meublés",
+"alt": "",
+"addr": "",
+"kind": "فندق",
+"phone": "",
+"lat": 33.54359,
+"lon": -5.1182
+},
+{
+"name": "فندق فرح ان",
+"alt": "",
+"addr": "",
+"kind": "فندق",
+"phone": "",
+"lat": 33.51783,
+"lon": -5.13599
+}
+],
+"sights": [
+{
+"name": "تمثال الأسد",
+"alt": "Statue de Lion",
+"addr": "",
+"kind": "معلمة",
+"phone": "",
+"lat": 33.52842,
+"lon": -5.10589
+}
+],
+"pharmacies": [
+{
+"name": "Pharmacie Bowling صيدلية البولينغ",
+"alt": "",
+"addr": "Avenue Marche Verte",
+"kind": "",
+"phone": "",
+"lat": 33.52904,
+"lon": -5.10993
+},
+{
+"name": "Pharmacie Des Iris صيدلية سوسن",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 33.52583,
+"lon": -5.11642
+},
+{
+"name": "Pharmacie Michlifen صيدلية ميشليفن",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 33.5291,
+"lon": -5.10699
+},
+{
+"name": "Pharmacie Bel Yazid صيدلية بليازيد",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 33.52181,
+"lon": -5.11931
+},
+{
+"name": "Pharmacie Dispensaire صيدلية المستوصف",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 33.51972,
+"lon": -5.11938
+},
+{
+"name": "Pharmacie Assalam صيدلية السلام",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 33.52085,
+"lon": -5.12073
+},
+{
+"name": "Pharmacie Al Fadila صيدلية الفضيلة",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 33.53679,
+"lon": -5.11747
+},
+{
+"name": "Pharmacie LAYLA KAMAL",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 33.5403,
+"lon": -5.11802
+}
+],
+"health": [
+{
+"name": "Centre de Santé Essalam",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 33.51992,
+"lon": -5.11948
+}
+]
+},
+"oujda": {
+"hotels": [
+{
+"name": "Hôtel Atlas Orient",
+"alt": "",
+"addr": "Place Syrte",
+"kind": "فندق 4★",
+"phone": "+212 5 36 70 06 06",
+"lat": 34.67669,
+"lon": -1.91586
+},
+{
+"name": "أطلس أورينتال",
+"alt": "Hôtel Atlas Orient",
+"addr": "Place Syrte",
+"kind": "فندق 4★",
+"phone": "+212 536700606",
+"lat": 34.67642,
+"lon": -1.91575
+},
+{
+"name": "Hôtel Atlas Terminus & Spa",
+"alt": "",
+"addr": "Place de la Gare",
+"kind": "فندق 5★",
+"phone": "+212 536711010",
+"lat": 34.68071,
+"lon": -1.92321
+},
+{
+"name": "Hotel Lahlou",
+"alt": "",
+"addr": "Rue El Mazouzi, Ancienne Médina",
+"kind": "فندق",
+"phone": "+212 536682122",
+"lat": 34.68041,
+"lon": -1.91369
+},
+{
+"name": "Hôtel Al Hanna",
+"alt": "",
+"addr": "Rue de Marrakech",
+"kind": "فندق 2★",
+"phone": "+212 536686003",
+"lat": 34.68297,
+"lon": -1.91411
+},
+{
+"name": "Hôtel Tlemcen",
+"alt": "",
+"addr": "Rue Ramadan Al Gadi",
+"kind": "فندق 2★",
+"phone": "+212 536686533",
+"lat": 34.68216,
+"lon": -1.91494
+},
+{
+"name": "Hôtel Angad",
+"alt": "",
+"addr": "Rue Ramadan Al Gadi",
+"kind": "فندق 1★",
+"phone": "+212 536691451",
+"lat": 34.68151,
+"lon": -1.91506
+},
+{
+"name": "Hôtel Raïss",
+"alt": "",
+"addr": "Boulevard Mohammed V",
+"kind": "فندق 2★",
+"phone": "+212 536700238",
+"lat": 34.68545,
+"lon": -1.91347
+}
+],
+"health": [
+{
+"name": "الدكتور حاتم الجرندي",
+"alt": "Dr JROUNDI Hatim",
+"addr": "",
+"kind": "مستشفى",
+"phone": "+212 5 36 68 43 93",
+"lat": 34.67513,
+"lon": -1.92332
+},
+{
+"name": "Centre régional d'Oncologie",
+"alt": "",
+"addr": "Boulevard Oum Rabia",
+"kind": "مستشفى",
+"phone": "",
+"lat": 34.65674,
+"lon": -1.91313
+},
+{
+"name": "Hôpital El Farabi",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 34.6755,
+"lon": -1.91449
+},
+{
+"name": "مستوصف العونية",
+"alt": "Dispensaire El Aounia",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 34.68831,
+"lon": -1.90072
+},
+{
+"name": "L'Hôpital des Maladies Psychiatriques",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 34.68002,
+"lon": -1.89065
+},
+{
+"name": "Centre de Santé Lamharchi",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 34.67788,
+"lon": -1.9356
+},
+{
+"name": "Centre Hospitalier Universitaire (CHU) Mohammed VI",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 34.65625,
+"lon": -1.91074
+},
+{
+"name": "Centre De Dialyse Al Hakim Alaoui",
+"alt": "",
+"addr": "Boulevard Moulay Idriss Al Akbar",
+"kind": "مصحة",
+"phone": "+212 536708989",
+"lat": 34.67779,
+"lon": -1.91845
+}
+],
+"restaurants": [
+{
+"name": "Brimo Snack",
+"alt": "",
+"addr": "Boulevard Zerktouni",
+"kind": "",
+"phone": "+212 536 69 03 33",
+"lat": 34.6805,
+"lon": -1.91945
+},
+{
+"name": "Le Comme Chez Soi",
+"alt": "",
+"addr": "Rue Sijilmassa",
+"kind": "",
+"phone": "+212 536686079",
+"lat": 34.68181,
+"lon": -1.91832
+},
+{
+"name": "Le Dauphin",
+"alt": "",
+"addr": "Rue Berkane",
+"kind": "",
+"phone": "+212 536686145",
+"lat": 34.6857,
+"lon": -1.91742
+},
+{
+"name": "O'48 CHEZ LOTFI",
+"alt": "",
+"addr": "Boulevard Prince Héritier Moulay Al Hass",
+"kind": "",
+"phone": "+212 6 27 00 98 09",
+"lat": 34.69404,
+"lon": -1.91866
+},
+{
+"name": "Zaman Al Izza",
+"alt": "",
+"addr": "Boulevard Abderahim Bouabid",
+"kind": "",
+"phone": "+212 536501431",
+"lat": 34.66889,
+"lon": -1.89533
+},
+{
+"name": "Mr. Smith",
+"alt": "",
+"addr": "Boulevard Mohammed VI",
+"kind": "",
+"phone": "+212 536503246",
+"lat": 34.65658,
+"lon": -1.90072
+},
+{
+"name": "Club Mistral",
+"alt": "",
+"addr": "Rue Sabra",
+"kind": "",
+"phone": "+212 536507272",
+"lat": 34.65711,
+"lon": -1.89732
+},
+{
+"name": "More & Ben's",
+"alt": "",
+"addr": "Rue Assair",
+"kind": "",
+"phone": "+212 6 00 48 48 01",
+"lat": 34.65337,
+"lon": -1.89668
+}
+],
+"sights": [
+{
+"name": "Bab Sidi Abdelwahab",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 34.67992,
+"lon": -1.91006
+},
+{
+"name": "Place Al Attarine",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 34.67955,
+"lon": -1.91253
+},
+{
+"name": "Souk El Ma",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 34.68026,
+"lon": -1.91372
+},
+{
+"name": "Galerie D'Art Maghreb Al Arabi",
+"alt": "",
+"addr": "",
+"kind": "متحف",
+"phone": "",
+"lat": 34.6782,
+"lon": -1.91226
+},
+{
+"name": "Les Trois Fontaines",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 34.67899,
+"lon": -1.91339
+},
+{
+"name": "Kasbah",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 34.67845,
+"lon": -1.91304
+},
+{
+"name": "Dar Sebti",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 34.67724,
+"lon": -1.91198
+},
+{
+"name": "École Sidi Ziane",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 34.6786,
+"lon": -1.91458
+}
+],
+"pharmacies": [
+{
+"name": "Pharmacie La Medina صيدلية المدينة",
+"alt": "",
+"addr": "Avenue Moulay Hassan",
+"kind": "",
+"phone": "+212 536682860",
+"lat": 34.68024,
+"lon": -1.90848
+},
+{
+"name": "Pharmacie Oujda صيدلية وجدة",
+"alt": "",
+"addr": "Rue Figuig",
+"kind": "",
+"phone": "+212 536684103",
+"lat": 34.68385,
+"lon": -1.90986
+},
+{
+"name": "Pharmacie Moderne الصيدلية العصرية",
+"alt": "",
+"addr": "Rue de Marrakech",
+"kind": "",
+"phone": "+212 536682871",
+"lat": 34.68173,
+"lon": -1.91195
+},
+{
+"name": "Pharmacie Benmansour صيدلية بن منصور",
+"alt": "",
+"addr": "Route Sidi Driss",
+"kind": "",
+"phone": "+212 536686035",
+"lat": 34.68295,
+"lon": -1.90549
+},
+{
+"name": "Pharmacie Souk Mellilia صيدلية سوق مليلية",
+"alt": "",
+"addr": "Boulevard Ahmed El Kaouachi",
+"kind": "",
+"phone": "+212 536680404",
+"lat": 34.67845,
+"lon": -1.90659
+},
+{
+"name": "Pharmacie du Progrès صيدلية التقدم",
+"alt": "",
+"addr": "Boulevard Maghreb Al Arabi",
+"kind": "",
+"phone": "+212 536685510",
+"lat": 34.67852,
+"lon": -1.91131
+},
+{
+"name": "Pharmacie Asfour صيدلية عصفور",
+"alt": "",
+"addr": "Boulevard Ziri Ibn Attia",
+"kind": "",
+"phone": "+212 536686613",
+"lat": 34.67741,
+"lon": -1.90823
+},
+{
+"name": "Pharmacie Casablanca صيدلية الدار البيضاء",
+"alt": "",
+"addr": "Rue Casablanca",
+"kind": "",
+"phone": "+212 536684007",
+"lat": 34.68435,
+"lon": -1.91237
+}
+]
+},
+"nador": {
+"sights": [
+{
+"name": "خليج مارتشيكا",
+"alt": "Mar Chica bay",
+"addr": "",
+"kind": "منظر بانورامي",
+"phone": "",
+"lat": 35.17618,
+"lon": -2.91844
+},
+{
+"name": "أحب الناظور",
+"alt": "J'aime Nador",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 35.18209,
+"lon": -2.92307
+},
+{
+"name": "mosquée",
+"alt": "",
+"addr": "",
+"kind": "معلمة",
+"phone": "",
+"lat": 35.14072,
+"lon": -2.92706
+},
+{
+"name": "Palais Royal de Nador",
+"alt": "",
+"addr": "",
+"kind": "قصبة/قلعة",
+"phone": "",
+"lat": 35.2159,
+"lon": -2.9262
+}
+],
+"pharmacies": [
+{
+"name": "Pharmacy Riad       صيدلية  رياض",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "+212 5 36 33 23 92",
+"lat": 35.13679,
+"lon": -2.92869
+},
+{
+"name": "Pharmacie et Laboratoire Pasteur صيدلية و مختبر باستور",
+"alt": "",
+"addr": "Route de Taouima طريق تويمة",
+"kind": "",
+"phone": "",
+"lat": 35.16851,
+"lon": -2.93263
+},
+{
+"name": "Pharmacie Errazi صيدلية الرازي",
+"alt": "",
+"addr": "Avenue Des FAR",
+"kind": "",
+"phone": "",
+"lat": 35.17022,
+"lon": -2.93265
+},
+{
+"name": "Pharmacie Ouled Brahim صيدلية أولاد ابراهيم",
+"alt": "",
+"addr": "Boulevard Moulay el Hassan I",
+"kind": "",
+"phone": "",
+"lat": 35.16648,
+"lon": -2.93102
+},
+{
+"name": "Pharmacie El Kendy صيدلية الكندي",
+"alt": "",
+"addr": "Boulevard Moulay el Hassan I",
+"kind": "",
+"phone": "",
+"lat": 35.17026,
+"lon": -2.92974
+},
+{
+"name": "Pharmacie Benchellal صيدلية بنشلال",
+"alt": "",
+"addr": "Boulevard Moulay Al Charif",
+"kind": "",
+"phone": "",
+"lat": 35.17291,
+"lon": -2.93075
+},
+{
+"name": "Pharmacie Lamalmi صيدلية لامالمي",
+"alt": "",
+"addr": "Boulevard Al Massira",
+"kind": "",
+"phone": "",
+"lat": 35.1643,
+"lon": -2.92867
+},
+{
+"name": "Pharmacie Mediterranée صيدلية البحر الأبيض المتوسط",
+"alt": "",
+"addr": "Avenue Des FAR",
+"kind": "",
+"phone": "",
+"lat": 35.17177,
+"lon": -2.92842
+}
+],
+"hotels": [
+{
+"name": "Hôtel Molen Nador",
+"alt": "",
+"addr": "BOULEVARD GRAND RIF",
+"kind": "فندق 3★",
+"phone": "+212 5 36 38 18 36",
+"lat": 35.15274,
+"lon": -2.92562
+},
+{
+"name": "Al Manzah",
+"alt": "",
+"addr": "Avenue Youssef Ben Tachfine شارع يوسف بن",
+"kind": "فندق",
+"phone": "+212 36332578",
+"lat": 35.17658,
+"lon": -2.92808
+},
+{
+"name": "فندق المغرب الكبير",
+"alt": "Hotel El Maghreb Al Kabir",
+"addr": "Avenue Al Maghreb Al Arabi",
+"kind": "فندق",
+"phone": "+212 6 58 33 37 04",
+"lat": 35.18017,
+"lon": -2.92451
+},
+{
+"name": "Hotel Ryad",
+"alt": "",
+"addr": "",
+"kind": "فندق",
+"phone": "+212 5 36 60 77 17",
+"lat": 35.17959,
+"lon": -2.92717
+},
+{
+"name": "Hotel Babel",
+"alt": "",
+"addr": "Boulevard Prince Sidi Mohamed شارع الأمي",
+"kind": "فندق",
+"phone": "",
+"lat": 35.16896,
+"lon": -2.92469
+},
+{
+"name": "فندق ميركور",
+"alt": "Mercure RIF Nador Hotel",
+"addr": "Avenue Youssef Ben Tachfine شارع يوسف بن",
+"kind": "فندق",
+"phone": "",
+"lat": 35.17841,
+"lon": -2.92192
+},
+{
+"name": "Hotel Lixus",
+"alt": "",
+"addr": "",
+"kind": "فندق",
+"phone": "",
+"lat": 35.17222,
+"lon": -2.92736
+},
+{
+"name": "Hotel La Giralda",
+"alt": "",
+"addr": "",
+"kind": "فندق",
+"phone": "",
+"lat": 35.17231,
+"lon": -2.92717
+}
+],
+"restaurants": [
+{
+"name": "Restaurant Salpicon",
+"alt": "Salpicon",
+"addr": "QT ALMATAR RAZAN IMMEUBLE OUCHEN",
+"kind": "",
+"phone": "+212 5 36 38 37 95",
+"lat": 35.15284,
+"lon": -2.91102
+},
+{
+"name": "L'Artiste",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "+212 5 36 33 37 71",
+"lat": 35.1638,
+"lon": -2.90854
+},
+{
+"name": "restaurant Marhaba",
+"alt": "",
+"addr": "Rue Ibn Rouchd زنقة ابن رشد",
+"kind": "",
+"phone": "+212 5 36 60 33 11",
+"lat": 35.17883,
+"lon": -2.92772
+},
+{
+"name": "Sushi Box",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "+212 5 36 32 09 72",
+"lat": 35.16392,
+"lon": -2.90922
+},
+{
+"name": "Casa Juanito",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "+212 5 36 38 05 00",
+"lat": 35.15439,
+"lon": -2.91121
+},
+{
+"name": "Café Gran Vía",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "+212 5 36 38 28 19",
+"lat": 35.15471,
+"lon": -2.90782
+},
+{
+"name": "Gran Rif",
+"alt": "",
+"addr": "Bulevar Gran Rif",
+"kind": "",
+"phone": "",
+"lat": 35.15463,
+"lon": -2.91169
+},
+{
+"name": "Norsal",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 35.16621,
+"lon": -2.92873
+}
+],
+"health": [
+{
+"name": "Hopital l Hassani",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 35.17667,
+"lon": -2.93642
+},
+{
+"name": "Clinique El Wahda",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 35.16838,
+"lon": -2.94517
+},
+{
+"name": "مركز التشخيص",
+"alt": "Centre de diagnostic",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 35.17611,
+"lon": -2.92618
+},
+{
+"name": "Clinique Al Matar",
+"alt": "",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 35.15136,
+"lon": -2.92683
+},
+{
+"name": "مصحة الريف",
+"alt": "Polyclinique du Rif",
+"addr": "",
+"kind": "مصحة",
+"phone": "",
+"lat": 35.17136,
+"lon": -2.91965
+}
+]
+},
+"saidia": {
+"restaurants": [
+{
+"name": "مطعم منير",
+"alt": "Restaurant Mounir",
+"addr": "",
+"kind": "",
+"phone": "+213 674 07 32 51",
+"lat": 35.08194,
+"lon": -2.20251
+},
+{
+"name": "استار هوس",
+"alt": "Star House",
+"addr": "",
+"kind": "",
+"phone": "+213 772 18 65 66",
+"lat": 35.0827,
+"lon": -2.20109
+},
+{
+"name": "Le Nîmois",
+"alt": "",
+"addr": "Place 20 Août",
+"kind": "",
+"phone": "",
+"lat": 35.08553,
+"lon": -2.22187
+},
+{
+"name": "Paradise",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 35.08889,
+"lon": -2.23427
+},
+{
+"name": "Samy Playa",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 35.08728,
+"lon": -2.22721
+},
+{
+"name": "Paloma Blanca",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 35.08592,
+"lon": -2.22068
+},
+{
+"name": "Restaurant LAVILLA",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 35.08505,
+"lon": -2.22012
+},
+{
+"name": "مطعم الأطفال",
+"alt": "Kids restaurant",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 35.08311,
+"lon": -2.20267
+}
+],
+"pharmacies": [
+{
+"name": "Pharmacie Dallas صيدلية دالاس",
+"alt": "",
+"addr": "Avenue Hassan II",
+"kind": "",
+"phone": "+212 536 625552",
+"lat": 35.08707,
+"lon": -2.23159
+},
+{
+"name": "Pharmacie Atouani صيدلية عطواني",
+"alt": "",
+"addr": "Boulevard Yousef Ibn Tachfine",
+"kind": "",
+"phone": "",
+"lat": 35.08096,
+"lon": -2.23421
+},
+{
+"name": "Pharmacie de la Plage",
+"alt": "",
+"addr": "Rue Bir Anzarane",
+"kind": "",
+"phone": "",
+"lat": 35.08367,
+"lon": -2.22088
+},
+{
+"name": "Pharmacie Hlal صيدلية هلال",
+"alt": "Pharmacie Hlal",
+"addr": "Boulevard Al Hassan I",
+"kind": "",
+"phone": "",
+"lat": 35.07752,
+"lon": -2.22126
+},
+{
+"name": "Pharmacie Al Masjid صيدلية المسجد",
+"alt": "Pharmacie Al Masjid",
+"addr": "Boulevard des Alaouites",
+"kind": "",
+"phone": "",
+"lat": 35.08023,
+"lon": -2.2173
+},
+{
+"name": "Pharmacie La Plage صيدلية الشاطئ",
+"alt": "Pharmacie La Plage",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 35.0851,
+"lon": -2.22295
+},
+{
+"name": "Pharmacie La Perle Bleue صيدلية الجوهرة الزرقاء",
+"alt": "Pharmacie La Perle Bleue",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 35.07775,
+"lon": -2.22572
+},
+{
+"name": "Pharmacie Principale الصيدلية الرئيسية",
+"alt": "Pharmacie Principale",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 35.08492,
+"lon": -2.22195
+}
+],
+"sights": [
+{
+"name": "Kasbah",
+"alt": "",
+"addr": "",
+"kind": "قصبة/قلعة",
+"phone": "",
+"lat": 35.07972,
+"lon": -2.215
+},
+{
+"name": "منظمة أطفال بارك",
+"alt": "Parc pour Enfants",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 35.08315,
+"lon": -2.20241
+},
+{
+"name": "ما بين الأجراف",
+"alt": "Bin lajraf",
+"addr": "",
+"kind": "منظر بانورامي",
+"phone": "",
+"lat": 35.05931,
+"lon": -2.2118
+}
+],
+"hotels": [
+{
+"name": "Be Live Collection Saidia",
+"alt": "",
+"addr": "Parcela H7 - Station Balnéaire",
+"kind": "فندق 5★",
+"phone": "",
+"lat": 35.09965,
+"lon": -2.27405
+},
+{
+"name": "الإقامة الشريفة 2",
+"alt": "Résidence Echerifa 2",
+"addr": "",
+"kind": "فندق",
+"phone": "+213 551 28 18 60",
+"lat": 35.07257,
+"lon": -2.21045
+},
+{
+"name": "Bellington Appart Hôtel",
+"alt": "",
+"addr": "Rue Dakhla",
+"kind": "فندق",
+"phone": "",
+"lat": 35.0865,
+"lon": -2.22625
+},
+{
+"name": "Hotel Picasso",
+"alt": "",
+"addr": "Boulevard Mohamed V",
+"kind": "فندق",
+"phone": "",
+"lat": 35.08603,
+"lon": -2.22352
+},
+{
+"name": "Hotel La Renaissance",
+"alt": "",
+"addr": "Avenue Oujda",
+"kind": "فندق",
+"phone": "",
+"lat": 35.07824,
+"lon": -2.21435
+},
+{
+"name": "Hôtel Atlal",
+"alt": "",
+"addr": "",
+"kind": "فندق",
+"phone": "",
+"lat": 35.08536,
+"lon": -2.22401
+},
+{
+"name": "تيتانيك",
+"alt": "Titanic",
+"addr": "",
+"kind": "فندق",
+"phone": "",
+"lat": 35.08588,
+"lon": -2.2231
+},
+{
+"name": "Maison d'hôtes",
+"alt": "",
+"addr": "",
+"kind": "دار ضيافة/رياض",
+"phone": "",
+"lat": 35.07764,
+"lon": -2.22518
+}
+],
+"health": [
+{
+"name": "مستشفى السعيدية",
+"alt": "L'Hôpital de Saïdia",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 35.0881,
+"lon": -2.24001
+},
+{
+"name": "مستوصف مرسى بن مهيدي",
+"alt": "Polyclinique Marsa Ben M'hidi",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 35.08142,
+"lon": -2.20195
+},
+{
+"name": "Mosah Medical",
+"alt": "",
+"addr": "Boulevard Yousef Ibn Tachfine",
+"kind": "مصحة",
+"phone": "",
+"lat": 35.08187,
+"lon": -2.22799
+},
+{
+"name": "الدكتور هبر محمد",
+"alt": "Dr. Hebbar Mohamed",
+"addr": "",
+"kind": "مصحة",
+"phone": "",
+"lat": 35.08368,
+"lon": -2.1967
+}
+]
+},
+"dakhla": {
+"hotels": [
+{
+"name": "Bab Al Bahar Hotel & Spa",
+"alt": "",
+"addr": "Avenue Mohamed V",
+"kind": "فندق",
+"phone": "+212 5 28 93 14 40",
+"lat": 23.69352,
+"lon": -15.93392
+},
+{
+"name": "Palais Rhoul Dakhla",
+"alt": "",
+"addr": "Boulevard Mohamed V شارع محمد الخامس",
+"kind": "فندق 5★",
+"phone": "",
+"lat": 23.69404,
+"lon": -15.93345
+},
+{
+"name": "Hotel Oasis Dakhla",
+"alt": "",
+"addr": "Boulevard Mohamed V شارع محمد الخامس",
+"kind": "فندق",
+"phone": "212667337929",
+"lat": 23.69483,
+"lon": -15.93263
+},
+{
+"name": "Playa Hotel Dakhla",
+"alt": "",
+"addr": "Boulevard Mohammed V شارع محمد الخامس",
+"kind": "فندق",
+"phone": "+212 808 665 165",
+"lat": 23.70764,
+"lon": -15.92379
+},
+{
+"name": "Boutique Hôtel Albaraka",
+"alt": "",
+"addr": "Boulevard Allal Ben Abdelleh شارع علال ب",
+"kind": "فندق",
+"phone": "+212 5 28 93 47 44",
+"lat": 23.7022,
+"lon": -15.9266
+},
+{
+"name": "Sahara Regency",
+"alt": "",
+"addr": "",
+"kind": "فندق 4★",
+"phone": "",
+"lat": 23.70214,
+"lon": -15.92812
+},
+{
+"name": "Dar Rio Oro",
+"alt": "",
+"addr": "",
+"kind": "فندق 3★",
+"phone": "",
+"lat": 23.70326,
+"lon": -15.92556
+},
+{
+"name": "Hostel Rooftop Dakhla",
+"alt": "",
+"addr": "Hay El Wahda",
+"kind": "دار ضيافة/رياض",
+"phone": "",
+"lat": 23.69726,
+"lon": -15.95331
+}
+],
+"pharmacies": [
+{
+"name": "Pharmacie Hadji صيدلية حاجي",
+"alt": "",
+"addr": "Boulevard Mohammed Bahnini",
+"kind": "",
+"phone": "",
+"lat": 23.69039,
+"lon": -15.94845
+},
+{
+"name": "Pharmacie Fadl-Allah صيدلية فضل الله",
+"alt": "",
+"addr": "Boulevard Mohammed Bahnini",
+"kind": "",
+"phone": "",
+"lat": 23.68963,
+"lon": -15.945
+},
+{
+"name": "Pharmacie Ouali صيدلية والي",
+"alt": "",
+"addr": "Boulevard Mohammed Bahnini",
+"kind": "",
+"phone": "",
+"lat": 23.68925,
+"lon": -15.94284
+},
+{
+"name": "Pharmacie Al Massira صيدلية المسيرة",
+"alt": "Pharmacie Al Massira",
+"addr": "Avenue Abderrahim Bouaâbid",
+"kind": "",
+"phone": "",
+"lat": 23.68743,
+"lon": -15.94073
+},
+{
+"name": "Pharmacie Al Akhaouaine صيدلية الأخوين",
+"alt": "Pharmacie Al Akhaouaine",
+"addr": "Boulevard Al Masjid",
+"kind": "",
+"phone": "",
+"lat": 23.69216,
+"lon": -15.93944
+},
+{
+"name": "Pharmacie Al Jazeera صيدلية الجزيرة",
+"alt": "Pharmacie Al Jazeera",
+"addr": "Boulevard Al Masjid",
+"kind": "",
+"phone": "",
+"lat": 23.69376,
+"lon": -15.93726
+},
+{
+"name": "Pharmacie Aoussred صيدلية أوسرد",
+"alt": "Pharmacie Aoussred",
+"addr": "Boulevard Bahia Aini",
+"kind": "",
+"phone": "",
+"lat": 23.69867,
+"lon": -15.93701
+},
+{
+"name": "Pharmacie El Wahda صيدلية الوحدة",
+"alt": "",
+"addr": "Boulevard El Achariate شارع العشاريات",
+"kind": "",
+"phone": "",
+"lat": 23.69658,
+"lon": -15.9347
+}
+],
+"restaurants": [
+{
+"name": "Chez Ntifi",
+"alt": "",
+"addr": "Boulevard Ahmed Ben Chekroun شارع أحمد ب",
+"kind": "",
+"phone": "",
+"lat": 23.69057,
+"lon": -15.94063
+},
+{
+"name": "Gladys",
+"alt": "",
+"addr": "Boulevard 4 Mars شارع 4 مارس",
+"kind": "",
+"phone": "",
+"lat": 23.69891,
+"lon": -15.93124
+},
+{
+"name": "Teranga",
+"alt": "",
+"addr": "Boulevard Al Walaa",
+"kind": "",
+"phone": "",
+"lat": 23.70316,
+"lon": -15.92807
+},
+{
+"name": "Echarfaa Food",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 23.69195,
+"lon": -15.95072
+},
+{
+"name": "Polpo",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 23.69702,
+"lon": -15.94665
+},
+{
+"name": "Relax",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 23.6917,
+"lon": -15.93582
+},
+{
+"name": "La Maison du Thé",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 23.69394,
+"lon": -15.93353
+},
+{
+"name": "Diamant du Sahara",
+"alt": "",
+"addr": "",
+"kind": "",
+"phone": "",
+"lat": 23.69516,
+"lon": -15.93285
+}
+],
+"sights": [
+{
+"name": "شبه جزيرة الداخلة",
+"alt": "Peninsule de Dakhla",
+"addr": "",
+"kind": "معلمة",
+"phone": "",
+"lat": 23.70104,
+"lon": -15.92878
+}
+],
+"health": [
+{
+"name": "مستشفى الحسن الثاني",
+"alt": "Hôpital Hassan II",
+"addr": "",
+"kind": "مستشفى",
+"phone": "",
+"lat": 23.71409,
+"lon": -15.92269
+}
+]
+}
+}
