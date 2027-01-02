@@ -58,7 +58,7 @@ module.exports = async (req, res) => {
   let sys = SYSTEM;
   if (agent !== "general") sys += "\n\n" + AGENTS[agent].prompt;
   if (agent === "market") { const ads = await liveAds(lastText); sys += "\n\nLIVE_ADS (" + ads.length + "): " + (ads.length ? JSON.stringify(ads) : "none published yet"); }
-  const models = ["gemini-flash-lite-latest", process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-3.5-flash"].filter(Boolean);
+  const models = ["gemini-flash-lite-latest", "gemini-3.5-flash", process.env.GEMINI_MODEL].filter(Boolean);
   let last = null;
   for (const model of models) {
     try {
@@ -69,7 +69,7 @@ module.exports = async (req, res) => {
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: sys }] },
           contents,
-          generationConfig: { temperature: 0.4, maxOutputTokens: 1024, thinkingConfig: { thinkingBudget: 0 } }
+          generationConfig: { temperature: 0.4, maxOutputTokens: 1024 }
         })
       });
       const j = await r.json().catch(() => ({})); clearTimeout(tm);
