@@ -65,7 +65,7 @@ def shell(path, title, desc, h1, lead, content, script=""):
 </head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="/">Morocco Everything</a><div class="nav-r"></div></div></header>
-<section class="top"><div class="wrap"><div class="crumb"><a href="/">الرئيسية</a> › <a href="/legal/">القانون</a>{"" if path=="/legal/" else " › " + E(h1)}</div><h1>{E(h1)}</h1><p>{E(lead)}</p></div></section>
+<section class="top"><div class="wrap"><div class="crumb"><a href="/">الرئيسية</a> › {"<a href=\"/legal/\">القانون</a>" + ("" if path=="/legal/" else " › " + E(h1)) if path.startswith("/legal/") else E(h1)}</div><h1>{E(h1)}</h1><p>{E(lead)}</p></div></section>
 <main class="wrap">
 {content}
 </main>
@@ -378,7 +378,16 @@ terms_html = '''
 terms = shell("/legal/terms/", "الشروط وسياسة الخصوصية", "شروط استعمال Morocco Everything وسياسة الخصوصية: المعطيات اللي كنجمعو، فين كتتحفظ، وحقوقك حسب القانون 09.08.",
  "الشروط والخصوصية", "بوضوح: شنو كنجمعو، علاش، فين كيتحفظ، وكيفاش تحيدو.", terms_html)
 
-for p, html_ in [("legal", hub), ("legal/inheritance", inh), ("legal/contract", con), ("legal/faq", faq), ("legal/terms", terms)]:
+
+about_html = '''
+<div class="card"><h2>شنو هو Morocco Everything؟</h2><p>منصة مغربية مجانية كتجمع فتطبيق واحد: سوق مباشر بين الناس بلا سمسار، دليل لـ21 مدينة بالمزارات والمطاعم والفنادق والصحة، مساعد ذكي بالدارجة، وأدوات قانونية مبنية على القانون المغربي.</p>
+<h3>علاش بنيناه</h3><p>باش أي مغربي أو زائر يلقى كلشي فبلاصة وحدة، بثقة: كل إعلان كيتراجع قبل ما يبان، وكاين زر تبليغ، والتواصل مباشر مع البائع.</p>
+<h3>كيفاش كنحميو الثقة</h3><p>• مراجعة يدوية لكل إعلان ومحل قبل النشر<br>• شارة «مراجَع» وتاريخ النشر<br>• زر تبليغ فكل إعلان<br>• معطياتك محمية حسب القانون 09.08 (<a href="/legal/terms/" style="color:var(--green);font-weight:700">الشروط والخصوصية</a>)<br>• ما كنمسكوش الفلوس: البيع مباشر بين الطرفين</p>
+<h3>شكون وراه</h3><p>مشروع مغربي مستقل، من تطوير محمد أمين لحبيش، وكيتطور بالذكاء الاصطناعي خطوة بخطوة.</p>
+<h3>تواصل معنا</h3><p><a class="btn btn-primary" href="https://wa.me/212660603527" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> واتساب</a> <a class="btn btn-ghost" href="mailto:mohammedaminelahbich7@gmail.com"><i class="fas fa-envelope"></i> البريد الإلكتروني</a></p></div>'''
+about = shell("/about/", "من نحن", "Morocco Everything: منصة مغربية مجانية تجمع السوق، دليل المدن، المساعد الذكي والأدوات القانونية. تعرف علينا وتواصل معنا.", "من نحن", "منصة مغربية مجانية: بيع، شري، اكتشف، وسول.", about_html)
+
+for p, html_ in [("about", about), ("legal", hub), ("legal/inheritance", inh), ("legal/contract", con), ("legal/faq", faq), ("legal/terms", terms)]:
     os.makedirs(os.path.join(ROOT, p), exist_ok=True)
     open(os.path.join(ROOT, p, "index.html"), "w", encoding="utf-8").write(html_)
     print("built", p)

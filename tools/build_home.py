@@ -39,6 +39,12 @@ HX = {"ar": dict(buy="قول شنو بغيتي تشري", allc="كل الفئا�
       "fr": dict(buy="Dites ce que vous cherchez", allc="Toutes les catégories", allv="Toutes les villes", tags="Plateforme intelligente • Direct • Sans intermédiaire", h="Le marché de tout", l="Achetez et vendez tout au Maroc, en direct et sans intermédiaire.", sell="Vendre un produit", ph="Cherchez un produit, un service ou une voiture..."),
       "en": dict(buy="Tell us what you want to buy", allc="All categories", allv="All cities", tags="Smart platform • Direct • No middlemen", h="The market for everything", l="Buy and sell anything in Morocco, directly with no middlemen.", sell="Sell an item", ph="Search any product, service or car...")}
 
+EMP = {"ar": [("fa-camera", "بيع بالصورة فثانيتين", "صوّر المنتوج والذكاء الاصطناعي يعمر الإعلان.", "/market/#sell"), ("fa-hand-holding-heart", "قول شنو بغيتي تشري", "نشر طلبك والبائعين يصيفطو ليك عروضهم.", "/market/#buy"), ("fa-store", "سجل محلك مجاناً", "مطعم، فندق، صيدلية أو خدمة فمدينتك.", "/discover/")],
+       "fr": [("fa-camera", "Vendez en une photo", "Prenez une photo, l'IA rédige l'annonce.", "/market/?lang=fr#sell"), ("fa-hand-holding-heart", "Dites ce que vous cherchez", "Publiez votre demande, les vendeurs vous font des offres.", "/market/?lang=fr#buy"), ("fa-store", "Inscrivez votre commerce", "Restaurant, hôtel, pharmacie ou service dans votre ville.", "/discover/")],
+       "en": [("fa-camera", "Sell with one photo", "Snap a photo and AI writes the ad.", "/market/?lang=en#sell"), ("fa-hand-holding-heart", "Tell us what you want", "Post a request and sellers send you offers.", "/market/?lang=en#buy"), ("fa-store", "List your business free", "Restaurant, hotel, pharmacy or service in your city.", "/discover/")]}
+ASK = {"ar": "سول المساعد الذكي", "fr": "Demandez à l'assistant IA", "en": "Ask the AI assistant"}
+ABOUT = {"ar": "من نحن", "fr": "À propos", "en": "About us"}
+
 T = {
  "ar": dict(dir="rtl", path="/", q="", logoSub="كل المغرب فتطبيق واحد",
    nMarket="السوق", nDiscover="اكتشف المغرب", nLegal="القانون", nAsk="المساعد", post="نشر إعلان",
@@ -267,6 +273,14 @@ CSS = r"""
     .tl{background:var(--g);border-radius:18px;padding:18px 8px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;border:1px solid rgba(255,255,255,.18);box-shadow:0 12px 26px -14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.25);transition:.2s}
     .tl:hover{transform:translateY(-3px)} .tl i{font-size:2.2rem;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))} .tl b{font-size:.95rem}
     @media(max-width:520px){.gsel{grid-template-columns:1fr 1fr}.tl i{font-size:1.9rem}.hbtns a{min-width:0;width:100%}}
+
+    .acts3{display:grid!important;grid-template-columns:repeat(3,1fr);gap:12px;padding:0!important;background:none!important;border:0!important;grid-column:1/-1}
+    .ac3{display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);text-align:start}
+    .ac3 i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#0a7a45,#006233);font-size:1.1rem}
+    .ac3:nth-child(2) i{background:linear-gradient(135deg,#e0443d,#c1272d)} .ac3:nth-child(3) i{background:linear-gradient(135deg,#e8b24c,#c08a2c)}
+    .ac3 small{color:var(--muted)} @media(max-width:720px){.acts3{grid-template-columns:1fr}}
+    .hb-ai{display:inline-flex;gap:8px;align-items:center;margin:0 auto 18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:9px 18px;font:inherit;font-weight:800;cursor:pointer}
+    .hb-ai i{color:#f0c978} .hb-ai span{background:#c1272d;border-radius:6px;padding:0 6px;font-size:.75rem}
   </style>
   <link rel="stylesheet" href="/theme.css">
 </head>
@@ -283,6 +297,7 @@ def body(t):
     arrow = '<i class="fas fa-arrow-right"></i>'
     J = json.dumps({k: t[k] for k in ["eName", "eEmail", "ePhone", "sending", "ok", "ko", "waMore", "joinMsg", "sell", "buy", "fName", "fEmail", "fPhone", "fInt", "lang"]}, ensure_ascii=False)
     hx = HX[L]
+    emp = "".join(f'<a class="ac3" href="{u}"><i class="fas {i}"></i><b>{E(h)}</b><small>{E(d)}</small></a>' for i, h, d, u in EMP[L])
     li = {"ar":2,"fr":3,"en":4}[L]
     catopts = "".join(f'<option value="{c[0]}">{E(c[li])}</option>' for c in MCATS)
     cityopts = "".join(f'<option value="{la}">{E(ar if L=="ar" else la)}</option>' for cid, ar, la, img in sorted(CITIES, key=lambda x: x[1] if L=="ar" else x[2]))
@@ -310,6 +325,7 @@ def body(t):
       <p>{E(hx["l"])}</p>
       <span class="badge">{E(hx["tags"])}</span>
       <div class="hbtns"><a class="hb-sell" href="/market/{mq}#sell"><i class="fas fa-plus"></i> {E(hx["sell"])}</a><a class="hb-buy" href="/market/{mq}#buy"><i class="fas fa-hand-holding-heart"></i> {E(hx["buy"])}</a></div>
+      <button type="button" class="hb-ai" data-assist><i class="fas fa-robot"></i> {E(ASK[L])} <span>AI</span></button>
       <form class="gpanel" role="search" action="/market/" method="get">
         <label class="gq"><i class="fas fa-wand-magic-sparkles"></i><input name="q" type="search" placeholder="{E(hx["ph"])}" aria-label="{E(t["go"])}"></label>
         <div class="gsel"><label><i class="fas fa-table-cells-large"></i><select name="cat" aria-label="{E(hx["allc"])}"><option value="">{E(hx["allc"])}</option>{catopts}</select></label>
@@ -325,7 +341,7 @@ def body(t):
   <section class="s">
     <div class="wrap">
       <div class="sh"><h2>{E(t["adsT"])}</h2><a href="/market/{mq}">{E(t["adsAll"])} {arrow}</a></div>
-      <div class="ads" id="ads"><div class="empty"><i class="fas fa-store"></i><h3>{E(t["adsEmptyH"])}</h3><p>{E(t["adsEmpty"])}</p><a class="btn btn-gold" href="/market/{mq}#sell"><i class="fas fa-plus"></i> {E(t["post"])}</a></div></div>
+      <div class="ads" id="ads"><div class="empty acts3">{emp}</div></div>
     </div>
   </section>
 
@@ -395,9 +411,9 @@ def body(t):
   <div class="wrap">
     <div class="foot">
       <div><h5>Morocco Everything</h5><p style="margin:0;opacity:.8">{E(t["fAbout"])}</p></div>
-      <div><h5>{E(t["fApp"])}</h5><a href="/market/{mq}">{E(t["nMarket"])}</a><a href="/discover/">{E(t["nDiscover"])}</a><a href="/ROADMAP.md">{E(t["fRoad"])}</a><a href="/PITCH.md">{E(t["fPitch"])}</a></div>
+      <div><h5>{E(t["fApp"])}</h5><a href="/market/{mq}">{E(t["nMarket"])}</a><a href="/discover/">{E(t["nDiscover"])}</a><a href="/about/">{E(ABOUT[L])}</a><a href="/legal/">{E(t["nLegal"])}</a></div>
       <div><h5>{E(t["fLegal"])}</h5><a href="/legal/">{E(t["fCharter"])}</a><a href="/legal/terms/">{E(t["fPriv"])}</a><a href="/legal/faq/">{E(t["l2h"])}</a></div>
-      <div><h5>{E(t["fContact"])}</h5><a href="#" data-wa="Morocco Everything"><i class="fab fa-whatsapp"></i> WhatsApp</a><a href="/">العربية</a><a href="/fr/">Français</a><a href="/en/">English</a></div>
+      <div><h5>{E(t["fContact"])}</h5><a href="#" data-wa="Morocco Everything"><i class="fab fa-whatsapp"></i> WhatsApp</a><a href="mailto:mohammedaminelahbich7@gmail.com"><i class="fas fa-envelope"></i> Email</a><a href="/about/">{E(ABOUT[L])}</a><a href="/">العربية</a><a href="/fr/">Français</a><a href="/en/">English</a></div>
     </div>
     <div class="copy">© <span id="year">2027</span> Morocco Everything · {E(t["rights"])}</div>
   </div>
