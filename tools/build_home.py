@@ -6,9 +6,27 @@ import re, json, html, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 E = html.escape
 
-CITIES = [("marrakech", "مراكش", "Marrakech", "city-marrakech"), ("fes", "فاس", "Fès", "city-fes"),
-          ("chefchaouen", "شفشاون", "Chefchaouen", "city-chefchaouen"), ("essaouira", "الصويرة", "Essaouira", "city-essaouira"),
-          ("agadir", "أكادير", "Agadir", "city-agadir"), ("merzouga", "مرزوكة", "Merzouga", "city-merzouga")]
+CITIES = [("marrakech", "مراكش", "Marrakech", "city-marrakech"),
+          ("fes", "فاس", "Fès", "city-fes"),
+          ("chefchaouen", "شفشاون", "Chefchaouen", "city-chefchaouen"),
+          ("essaouira", "الصويرة", "Essaouira", "city-essaouira"),
+          ("agadir", "أكادير", "Agadir", "city-agadir"),
+          ("merzouga", "مرزوكة", "Merzouga", "city-merzouga"),
+          ("tanger", "طنجة", "Tanger", "city-tanger"),
+          ("casablanca", "الدار البيضاء", "Casablanca", "city-casablanca"),
+          ("rabat", "الرباط", "Rabat", "city-rabat"),
+          ("tetouan", "تطوان", "Tétouan", "city-tetouan"),
+          ("meknes", "مكناس", "Meknès", "city-meknes"),
+          ("ouarzazate", "ورزازات", "Ouarzazate", "city-ouarzazate"),
+          ("dakhla", "الداخلة", "Dakhla", "city-dakhla"),
+          ("safi", "آسفي", "Safi", "city-safi"),
+          ("eljadida", "الجديدة", "El Jadida", "city-eljadida"),
+          ("asilah", "أصيلة", "Asilah", "city-asilah"),
+          ("alhoceima", "الحسيمة", "Al Hoceima", "city-alhoceima"),
+          ("ifrane", "إفران", "Ifrane", "city-ifrane"),
+          ("oujda", "وجدة", "Oujda", "city-oujda"),
+          ("nador", "الناظور", "Nador", "city-nador"),
+          ("saidia", "السعيدية", "Saïdia", "city-saidia")]
 
 CHIPS = [("realestate", "fa-house-chimney"), ("cars", "fa-car-side"), ("hotels", "fa-hotel"), ("restaurants", "fa-utensils"),
          ("crafts", "fa-gem"), ("tourism", "fa-mountain-sun"), ("phones", "fa-mobile-screen"), ("services", "fa-handshake")]
@@ -181,12 +199,12 @@ CSS = r"""
     .pill{display:inline-block;font-size:.72rem;font-weight:800;padding:1px 9px;border-radius:999px;background:rgba(46,139,116,.12);color:var(--green)} .pill.b{background:rgba(192,86,63,.12);color:var(--red)}
     .empty{grid-column:1/-1;background:#fff;border:2px dashed var(--line);border-radius:20px;padding:34px;text-align:center}
     .empty i{font-size:2rem;color:var(--gold)} .empty h3{margin:8px 0 4px} .empty p{color:var(--muted);margin:0 0 16px}
-    .cities{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+    .cities{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);grid-template-rows:repeat(2,auto);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;-webkit-overflow-scrolling:touch} .cities .ct{scroll-snap-align:start;min-width:150px}
     .ct{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/4;background:#ccc center/cover;color:#fff;display:flex;align-items:flex-end;padding:14px;transition:.25s}
-    .ct:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(10,30,25,.8))}
+    .ct:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(60,10,12,.82))}
     .ct:hover{transform:translateY(-4px)} .ct b{position:relative;font-size:1.1rem;line-height:1.2} .ct small{display:block;font-weight:600;opacity:.85;font-size:.8rem}
-    @media(max-width:900px){.pillars{grid-template-columns:1fr}.cities{grid-template-columns:repeat(3,1fr)}}
-    @media(max-width:520px){.cities{grid-template-columns:repeat(2,1fr)}.hero{padding:44px 0 50px}section.s{padding:46px 0}}
+    @media(max-width:900px){.pillars{grid-template-columns:1fr}}
+    @media(max-width:520px){.hero{padding:44px 0 50px}section.s{padding:46px 0}}
     .vsec{color:#fff;padding:60px 0}
     .vsec .in{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
     .vsec h2{font-size:clamp(1.6rem,3.5vw,2.3rem);margin:0 0 10px;font-weight:900} .vsec h2 span{color:#f0c978}
