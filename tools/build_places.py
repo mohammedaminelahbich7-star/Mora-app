@@ -47,7 +47,7 @@ for cid in sorted(os.listdir(os.path.join(ROOT, "discover"))):
     s = re.sub(r"<!--places:start-->.*?<!--places:end-->\n?", "", s, flags=re.S)
     ar = re.search(r"<h1>([^<]+)<small>([^<]+)</small>", s)
     sec = section(cid, ar.group(1), ar.group(2))
-    if sec: s = s.replace("</main>", sec + "\n</main>", 1)
+    if sec: s = s.replace('<main class="wrap">', '<main class="wrap">\n' + sec, 1)
     if cid in cred and os.path.exists(os.path.join(ROOT, "discover", "img", f"city-{cid}.webp")):
         s = re.sub(r"/discover/img/[a-z0-9-]+\.webp", f"/discover/img/city-{cid}.webp", s)
         c = cred[cid]
