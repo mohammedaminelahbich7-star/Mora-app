@@ -31,6 +31,14 @@ CITIES = [("marrakech", "مراكش", "Marrakech", "city-marrakech"),
 CHIPS = [("realestate", "fa-house-chimney"), ("cars", "fa-car-side"), ("hotels", "fa-hotel"), ("restaurants", "fa-utensils"),
          ("crafts", "fa-gem"), ("tourism", "fa-mountain-sun"), ("phones", "fa-mobile-screen"), ("services", "fa-handshake")]
 
+MCATS = [('realestate', 'fa-house-chimney', 'عقارات', 'Immobilier', 'Real estate'), ('cars', 'fa-car-side', 'سيارات', 'Voitures', 'Cars'), ('bikes', 'fa-motorcycle', 'دراجات ومواتر', 'Motos et vélos', 'Motorbikes & bikes'), ('restaurants', 'fa-utensils', 'مطاعم', 'Restaurants', 'Restaurants'), ('hotels', 'fa-hotel', 'فنادق وإقامات', 'Hôtels et hébergements', 'Hotels & stays'), ('tourism', 'fa-mountain-sun', 'مزارات وسياحة', 'Sites et tourisme', 'Sights & tourism'), ('nightlife', 'fa-champagne-glasses', 'ملاهي وسهرات', 'Vie nocturne', 'Nightlife'), ('crafts', 'fa-gem', 'صناعة تقليدية', 'Artisanat', 'Moroccan crafts'), ('phones', 'fa-mobile-screen', 'هواتف', 'Téléphones', 'Phones'), ('electronics', 'fa-laptop', 'إلكترونيات وحواسيب', 'Électronique', 'Electronics'), ('appliances', 'fa-blender', 'أجهزة منزلية', 'Électroménager', 'Appliances'), ('home', 'fa-couch', 'أثاث وديكور', 'Meubles et déco', 'Furniture & decor'), ('fashion', 'fa-shirt', 'ملابس وأحذية', 'Mode', 'Fashion'), ('beauty', 'fa-spa', 'تجميل وعناية', 'Beauté', 'Beauty'), ('kids', 'fa-baby', 'أطفال ورضع', 'Enfants', 'Kids & baby'), ('sports', 'fa-futbol', 'رياضة وترفيه', 'Sport et loisirs', 'Sports & leisure'), ('food', 'fa-jar', 'منتوجات محلية', 'Produits du terroir', 'Local products'), ('agri', 'fa-tractor', 'فلاحة', 'Agriculture', 'Agriculture'), ('animals', 'fa-paw', 'حيوانات', 'Animaux', 'Animals'), ('tools', 'fa-screwdriver-wrench', 'معدات وأدوات', 'Matériel et outils', 'Tools & equipment'), ('books', 'fa-book', 'كتب وتعليم', 'Livres et cours', 'Books & learning'), ('services', 'fa-handshake', 'خدمات', 'Services', 'Services'), ('jobs', 'fa-briefcase', 'وظائف', 'Emplois', 'Jobs'), ('other', 'fa-box-open', 'أخرى', 'Autres', 'Other')]
+TILES = [("realestate","fa-building","#1f8a55,#0c5a35"),("cars","fa-car-side","#1aa0a8,#0b6470"),("bikes","fa-motorcycle","#3b6fd8,#1c3f95"),
+         ("hotels","fa-hotel","#d9a441,#a06d17"),("restaurants","fa-utensils","#d0453f,#8e1b20"),("crafts","fa-gem","#9b5de5,#5a2a9c"),
+         ("phones","fa-mobile-screen","#ef7d32,#b24a0c"),("tourism","fa-mountain-sun","#2bb673,#11774a"),("services","fa-handshake","#5b6b7f,#2f3a48")]
+HX = {"ar": dict(buy="قول شنو بغيتي تشري", allc="كل الفئات", allv="كل المدن", tags="منصة ذكية • مباشر • بلا وسيط", h="سوق كل شيء", l="بيع واشري أي حاجة فالمغرب، مباشرة وبلا وسيط.", sell="بيع منتوج", ph="قلب على أي منتوج، خدمة أو سيارة..."),
+      "fr": dict(buy="Dites ce que vous cherchez", allc="Toutes les catégories", allv="Toutes les villes", tags="Plateforme intelligente • Direct • Sans intermédiaire", h="Le marché de tout", l="Achetez et vendez tout au Maroc, en direct et sans intermédiaire.", sell="Vendre un produit", ph="Cherchez un produit, un service ou une voiture..."),
+      "en": dict(buy="Tell us what you want to buy", allc="All categories", allv="All cities", tags="Smart platform • Direct • No middlemen", h="The market for everything", l="Buy and sell anything in Morocco, directly with no middlemen.", sell="Sell an item", ph="Search any product, service or car...")}
+
 T = {
  "ar": dict(dir="rtl", path="/", q="", logoSub="كل المغرب فتطبيق واحد",
    nMarket="السوق", nDiscover="اكتشف المغرب", nLegal="القانون", nAsk="المساعد", post="نشر إعلان",
@@ -237,6 +245,28 @@ CSS = r"""
     .foot h5{color:#fff;margin:0 0 10px;font-size:1rem} .foot a{display:block;padding:3px 0;opacity:.85} .foot a:hover{opacity:1;color:#f0c978}
     .copy{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top:16px;font-size:.85rem;opacity:.8;text-align:center}
     @media(max-width:720px){.foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}}
+
+    /* dark glass design */
+    header .logo span{color:#e8433c} header .logo small{color:#cfe3d8}
+    .hero.dk{background:radial-gradient(700px 400px at 90% 0%,rgba(46,170,110,.28),transparent 60%),radial-gradient(600px 380px at 0% 100%,rgba(217,164,65,.14),transparent 60%),linear-gradient(180deg,#0a3a2a,#07231a)!important;padding:46px 0 40px}
+    .hero.dk:after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23d9a441' stroke-opacity='.13' stroke-width='1.2'%3E%3Crect x='30' y='30' width='60' height='60'/%3E%3Crect x='30' y='30' width='60' height='60' transform='rotate(45 60 60)'/%3E%3Ccircle cx='60' cy='60' r='16'/%3E%3Cpath d='M0 60h30M90 60h30M60 0v30M60 90v30'/%3E%3C/g%3E%3C/svg%3E")!important;background-size:120px 120px!important;opacity:1}
+    .dh{font-size:clamp(2.2rem,8vw,3.4rem)!important;margin:6px 0 8px!important;text-shadow:0 4px 24px rgba(0,0,0,.35)}
+    .hero.dk p{margin-bottom:14px}
+    .hero.dk .badge{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);font-weight:600}
+    .hbtns{display:grid;gap:12px;justify-items:center;margin:22px 0}
+    .hbtns a{display:inline-flex;gap:10px;align-items:center;justify-content:center;min-width:240px;padding:14px 26px;border-radius:16px;font-weight:900;font-size:1.1rem}
+    .hb-sell{background:linear-gradient(180deg,#f2c766,#d99a2b);color:#2a1d05;box-shadow:0 10px 30px -8px rgba(217,164,65,.7),inset 0 1px 0 rgba(255,255,255,.5)}
+    .hb-buy{background:linear-gradient(180deg,#ffffff,#dfe7e3);color:#0b2a1f;box-shadow:0 10px 30px -10px rgba(255,255,255,.35)}
+    .gpanel{display:grid;gap:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);max-width:640px;margin:0 auto}
+    .gpanel label{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:0 14px;color:#fff}
+    .gpanel label i{color:#f0c978} .gpanel input,.gpanel select{flex:1;min-width:0;background:transparent;border:0;color:#fff;font:inherit;font-size:1rem;padding:14px 0;outline:none}
+    .gpanel input::placeholder{color:rgba(255,255,255,.65)} .gpanel select option{color:#111}
+    .gsel{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .gbtn{border:0;border-radius:14px;padding:14px;font-size:1.2rem;color:#fff;cursor:pointer;background:linear-gradient(180deg,#2fb36d,#168a4e);box-shadow:0 8px 24px -10px rgba(47,179,109,.8)}
+    .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px auto 0;max-width:640px}
+    .tl{background:var(--g);border-radius:18px;padding:18px 8px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;border:1px solid rgba(255,255,255,.18);box-shadow:0 12px 26px -14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.25);transition:.2s}
+    .tl:hover{transform:translateY(-3px)} .tl i{font-size:2.2rem;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))} .tl b{font-size:.95rem}
+    @media(max-width:520px){.gsel{grid-template-columns:1fr 1fr}.tl i{font-size:1.9rem}.hbtns a{min-width:0;width:100%}}
   </style>
   <link rel="stylesheet" href="/theme.css">
 </head>
@@ -252,6 +282,12 @@ def body(t):
     faq = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in t["faq"])
     arrow = '<i class="fas fa-arrow-right"></i>'
     J = json.dumps({k: t[k] for k in ["eName", "eEmail", "ePhone", "sending", "ok", "ko", "waMore", "joinMsg", "sell", "buy", "fName", "fEmail", "fPhone", "fInt", "lang"]}, ensure_ascii=False)
+    hx = HX[L]
+    li = {"ar":2,"fr":3,"en":4}[L]
+    catopts = "".join(f'<option value="{c[0]}">{E(c[li])}</option>' for c in MCATS)
+    cityopts = "".join(f'<option value="{la}">{E(ar if L=="ar" else la)}</option>' for cid, ar, la, img in sorted(CITIES, key=lambda x: x[1] if L=="ar" else x[2]))
+    cn = {c[0]: c[li] for c in MCATS}
+    tiles = "".join(f'<a class="tl" style="--g:linear-gradient(145deg,{g})" href="/market/?cat={c}{"" if L=="ar" else "&lang="+L}"><i class="fas {ic}"></i><b>{E(cn.get(c,c))}</b></a>' for c, ic, g in TILES)
     return rf'''<body>
 <script src="/welcome.js"></script>
 <header>
@@ -268,18 +304,20 @@ def body(t):
 </header>
 
 <main id="top">
-  <section class="hero">
+  <section class="hero dk">
     <div class="wrap">
-      <span class="badge"><i class="fas fa-shield-halved"></i> {E(t["badge"])}</span>
-      <h1>{E(t["h1a"])}<span>{E(t["h1b"])}</span></h1>
-      <p>{E(t["lead"])}</p>
-      <form class="search" role="search" action="/market/" method="get">
-        <i class="fas fa-magnifying-glass"></i>
-        <input name="q" type="search" placeholder="{E(t["ph"])}" aria-label="{E(t["go"])}">
+      <h1 class="dh">{E(hx["h"])}</h1>
+      <p>{E(hx["l"])}</p>
+      <span class="badge">{E(hx["tags"])}</span>
+      <div class="hbtns"><a class="hb-sell" href="/market/{mq}#sell"><i class="fas fa-plus"></i> {E(hx["sell"])}</a><a class="hb-buy" href="/market/{mq}#buy"><i class="fas fa-hand-holding-heart"></i> {E(hx["buy"])}</a></div>
+      <form class="gpanel" role="search" action="/market/" method="get">
+        <label class="gq"><i class="fas fa-wand-magic-sparkles"></i><input name="q" type="search" placeholder="{E(hx["ph"])}" aria-label="{E(t["go"])}"></label>
+        <div class="gsel"><label><i class="fas fa-table-cells-large"></i><select name="cat" aria-label="{E(hx["allc"])}"><option value="">{E(hx["allc"])}</option>{catopts}</select></label>
+        <label><i class="fas fa-location-dot"></i><select name="city" aria-label="{E(hx["allv"])}"><option value="">{E(hx["allv"])}</option>{cityopts}</select></label></div>
         {"" if L=="ar" else f'<input type="hidden" name="lang" value="{L}">'}
-        <button class="btn btn-primary" type="submit">{E(t["go"])}</button>
+        <button class="gbtn" type="submit" aria-label="{E(t["go"])}"><i class="fas fa-magnifying-glass"></i></button>
       </form>
-      <nav class="chips" aria-label="categories">{chips}</nav>
+      <div class="tiles">{tiles}</div>
     </div>
   </section>
 
