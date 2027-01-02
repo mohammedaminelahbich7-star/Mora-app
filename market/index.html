@@ -161,6 +161,7 @@
   <form class="dlg" id="adForm" method="dialog" novalidate>
     <button class="x" type="button" id="close" aria-label="close">×</button>
     <h2 id="dlgTitle"></h2>
+    <label id="quickSell" style="display:none;cursor:pointer;margin:0 0 12px;padding:14px;border-radius:16px;border:2px dashed #d9a441;background:linear-gradient(135deg,#fffaf0,#fff);text-align:center;font-weight:800"><input type="file" id="qsFile" accept="image/*" style="display:none"><i class="fas fa-camera" style="color:#c1272d;font-size:1.4rem"></i><div id="qsTxt"></div><small id="qsOut" style="display:block;font-weight:600;color:#6b7280;margin-top:4px"></small></label>
     <div id="buyAI" style="display:none;margin:0 0 12px;padding:12px;border-radius:14px;background:rgba(0,98,51,.07);border:1px solid rgba(0,98,51,.2)"><label id="buyAIl" style="font-weight:800;font-size:.9rem"></label><div style="display:flex;gap:8px;margin-top:6px"><input class="field" id="buyAIq" style="flex:1"><button type="button" id="buyAIgo" class="btn" style="background:#c1272d;color:#fff;border:0;border-radius:12px;padding:0 14px;font-weight:800;white-space:nowrap"><i class="fas fa-wand-magic-sparkles"></i> <span></span></button></div></div>
     <label data-t="fTitle"></label>
     <input class="field" id="aTitle" data-tp="pTitle">
@@ -393,6 +394,7 @@ function render(){
 
 function openDlg(m){
   mode = m;
+  $("quickSell").style.display = m === "sell" ? "" : "none"; $("qsTxt").textContent = lang==="ar" ? "بيع سريع: صوّر المنتوج والذكاء الاصطناعي يعمر العنوان والفئة والثمن" : lang==="fr" ? "Vente rapide : prenez une photo, l'IA remplit titre, catégorie et prix" : "Quick sell: snap a photo, AI fills title, category and price"; $("qsOut").textContent = "";
   $("buyAI").style.display = m === "buy" ? "" : "none"; $("buyAIl").textContent = OFR[lang][6]; $("buyAIq").placeholder = OFR[lang][7]; $("buyAIgo").querySelector("span").textContent = OFR[lang][8];
   const _u = new URLSearchParams(location.search), _c = _u.get("cat"), _v = _u.get("city");
   if (_c && [...$("aCat").options].some(o => o.value === _c)) { $("aCat").value = _c; $("aCat").dispatchEvent(new Event("change")); }
@@ -438,6 +440,27 @@ $("buyAIgo") && ($("buyAIgo").onclick = () => {
     if (!$("aTitle").value) $("aTitle").value = q.slice(0, 80);
     if (!$("aDesc").value) $("aDesc").value = q;
   }).catch(() => { btn.disabled = false; });
+});
+$("qsFile") && $("qsFile").addEventListener("change", e => {
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  $("qsOut").textContent = "…";
+  try { const dt = new DataTransfer(); dt.items.add(f); $("aPhotos").files = dt.files; $("aPhotos").dispatchEvent(new Event("change")); } catch (_) {}
+  const img = new Image(), url = URL.createObjectURL(f);
+  img.onload = () => {
+    const k = Math.min(1, 768 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+    c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+    fetch("/api/ai", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({mode:"photo", image: c.toDataURL("image/jpeg", .8)})})
+      .then(r => r.ok ? r.json() : null).then(j => {
+        if (!j) { $("qsOut").textContent = lang==="ar" ? "ما قدرناش نحللو الصورة، عمّر يدوياً." : "Could not analyse, fill manually."; return; }
+        if (j.cat && [...$("aCat").options].some(o => o.value === j.cat)) { $("aCat").value = j.cat; $("aCat").dispatchEvent(new Event("change")); }
+        if (j.title) $("aTitle").value = String(j.title).slice(0, 90);
+        if (j.desc && !$("aDesc").value) $("aDesc").value = j.desc;
+        if ($("aCond") && $("aCond").options.length >= 3 && (j.condition === "new" || j.condition === "used")) $("aCond").selectedIndex = j.condition === "new" ? 0 : 2;
+        if (j.low && j.high && !$("aPrice").value) $("aPrice").value = Math.round((j.low + j.high) / 2 / 10) * 10;
+        $("qsOut").textContent = (j.low && j.high ? Math.round(j.low).toLocaleString() + " – " + Math.round(j.high).toLocaleString() + " MAD · " : "") + (lang==="ar" ? "راجع المعلومات قبل ما تنشر" : "Check the details before posting");
+      }).catch(() => { $("qsOut").textContent = ""; });
+  };
+  img.src = url;
 });
 function smartSearch(raw){
   const note = $("aiNote"); if (note) note.remove();
