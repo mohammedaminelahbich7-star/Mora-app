@@ -6,9 +6,9 @@ import re, json, html, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 E = html.escape
 
-CITIES = [("marrakech", "مراكش", "Marrakech", "marrakech"), ("fes", "فاس", "Fès", "fes"),
-          ("chefchaouen", "شفشاون", "Chefchaouen", "chefchaouen"), ("essaouira", "الصويرة", "Essaouira", "essaouira"),
-          ("agadir", "أكادير", "Agadir", "agadir"), ("merzouga", "مرزوكة", "Merzouga", "merzouga")]
+CITIES = [("marrakech", "مراكش", "Marrakech", "city-marrakech"), ("fes", "فاس", "Fès", "city-fes"),
+          ("chefchaouen", "شفشاون", "Chefchaouen", "city-chefchaouen"), ("essaouira", "الصويرة", "Essaouira", "city-essaouira"),
+          ("agadir", "أكادير", "Agadir", "city-agadir"), ("merzouga", "مرزوكة", "Merzouga", "city-merzouga")]
 
 CHIPS = [("realestate", "fa-house-chimney"), ("cars", "fa-car-side"), ("hotels", "fa-hotel"), ("restaurants", "fa-utensils"),
          ("crafts", "fa-gem"), ("tourism", "fa-mountain-sun"), ("phones", "fa-mobile-screen"), ("services", "fa-handshake")]
