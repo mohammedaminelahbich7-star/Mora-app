@@ -4,7 +4,7 @@ const CITIES = "Casablanca,Rabat,Marrakech,Fès,Tanger,Agadir,Meknès,Oujda,Kén
 let LAST = [];
 async function gemini(key, prompt) {
   LAST = [];
-  for (const model of [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-3.5-flash", "gemini-3.8-flash", "gemini-flash-lite-latest"].filter(Boolean)) {
+  for (const model of ["gemini-flash-lite-latest", process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-3.5-flash"].filter(Boolean)) {
     try {
       const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 9000);
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { signal: ctl.signal,

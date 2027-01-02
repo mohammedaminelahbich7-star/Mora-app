@@ -58,7 +58,7 @@ module.exports = async (req, res) => {
   let sys = SYSTEM;
   if (agent !== "general") sys += "\n\n" + AGENTS[agent].prompt;
   if (agent === "market") { const ads = await liveAds(lastText); sys += "\n\nLIVE_ADS (" + ads.length + "): " + (ads.length ? JSON.stringify(ads) : "none published yet"); }
-  const models = [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-3.5-flash", "gemini-3.8-flash", "gemini-flash-lite-latest"].filter(Boolean);
+  const models = ["gemini-flash-lite-latest", process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-3.5-flash"].filter(Boolean);
   let last = null;
   for (const model of models) {
     try {
